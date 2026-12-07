@@ -50,13 +50,23 @@ test("owner interface explicitly approves an exact message, never silently",()=>
  assert.match(js,/owner_acknowledges_possible_automatic_send:true/);
  assert.match(js,/result\.mail_sent!==false/);
  assert.match(html,/New first-contact drafts stay held until you approve the exact message/);
- assert.match(html,/acquisition\.js\?v=20261030-draftapproval1/);
+ assert.match(html,/acquisition\.js\?v=20261030-5questions1/);
  assert.match(html,/Existing older ready drafts are not retroactively changed/);
 });
 
-test("scheduled sender still selects only explicitly released review_ready drafts in active campaigns",()=>{
+test("scheduled sender requires exact release evidence and only the narrow previously unsent recovery exception",()=>{
  const worker=read("../../workers/energy-with-mark-follow-up/src/acquisition-outreach.js");
- assert.match(worker,/WHERE d\.status='review_ready' AND c\.status='active' AND c\.channel='email'/);
+ assert.match(worker,/WHERE c\.status='active' AND c\.channel='email'\s+AND \(\(d\.status='review_ready' AND sent\.id IS NULL\) OR/);
+ assert.match(worker,/d\.status='held' AND d\.campaign_id='\$\{GAME_ON_CAMPAIGN_ID\}'/);
+ assert.match(worker,/d\.created_by='system:campaign-autopilot' AND sent\.status='held'/);
+ assert.match(worker,/sent\.error_code='eligibility_changed' AND sent\.provider_draft_id IS NULL/);
+ assert.match(worker,/sent\.provider_message_id IS NULL AND sent\.sent_at IS NULL/);
+ assert.match(worker,/wasHeldByMelbourneDateBoundary\(row\.source_checked_at,row\.previous_delivery_created_at\)/);
+ assert.match(worker,/json_extract\(approval\.details_json,'\$\.review_action'\)='explicit_owner_draft_release'/);
+ assert.match(worker,/lower\(json_extract\(approval\.details_json,'\$\.body_sha256'\)\)=lower\(d\.body_sha256\)/);
+ assert.match(worker,/policy\.status='active' AND datetime\(policy\.expires_at\)>datetime\('now'\)/);
+ assert.match(worker,/json_extract\(prepared\.details_json,'\$\.review_action'\)='upstream_owner_authorized_release'/);
+ assert.match(worker,/lower\(json_extract\(prepared\.details_json,'\$\.body_sha256'\)\)=lower\(d\.body_sha256\)/);
  assert.match(worker,/acquisitionDraftEligible\(row,now\)/);
  assert.match(worker,/crmContactStillEligible\(env,row,now\)/);
 });
