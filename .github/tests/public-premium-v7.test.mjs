@@ -3,7 +3,7 @@ const read=async p=>readFile(new URL("../../"+p,import.meta.url),"utf8");
 test("premium visual homepage keeps its established customer routes and accurate claims",async()=>{
  const h=await read("index.html"),c=await read("public-premium-v7.css"),check=await read("energy-check/index.html");
  assert.ok(h.includes('href="/public-premium-v7.css?v=20261031-1"'));
- assert.ok(h.includes('Lower energy bills.<br><em>A brighter future.</em>'));
+ assert.ok(h.includes('Understand your power bill, <em>solar and battery options.</em>'));
  assert.ok(h.includes('class="ewm-v7-benefit-strip"'));
  assert.ok(h.includes('id="quick-check" class="ewm-quick-teaser ewm-process-compact"'));
  assert.ok((await read("free-assessment/index.html")).includes('id="enquiry-form"')&&(await read("free-assessment/index.html")).includes('name="consent" type="checkbox" value="yes" required'));
@@ -12,7 +12,7 @@ test("premium visual homepage keeps its established customer routes and accurate
  for(const section of ['id="what-you-get"','id="common-questions"','id="about"','id="enquire"'])assert.ok(h.includes(section));
  assert.ok(!/Residential Customer, Victoria|five-star|5 stars|ABN 67 123 456 789/i.test(h));
  assert.ok(h.includes("ABN 40 893 359 837"));
- assert.ok(h.includes("the partner pays Energy With Mark a commission"));
+ assert.match(h,/that partner pays Energy With Mark a commission after your final payment/);
  assert.ok(!h.includes("ewm-report-preview")&&!h.includes("ewm-v3-value-copy"));
  assert.ok(h.includes("href=\"/how-it-works/\""));
  assert.ok(c.includes("ai-property-gallery-v2.webp"));

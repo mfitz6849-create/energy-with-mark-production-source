@@ -20,7 +20,8 @@ test("homepage keeps a single small three-step process and all existing visitor 
  assert.ok(home.includes('href="/free-assessment/?request=assessment#enquire"'));
  assert.ok(home.includes('href="/free-assessment/#enquire"'));
  for(const type of ["home","business","farm","community"])assert.ok(home.includes('data-quick-property="'+type+'">'));
- assert.ok(home.includes('the partner pays Energy With Mark a commission'));
+ assert.match(home,/that partner pays Energy With Mark a commission after your final payment/);
+ assert.match(home,/qualified installer is responsible for the final design and installation/);
  assert.ok(!home.includes('id="enquiry-form"'));
 });
 test("dedicated How It Works page explains the full process without new lead or personal data forms",async()=>{

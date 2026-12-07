@@ -26,7 +26,9 @@ test("dedicated Free Assessment page owns the unchanged consent-based enquiry wo
  assert.ok(site.includes('continuation.get("from") === "quick" && form'));
  assert.ok(site.includes('carryQuickInputsToEnquiry()'));
  assert.ok(site.includes('fetch("/api/enquiries"'));
- assert.ok(site.includes('/bill-upload/?reference='));
+ assert.match(site,/billLink\.href = "\/bill-upload\/"/);
+ assert.match(site,/handoffPrivateReference\(billLink, body\.reference\)/);
+ assert.doesNotMatch(site,/\.href\s*=\s*["'\x60]\/(?:bill-upload|progress)\/\?reference=/);
  assert.ok(css.includes('.ewm-home-contact')&&css.includes('.ewm-assessment-enquiry'));
  assert.ok(assessment.includes('ABN 40 893 359 837'));
 });

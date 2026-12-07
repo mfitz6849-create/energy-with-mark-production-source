@@ -44,7 +44,7 @@ test("AI-generated gallery is local, labelled illustrative, and has property-spe
  assert.equal(asset.toString("ascii",8,12),"WEBP");
 });
 
-test("clear genuine presenter portrait on the homepage and About page",async()=>{const h=await readFile(new URL("../../index.html",import.meta.url),"utf8");const a=await readFile(new URL("../../about/index.html",import.meta.url),"utf8");assert.ok(h.includes('<figure class="hero-portrait"><img src="/assets/brand/mark-front.webp"'));assert.equal((h.match(/mark-front\.webp/g)||[]).length,1);assert.ok(!h.includes('mark-angled.webp'));assert.ok(a.includes('src="/assets/brand/mark-front.webp"'));const asset=await readFile(new URL("../../assets/brand/mark-front.webp",import.meta.url));assert.ok(asset.length>1000);assert.equal(asset.toString("ascii",0,4),"RIFF");assert.equal(asset.toString("ascii",8,12),"WEBP");});
+test("clear genuine presenter portrait on the homepage and About page",async()=>{const h=await readFile(new URL("../../index.html",import.meta.url),"utf8");const a=await readFile(new URL("../../about/index.html",import.meta.url),"utf8");assert.ok(h.includes('<figure class="hero-portrait"><img src="/assets/brand/mark-front.webp"'));assert.equal((h.match(/<img\b[^>]*src="\/assets\/brand\/mark-front\.webp"[^>]*>/g)||[]).length,1);assert.match(h,/srcset="\/assets\/brand\/mark-front-360\.webp 360w, \/assets\/brand\/mark-front\.webp 750w"/);assert.ok(!h.includes('mark-angled.webp'));assert.ok(a.includes('src="/assets/brand/mark-front.webp"'));const asset=await readFile(new URL("../../assets/brand/mark-front.webp",import.meta.url));assert.ok(asset.length>1000);assert.equal(asset.toString("ascii",0,4),"RIFF");assert.equal(asset.toString("ascii",8,12),"WEBP");});
 test("all secondary customer pages provide relevant visual guidance",async()=>{
  const [calc,privacy,bill,progress,css]=await Promise.all([
  readFile(new URL("../../calculator/index.html",import.meta.url),"utf8"),
@@ -66,7 +66,8 @@ test("presenter-first banner and plain-language check keep existing calculator a
  const hero=html.match(/<section class="hero hero-premium"[\s\S]*?<\/section>/)?.[0];
  assert.ok(hero);
  assert.ok(hero.indexOf('class="hero-portrait"')<hero.indexOf('class="hero-copy"'));
- assert.match(hero,/I help Australian homes, businesses, farms and community groups/);
+ assert.match(hero,/I help property owners across Australia understand their energy costs/);
+ for(const type of ["home","business","farm","community"])assert.match(html,new RegExp('data-quick-property="'+type+'"'));
  assert.match(hero,/href="\/energy-check\/"/);
  assert.match(hero,/href="\/free-assessment\/\?request=assessment#enquire"/);
  assert.match(html,/class="ewm-process-compact-heading"/);
@@ -126,7 +127,10 @@ test("free assessment has a low-friction path from homepage to secure bill uploa
  assert.match(script,/interestChoice\.value = "Free personal energy assessment"/);
  assert.match(script,/updateAssessmentChoice\(\)/);
  assert.match(script,/intake\.interest === "Free personal energy assessment"/);
- assert.match(script,/\/bill-upload\/\?reference=/);
+ assert.match(script,/billLink\.href = "\/bill-upload\/"/);
+ assert.match(script,/handoffPrivateReference\(billLink, body\.reference\)/);
+ assert.match(script,/sessionStorage\.setItem\(privateReferenceHandoffKey, reference\)/);
+ assert.doesNotMatch(script,/\.href\s*=\s*["'\x60]\/(?:bill-upload|progress)\/\?reference=/);
  assert.match(endpoint,/"Free personal energy assessment"/);
  assert.match(intake,/name="consent" type="checkbox" value="yes" required/);
 });

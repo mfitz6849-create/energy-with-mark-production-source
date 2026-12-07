@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 const read=async p=>readFile(new URL("../../"+p,import.meta.url),"utf8");
 test("bill guide gives useful visual information without fabricated savings or data collection",async()=>{
  const [h,c,k,s,home,check]=await Promise.all(["learn/understand-your-bill/index.html","public-bill-guide-v10.css","learn/index.html","sitemap.xml","index.html","energy-check/index.html"].map(read));
- assert.ok(h.includes('href="/public-bill-guide-v10.css?v=20261031-1"'));
+ assert.ok(h.includes('href="/public-bill-guide-v10.css?v=20261203"'));
  assert.ok(h.includes('rel="canonical" href="https://energywithmark.com.au/learn/understand-your-bill/"'));
  assert.ok(h.includes('"@type":"Article"'));
  assert.ok(!/<form[ >]/.test(h));
