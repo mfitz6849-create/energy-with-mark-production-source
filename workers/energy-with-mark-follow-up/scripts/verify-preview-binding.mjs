@@ -24,7 +24,7 @@ export function verifyPreviewBindings(worker, migration) {
   const target = migration.d1_databases[0];
   assert.deepEqual(
     [target.binding, target.database_name, target.database_id, target.migrations_dir],
-    ["DB", previewName, previewId, "../../migrations"],
+    ["DB", previewName, previewId, ".preview-reviewed-migrations"],
   );
   return { valid: true, preview: previewName };
 }
