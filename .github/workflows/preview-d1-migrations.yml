@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   validate-inventory:
-    if: github.ref == 'refs/heads/integration/one-system-20261028'
+    if: github.repository == 'mfitz6849-create/energy-with-mark-rebuild' && (github.ref == 'refs/heads/integration/one-system-20261028')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -48,6 +48,7 @@ jobs:
           fi
 
   apply-preview:
+    if: github.repository == 'mfitz6849-create/energy-with-mark-rebuild'
     needs: validate-inventory
     if: inputs.mode == 'apply_preview' && inputs.confirm_preview_database == 'ewm-business-crm-preview'
     runs-on: ubuntu-latest

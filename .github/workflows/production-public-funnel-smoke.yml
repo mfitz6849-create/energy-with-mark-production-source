@@ -18,6 +18,7 @@ permissions:
   contents: read
 jobs:
   production-public-funnel:
+    if: github.repository == 'mfitz6849-create/energy-with-mark-rebuild'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

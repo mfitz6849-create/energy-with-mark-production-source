@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   integrated-contracts:
+    if: github.repository == 'mfitz6849-create/energy-with-mark-rebuild'
     name: Public funnel, CRM, assessment and operator contracts
     runs-on: ubuntu-latest
     timeout-minutes: 10
