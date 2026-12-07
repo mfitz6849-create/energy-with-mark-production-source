@@ -1,5 +1,6 @@
 // Read-only owner guide for one exact OpenSolar proposal version.
 // Current signed-in CRM data remains authoritative. No model execution or provider writes.
+import {melbourneDateKey} from "../shared/melbourne-time.mjs";
 const isText=x=>typeof x==="string"&&x.trim().length>0;
 const sortStamp=r=>{const raw=String(r?.recorded_at||"");const s=/^\d{4}-\d{2}-\d{2} \d\d:\d\d:\d\d$/.test(raw)?raw.replace(" ","T")+"Z":raw;const d=Date.parse(s);return Number.isFinite(d)?d:0};
 const keyFor=r=>JSON.stringify([String(r.opensolar_project_id||""),String(r.proposal_version||"")]);
@@ -39,11 +40,11 @@ const ADVICE={
   anchor:"#evidence-title"
  },
  draft:{
-  title:"Prepare the OpenSolar draft for Class A review",
+  title:"Prepare and save the exact OpenSolar draft",
   who:"You, with Proposals & Installation and qualified Class A staff",
   why:"The customer record supports preliminary proposal work but does not yet show a verified final customer proposal.",
-  how:["Open the current preparation note and source-linked OpenSolar input worksheet.","Have the actual customer, bill facts, site and appropriate equipment assumptions checked.","Prepare and save the draft in Class A-branded OpenSolar; record the exact draft project and version.","Ask qualified Class A staff to review technical compliance, design and price before any owner approval."],
-  finished:"The exact saved draft and matching qualified Class A technical/pricing review are recorded; nothing has been sent to the customer.",
+  how:["Open the current preparation note and source-linked OpenSolar input worksheet.","Have the actual customer, bill facts, site and appropriate equipment assumptions checked.","Prepare and save the draft in Class A-branded OpenSolar; record the exact draft project and version.","Resolve unsupported design, compliance or price assumptions with qualified Class A staff as needed; do not claim engineering sign-off."],
+  finished:"The exact saved draft and source-supported assumptions are recorded; nothing has been sent to the customer.",
   anchor:"#work-handoff-title"
  },
  classA:{
@@ -56,9 +57,9 @@ const ADVICE={
  },
  approval:{
   title:"Check the exact proposal and decide whether to approve delivery",
-  who:"You, with Class A's qualified technical review already recorded",
-  why:"A reviewed proposal must still match its source facts and receive exact owner authorization before any customer delivery.",
-  how:["Open the exact approved-by-Class-A OpenSolar project and version.","Check the savings assumptions, equipment, price, incentives, warranty, terms and PDF with the source assessment.","Check the customer's correct recipient address and existing lawful contact permission.","Approve the exact PDF and covering message only in the original guarded form, or request changes."],
+  who:"You, with qualified Class A support for unresolved technical questions",
+  why:"The exact saved proposal must match its source facts and receive owner authorization before any customer delivery.",
+  how:["Open the exact saved OpenSolar project and version; do not imply Class A engineering approval unless separately recorded.","Check the savings assumptions, equipment, price, incentives, warranty, terms and PDF with the source assessment.","Check the customer's correct recipient address and existing lawful contact permission.","Approve the exact PDF and covering message only in the original guarded form, or request changes."],
   finished:"The exact proposal version, reviewed PDF, recipient and owner authorization are recorded; delivery has not yet been assumed.",
   anchor:"#lifecycle-title"
  },
@@ -179,8 +180,9 @@ const validAuthorization=(r,now)=>{
  if(!r||r.owner_authorized_delivery!==true||!isText(r.proposal_document_id))return false;
  const date=String(r.valid_until||"");
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;
- const expires=Date.parse(date+"T23:59:59.999Z");
- return Number.isFinite(expires)&&now.getTime()<=expires;
+ const calendar=Date.parse(date+"T00:00:00Z");
+ if(!Number.isFinite(calendar)||new Date(calendar).toISOString().slice(0,10)!==date||!Number.isFinite(now.getTime()))return false;
+ return melbourneDateKey(now)<=date;
 };
 export function buildProjectGuide(readiness,lifecycle,milestones,{selectedKey=null,now=new Date()}={}){
  if(!readiness||!lifecycle||!milestones||!Array.isArray(lifecycle.lifecycle)||!Array.isArray(milestones.milestones)||
