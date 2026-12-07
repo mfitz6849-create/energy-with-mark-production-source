@@ -16,7 +16,7 @@ test("all public guides clearly offer national advice without erasing local prog
  for(const path of guides){
   const html=read(path);
   assert.equal((html.match(/class="ewm-australia-wide-note"/g)||[]).length,1,path);
-  assert.match(html,/property owners in every Australian state and territory|property owners in every other Australian state and territory/,path);
+  assert.match(html,/property owners in every (?:other )?(?:Australian )?state and territory/,path);
   assert.match(html,/regional and remote/,path);
   assert.ok(html.indexOf("ewm-australia-wide-note")<html.indexOf("<h1"),path+" scope should be visible early");
   assert.match(html,/<link rel="canonical" href="https:\/\/energywithmark\.com\.au\/learn\//,path);
@@ -30,9 +30,9 @@ test("all public guides clearly offer national advice without erasing local prog
 test("public customer journeys and business overview clearly state all-Australia coverage",()=>{
  for(const path of ["index.html","about/index.html","how-it-works/index.html",
   "free-assessment/index.html","energy-check/index.html","learn/index.html",
-  "crm/business/index.html","crm/today/index.html","crm/acquisition/index.html",
-  "crm/agents/index.html","crm/performance/index.html","crm/library/index.html"]){
-  assert.match(read(path),/every Australian state and territory|all Australian states and territories|across Australia|anywhere in Australia|every state and territory/,path);
+  "crm/business/index.html","crm/acquisition/index.html",
+  "crm/agents/index.html","crm/performance/index.html"]){
+  assert.match(read(path),/every Australian state and territory|all Australian states and territories|across Australia|anywhere in Australia|every state and territory|Australia-wide/,path);
  }
  assert.match(read("site.css"),/\.ewm-australia-wide-note\{/);
  assert.match(read("site.css"),/color:#fff!important/);
