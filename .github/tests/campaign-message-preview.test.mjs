@@ -16,7 +16,12 @@ test("Owner preview renders only the saved Game On template against an existing 
  assert.match(endpoint,/preview_only:true,saved:false,external_email_sent:false/);
  assert.match(endpoint,/renderCampaignMessage\(campaign,row,row\.verified_facts,unsubscribeUrl\)/);
  assert.doesNotMatch(endpoint,/INSERT INTO|UPDATE acquisition_|DELETE FROM|sendEmail\(|sendProspect\(/i);
- assert.match(ui,/Preview latest saved Game On draft \(test only\)/);
+ assert.match(ui,/Test new Game On V2 generation \(preview only\)/);
+ assert.match(ui,/&test_v2=1/);
+ assert.match(endpoint,/inspectGameOnPreview\(internalMessage,JSON\.stringify\(packet\),plan,new Date\(\)\)/);
+ assert.match(endpoint,/renderCampaignMessage\(inspected\.campaign,checked\.prospect,\s*checked\.prospect\.verified_facts,unsubscribeUrl\)/);
+ assert.match(endpoint,/if\(!Object\.values\(checks\)\.every\(Boolean\)\)/);
+ assert.match(endpoint,/preview_only:true,test_only:true,saved:false,prospect_created:false,\s*external_email_sent:false/);
  assert.match(ui,/api\/crm\/campaign-message-preview\?campaign_id=/);
- assert.match(ui,/PREVIEW ONLY — no email sent and no record saved/);
+ assert.match(ui,/PREVIEW ONLY [\u2013\u2014-] no email sent, prospect created or record saved/);
 });

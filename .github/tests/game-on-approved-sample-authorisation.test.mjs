@@ -63,11 +63,14 @@ test("Campaign POST checks approval in the database, reuses it, and still requir
 test("Game On's separate internal V2 handoff validates contact evidence but renders all email copy from the saved campaign template",()=>{
  const worker=source("../../workers/energy-with-mark-follow-up/src/gameon-outreach-preview.js");
  assert.match(worker,/validateCompletedOutreach\(item,now\)/);
- assert.match(worker,/renderCampaignMessage\(campaign,p,p\.verified_facts,link\)/);
- assert.match(worker,/const body=rendered\?\.body/);
+ assert.match(worker,/renderCampaignMessage\(campaign,p,autoEligible\?why\.fact:p\.verified_facts,unsub\)/);
+ assert.match(worker,/const why=findVerifiedWhy\(item,p,now\)/);
+ assert.match(worker,/if\(!autoEligible\)return \{status:"held",reason:"current_gameon_campaign_authorisation_unavailable"\}/);
+ assert.match(worker,/const body=withApprovedEmailSignature\(rendered\?\.body\|\|""\)/);
  assert.match(worker,/subject=rendered\?\.subject/);
  assert.doesNotMatch(worker,/withApprovedEmailSignature\(checked\.body/);
- assert.match(worker,/status:"held",reason:"gameon_template_or_verified_club_fact_missing"/);
+ assert.match(worker,/status:"held",reason:"producer_verified_first_party_fact_missing"/);
+ assert.match(worker,/status:"held",reason:"current_gameon_copy_incomplete"/);
 });
 
 

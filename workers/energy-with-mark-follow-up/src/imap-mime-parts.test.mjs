@@ -65,3 +65,11 @@ test('Reconstructed headers and MIME parts cannot inject boundaries or headers',
   /imap_reconstruction_part_unsafe/);
  assert.equal(build({from:'Club <club@example.com>'},'A reply').includes('X-EWM-Source-UID: 123:51'),true);
 });
+
+
+test("BODYSTRUCTURE accepts reversed legal attribute order but requires exact UID and complete tree",()=>{
+ const reversed='* 2 FETCH (BODYSTRUCTURE '+plain+' UID 51)';
+ assert.deepEqual(planSelectedMimeParts(reversed,uid),planSelectedMimeParts(response(plain),uid));
+ assert.throws(()=>planSelectedMimeParts(reversed,52),/imap_structure_uid_mismatch/);
+ assert.throws(()=>planSelectedMimeParts('* 2 FETCH (BODYSTRUCTURE '+plain+' UID 51 UID 51)',uid));
+});

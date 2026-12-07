@@ -16,18 +16,20 @@ test("unavailable time restricts labels and requires valid intervals", () => {
   assert.deepEqual(validateOwnerAvailabilityBlock(sample, Date.parse("2026-10-28T00:00:00Z")), sample);
   assert.equal(isAvailabilityBlockId(sample.id), true);
   assert.equal(isAvailabilityBlockId("not-a-uuid"), false);
-  assert.match(validateOwnerAvailabilityBlock({ ...sample, label: "Medical details" }).error, /listed availability label/);
-  assert.match(validateOwnerAvailabilityBlock({ ...sample, ends_at: sample.starts_at }).error, /valid future/);
+  assert.match(validateOwnerAvailabilityBlock({ ...sample, label: "Medical details" }, Date.parse("2026-10-28T00:00:00Z")).error, /listed availability label/);
+  assert.match(validateOwnerAvailabilityBlock({ ...sample, ends_at: sample.starts_at }, Date.parse("2026-10-28T00:00:00Z")).error, /valid future/);
 });
 test("Melbourne inputs are interpreted as Melbourne time in both seasons", () => {
   assert.equal(melbourneLocalInstant("2026-10-28", 9, 30), "2026-10-27T22:30:00.000Z");
   assert.equal(melbourneLocalInstant("2026-06-15", 9, 30), "2026-06-14T23:30:00.000Z");
   assert.equal(melbourneLocalInstant("2026-10-04", 2, 30), null);
 });
-test("database migration sequence keeps existing analytics and adds new 0026", async () => {
+test("database migration sequence preserves analytics and availability through 0037", async () => {
   const files = (await readdir(new URL("../../migrations/", import.meta.url))).filter(name => /^\d{4}_.+\.sql$/.test(name)).sort();
-  assert.equal(files.length, 26);
-  assert.deepEqual(files.map(name => Number(name.slice(0,4))), Array.from({ length: 26 }, (_, i) => i + 1));
+  const {ALL_NAMES}=await import('../../functions/production-migration-engine.mjs');
+  assert.equal(files.length,37);
+  assert.deepEqual(files,ALL_NAMES);
+  assert.deepEqual(files.map(name => Number(name.slice(0,4))), Array.from({ length: 37 }, (_, i) => i + 1));
   assert.ok(files.includes("0022_anonymous_analytics_aggregate.sql"));
   assert.ok(files.includes("0026_owner_unavailability_blocks.sql"));
   assert.match(await read("../../migrations/0026_owner_unavailability_blocks.sql"), /CREATE TABLE IF NOT EXISTS owner_unavailability_blocks/);

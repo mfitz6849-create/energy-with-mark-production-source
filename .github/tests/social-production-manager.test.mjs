@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {planSocialProductionQueue} from "../../functions/social-production-manager.mjs";
+import {planSocialProductionQueue,collectVerifiedBatchItems} from "../../functions/social-production-manager.mjs";
 const a="a".repeat(64),b="b".repeat(64),c="c".repeat(64);
 const cat=[
  {kind:"video",source_id:"EWM_VIDEO_900",title:"Finished approved farm energy video",
@@ -46,4 +46,53 @@ test("outdated or duplicate catalogue entries are not elevated to approval",()=>
  library_path:"/Energy With Mark/Social Media Studio/farm_r2.mp4"}]});
  assert.ok(r.items.every(x=>x.stage==="original_not_received"));
  assert.equal(r.items.length,1);
+});
+
+
+test("verified publication evidence is item-scoped, unique and distinct from scheduling",()=>{
+ const good={batch_id:"p",item_id:"one",provider:"native",provider_post_id:"post1",
+  reported_state:"published",evidence_class:"provider_readback_verified",verified_at:"2026-11-20T00:00:00Z"};
+ const r=collectVerifiedBatchItems("p",[{item_id:"one"},{item_id:"two"},{item_id:"three"}],[
+  good,{...good,provider_post_id:"duplicate"},
+  {...good,item_id:"two",reported_state:"scheduled"},
+  {...good,item_id:"three",evidence_class:"owner_reported_unverified"},
+  {...good,item_id:"three",verified_at:"not-a-date"},
+  {...good,item_id:"outside"},
+  {...good,batch_id:"other",item_id:"three"},
+  {...good,item_id:"three",reported_state:"failed"}
+ ]);
+ assert.deepEqual([...r.reported],["one","two"]);
+ assert.deepEqual([...r.published],["one"]);
+});
+test("fully published exact approved batch is retired without remaking its original media",()=>{
+ const batch={id:"p",status:"approved_pending_handoff",manifest:{items:[
+  {item_id:"one",asset_sha256:a},{item_id:"two",asset_sha256:a}
+ ]},reported_count:2,verified_published_count:2};
+ const r=planSocialProductionQueue({catalogue:cat,batches:[batch]});
+ assert.deepEqual(r.completed_batch_ids,["batch:p"]);
+ assert.equal(r.summary.verified_published_batches,1);
+ assert.ok(!r.items.some(x=>x.id==="batch:p"||x.source_id==="EWM_VIDEO_900"));
+ assert.equal(r.summary.posts_published_by_manager,0);
+});
+test("scheduled, partial, unapproved and inconsistent evidence cannot retire an approved batch",()=>{
+ const manifest={items:[{item_id:"one"},{item_id:"two"}]};
+ const r=planSocialProductionQueue({batches:[
+  {id:"scheduled",status:"approved_pending_handoff",manifest,reported_count:2,verified_published_count:0},
+  {id:"partial",status:"approved_pending_handoff",manifest,reported_count:2,verified_published_count:1},
+  {id:"one",status:"approved_pending_handoff",manifest,reported_count:1,verified_published_count:1},
+  {id:"unapproved",status:"pending_owner_approval",manifest,reported_count:2,verified_published_count:2},
+  {id:"inconsistent",status:"approved_pending_handoff",manifest,reported_count:0,verified_published_count:2},
+  {id:"invalid-count",status:"approved_pending_handoff",manifest,reported_count:2,verified_published_count:99},
+  {id:"empty",status:"approved_pending_handoff",manifest:{items:[]},reported_count:0,verified_published_count:0}
+ ]});
+ assert.deepEqual(r.completed_batch_ids,[]);
+ const stages=Object.fromEntries(r.items.map(x=>[x.id,x.stage]));
+ assert.equal(stages["batch:scheduled"],"provider_readback_pending");
+ assert.equal(stages["batch:partial"],"provider_readback_pending");
+ assert.equal(stages["batch:one"],"scheduling_partially_reported");
+ assert.equal(stages["batch:unapproved"],"owner_schedule_review");
+ assert.equal(stages["batch:inconsistent"],"scheduling_pending");
+ assert.equal(stages["batch:invalid-count"],"provider_readback_pending");
+ assert.equal(stages["batch:empty"],"scheduling_pending");
+ assert.ok(r.items.every(x=>x.publishing_authorized===false));
 });

@@ -2,6 +2,7 @@
 // content approval, rights, public-media release or external provider actions.
 import {screenRecentStudioCandidates} from "./studio-candidate-version-policy.mjs";
 import {validateStudioLibraryItem} from "./studio-library-intake.mjs";
+import {verifiedDatabaseRow} from "./social-receipt-reconciliation.mjs";
 const HEX=/^[a-f0-9]{64}$/i;
 const safe=(v,max=240)=>String(v??"").slice(0,max);
 const row=(id,source_id,kind,title,stage,priority,next_action,blockers,sha256="",detail="")=>({
@@ -11,6 +12,18 @@ const row=(id,source_id,kind,title,stage,priority,next_action,blockers,sha256=""
  detail:safe(detail,280),approval_needed:stage==="owner_content_review"||
   stage==="owner_schedule_review",publishing_authorized:false
 });
+// Use the same verified-provider predicate as the canonical CRM receipt reader.
+export function collectVerifiedBatchItems(batchId,items,providerRows){
+ const ids=new Set((items||[]).map(x=>String(x?.item_id||"")).filter(Boolean));
+ const reported=new Set(),published=new Set();
+ for(const r of providerRows||[]){
+  if(String(r?.batch_id||"")!==String(batchId)||!ids.has(String(r?.item_id||""))||!verifiedDatabaseRow(r))continue;
+  const itemId=String(r.item_id);
+  reported.add(itemId);
+  if(r.reported_state==="published")published.add(itemId);
+ }
+ return {reported,published};
+}
 export function planSocialProductionQueue({catalogue=[],receipts=[],videoDecisions=[],batches=[],releaseEvidence=[]}={}){
  if(!Array.isArray(catalogue)||catalogue.length>200||
   !Array.isArray(receipts)||receipts.length>300||
@@ -41,7 +54,7 @@ export function planSocialProductionQueue({catalogue=[],receipts=[],videoDecisio
  }
  const decisions=new Map(videoDecisions.map(v=>[v.source_id+"|"+v.sha256,v]));
  const evidence=new Map(releaseEvidence.map(v=>[v.source_id,v]));
- const items=[],known=new Set();
+ const items=[],known=new Set(),completedBatchIds=[];
  for(const x of sources){
   const kind=x.kind==="video"?"social_video":"social_artwork";
   const hash=x.source_sha256.toLowerCase();
@@ -114,7 +127,14 @@ export function planSocialProductionQueue({catalogue=[],receipts=[],videoDecisio
   if(!batch?.id)continue;
   const total=Array.isArray(batch?.manifest?.items)?batch.manifest.items.length:0;
   const reported=Math.min(total,Math.max(0,Number(batch.reported_count)||0));
+  const candidatePublished=batch.verified_published_count;
+  const published=Number.isSafeInteger(candidatePublished)&&candidatePublished>=0&&candidatePublished<=reported?candidatePublished:0;
   const first=batch.manifest?.items?.[0]||{};
+  // Preserve immutable approval and history; do not create new scheduling work.
+  if(["approved_pending_handoff","handoff_pending","reported_unverified"].includes(batch.status)&&total>0&&published===total){
+   completedBatchIds.push("batch:"+safe(batch.id,100));
+   continue;
+  }
   if(batch.status==="held"){
    if(typeof batch.owner_feedback==="string"&&batch.owner_feedback.trim().length>=10)
     items.push(row("batch:"+safe(batch.id,100),safe(first.studio_source_id,80),
@@ -142,10 +162,11 @@ export function planSocialProductionQueue({catalogue=[],receipts=[],videoDecisio
    stage==="scheduling_pending"?["Approval exists but no provider schedule is recorded for this batch."]:
    ["Work receipts are provisional until independent provider readback; never duplicate already reported slots."],
    safe(first.asset_sha256,64),
-   reported+" of "+total+" item(s) have privately recorded scheduling reports."));
+   reported+" of "+total+" item(s) have recorded scheduling or publication evidence; "+published+" independently confirmed published."));
  }
  items.sort((a,b)=>a.priority-b.priority||a.stage.localeCompare(b.stage)||a.id.localeCompare(b.id));
- return {items,summary:{
+ return {items,completed_batch_ids:completedBatchIds,summary:{
+  verified_published_batches:completedBatchIds.length,
   tracked:items.length,approved_video_release_work:items.filter(x=>x.stage==="approved_release_checks").length,
   missing_originals:items.filter(x=>x.stage==="original_not_received").length,
   image_packages_to_finish:items.filter(x=>x.stage==="post_package_needed").length,

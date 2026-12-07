@@ -13,21 +13,29 @@ export async function refreshUnsentCampaignDrafts(env,campaign){
    p.organization_name,p.contact_name,p.verified_facts
  FROM acquisition_outreach_drafts d JOIN acquisition_prospects p ON p.id=d.prospect_id
  WHERE d.campaign_id=? AND d.status IN ('held','review_ready')
+ AND CASE WHEN json_valid(d.eligibility_snapshot_json)
+   THEN json_extract(d.eligibility_snapshot_json,'$.email_message_revision') IS NOT ? ELSE 1 END
  AND NOT EXISTS(SELECT 1 FROM acquisition_outreach_deliveries x WHERE x.draft_id=d.id
    AND x.status IN ('sent','sending','uncertain'))
- ORDER BY d.created_at DESC LIMIT 60`).bind(campaign.id).all();
- let refreshed=0,held=0,skipped=0;
+ ORDER BY d.created_at DESC,d.id DESC LIMIT 60`).bind(campaign.id,message.revision).all();
+ let refreshed=0,held=0,skipped=0,conflicts=0;
  for(const d of results){
-  let snapshot;try{snapshot=JSON.parse(String(d.eligibility_snapshot_json||"{}"))}catch{snapshot={};}
-  if(snapshot.email_message_revision===message.revision){skipped++;continue;}
+  let snapshot;try{snapshot=JSON.parse(String(d.eligibility_snapshot_json||"{}"))}catch{snapshot=null;}
+  const snapshotValid=!!snapshot&&typeof snapshot==='object'&&!Array.isArray(snapshot);
+  if(snapshotValid&&snapshot.email_message_revision===message.revision){skipped++;continue;}
+  // Preserve original evidence and refuse concurrent changes.
+  const identity=[d.id,campaign.id,d.status,d.subject,d.body,d.body_sha256,d.eligibility_snapshot_json];
   const token=String(d.body||"").match(URL_TOKEN)?.[0];
-  if(!token){
+  if(!token||!snapshotValid){
    const row=await db.prepare(`UPDATE acquisition_outreach_drafts SET status='held'
-    WHERE id=? AND campaign_id=? AND status='review_ready'
+    WHERE id=? AND campaign_id=? AND status=? AND status='review_ready'
+    AND subject=? AND body=? AND body_sha256=? AND eligibility_snapshot_json=?
     AND NOT EXISTS (SELECT 1 FROM acquisition_outreach_deliveries x
       WHERE x.draft_id=acquisition_outreach_drafts.id AND x.status IN ('sent','sending','uncertain'))`)
-    .bind(d.id,campaign.id).run();
-   held+=Number(row?.meta?.changes||0);continue;
+    .bind(...identity).run();
+   const changes=Number(row?.meta?.changes||0);held+=changes;
+   if(!changes&&d.status==='review_ready')conflicts++;else if(!changes)skipped++;
+   continue;
   }
   let next;
   try{
@@ -37,22 +45,27 @@ export async function refreshUnsentCampaignDrafts(env,campaign){
    next={subject:rendered.subject,body,hash:await hash(body)};
   }catch{
    const stopped=await db.prepare(`UPDATE acquisition_outreach_drafts SET status='held'
-    WHERE id=? AND campaign_id=? AND status='review_ready'
+    WHERE id=? AND campaign_id=? AND status=? AND status='review_ready'
+    AND subject=? AND body=? AND body_sha256=? AND eligibility_snapshot_json=?
     AND NOT EXISTS(SELECT 1 FROM acquisition_outreach_deliveries x
       WHERE x.draft_id=acquisition_outreach_drafts.id AND x.status IN ('sent','sending','uncertain'))`)
-    .bind(d.id,campaign.id).run();
-   held+=Number(stopped?.meta?.changes||0);continue;
+    .bind(...identity).run();
+   const changes=Number(stopped?.meta?.changes||0);held+=changes;
+   if(!changes&&d.status==='review_ready')conflicts++;else if(!changes)skipped++;
+   continue;
   }
   const snap=JSON.stringify({...snapshot,email_message_revision:message.revision,
    message_changed_by_owner:true,message_reapproval_required:true,send_requires_live_recheck:true});
   const result=await db.prepare(`UPDATE acquisition_outreach_drafts
    SET subject=?,body=?,body_sha256=?,eligibility_snapshot_json=?,status='held'
-   WHERE id=? AND campaign_id=? AND status IN ('held','review_ready')
+   WHERE id=? AND campaign_id=? AND status=? AND status IN ('held','review_ready')
+    AND subject=? AND body=? AND body_sha256=? AND eligibility_snapshot_json=?
     AND NOT EXISTS(SELECT 1 FROM acquisition_outreach_deliveries x
       WHERE x.draft_id=acquisition_outreach_drafts.id AND x.status IN ('sent','sending','uncertain'))`)
-   .bind(next.subject,next.body,next.hash,snap,d.id,campaign.id).run();
-  refreshed+=Number(result?.meta?.changes||0);
+   .bind(next.subject,next.body,next.hash,snap,...identity).run();
+  const changes=Number(result?.meta?.changes||0);refreshed+=changes;
+  if(!changes)conflicts++;
  }
- return {status:"reconciled_unsent_only",refreshed,held,skipped,limited:results.length===60,
+ return {status:conflicts?"needs_review":"reconciled_unsent_only",refreshed,held,skipped,conflicts,limited:results.length===60,
   note:"Changed drafts remain held for review. Original approvals and sent messages are untouched."};
 }

@@ -6,7 +6,7 @@ test("owner readiness page shows read-only release status without writing or tri
  const js=await readFile(new URL("../../crm/setup/production-release.js",import.meta.url),"utf8");
  assert.match(html,/id="production-release-report"/);
  assert.match(html,/id="production-release-refresh"/);
- assert.match(html,/src="\/crm\/setup\/production-release\.js"/);
+ assert.match(html,/src="\/crm\/setup\/production-release\.js(?:\?v=[a-z0-9-]+)?"/);
  for(const value of ["history_missing","history_diverged","migrations_pending","history_observed_not_certified"]){
   assert.ok(js.includes(value));
  }

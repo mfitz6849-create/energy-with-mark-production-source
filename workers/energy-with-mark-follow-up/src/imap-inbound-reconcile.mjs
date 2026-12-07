@@ -7,6 +7,8 @@
  import {identifyLarkBounce,processAcquisitionBounce} from "./acquisition-bounce.js";
 
  const CURSOR="IMAP:INBOX",HOLD_PREFIX="IMAP:HOLD:",AUDIT_PREFIX="IMAP:PROCESSED:";
+ const LEGACY_NOTICE_HOLD="review:imap_delivery_notice_requires_review";
+ const LEGACY_NOTICE_ATTEMPTED=LEGACY_NOTICE_HOLD+":legacy_native_v1_attempted";
  // Only deterministic message-level parsing and unmatched delivery notices
  // can be quarantined. Infrastructure, D1 and unknown failures block progress.
  const MESSAGE_REVIEW_CODES=new Set([
@@ -21,6 +23,13 @@
  function reviewReason(error){
   const code=String(error?.message||"");
   return MESSAGE_REVIEW_CODES.has(code)?"review:"+code:null;
+ }
+ function allowProviderNativeNotice(smtpNotice,message){
+  if(!smtpNotice?.checked||smtpNotice.matched||smtpNotice.reason!=="original_identity_missing")return false;
+  const body=String(message?.body||"");
+  if(body.length>20000||/<ewm\.[^>\r\n]{1,200}@energywithmark\.com\.au>/i.test(body))return false;
+  const native=identifyLarkBounce(message,body);
+  return native?.valid===true && native.recipients.length===1 && native.failure.disposition!=="unclassified";
  }
  function stateOf(value){
   if(!value)return null;
@@ -67,17 +76,20 @@
  // messages per run, and no individual UID more often than every 30 minutes.
  async function pendingDateReview(db,last,now){
   if(!last)return [];
-  const rows=await db.prepare(`SELECT folder_id FROM lark_mail_folder_sync_state
-    WHERE folder_id LIKE 'IMAP:HOLD:%' AND page_token='missing_internaldate'
+  const rows=await db.prepare(`SELECT folder_id,page_token FROM lark_mail_folder_sync_state
+    WHERE folder_id LIKE 'IMAP:HOLD:%' AND page_token IN ('missing_internaldate',?)
       AND backfill_complete=0 AND datetime(updated_at)<=datetime(?,'-30 minutes')
-    ORDER BY updated_at LIMIT 8`).bind(now.toISOString()).all();
+    ORDER BY updated_at LIMIT 12`).bind(LEGACY_NOTICE_HOLD,now.toISOString()).all();
   const selected=[];
   for(const row of rows.results||[]){
    const match=/^IMAP:HOLD:(\d+):(\d+)$/.exec(String(row.folder_id));
    if(!match||match[1]!==String(last.uidvalidity))continue;
    const uid=Number(match[2]);
    if(Number.isSafeInteger(uid)&&uid>0&&uid<=last.lastUid){
-    selected.push({folderId:row.folder_id,uid});
+    const notice=row.page_token===LEGACY_NOTICE_HOLD;
+    // At most one versioned legacy delivery-notice retry per run.
+    if(notice&&selected.some(x=>x.notice))continue;
+    selected.push({folderId:row.folder_id,uid,token:row.page_token,notice});
     if(selected.length===3)break;
    }
   }
@@ -109,21 +121,24 @@
  }
 
  // Recovery uses only pre-triaged holds and at most one MIME message per Cron.
- // A prior error marks the hold as body-unavailable, avoiding repeated downloads.
+ // One bounded retry of pre-v2 body-unavailable evidence after the MIME parser repair.
+ // Any v2 failure retains the hold with an explicit version marker; never retry it automatically.
  async function pendingSelectiveBodyRecovery(db,last,now){
   if(!last)return null;
   const rows=await db.prepare(`SELECT folder_id,page_token FROM lark_mail_folder_sync_state
    WHERE folder_id LIKE 'IMAP:HOLD:%' AND backfill_complete=0
     AND page_token LIKE 'oversize:%:header_triaged_%'
+    AND (page_token LIKE '%:header_triaged_other' OR page_token LIKE '%:header_triaged_possible_optout'
+      OR page_token LIKE '%:header_triaged_possible_bounce' OR page_token LIKE '%:body_unavailable')
     AND datetime(updated_at)<=datetime(?,'-30 minutes')
-   ORDER BY CASE WHEN page_token LIKE '%possible_optout' THEN 0
-    WHEN page_token LIKE '%possible_bounce' THEN 1 ELSE 2 END,updated_at
+   ORDER BY CASE WHEN page_token LIKE '%:header_triaged_possible_optout%' THEN 0
+    WHEN page_token LIKE '%:header_triaged_possible_bounce%' THEN 1 ELSE 2 END,updated_at
    LIMIT 12`).bind(now.toISOString()).all();
   for(const row of rows.results||[]){
    const match=/^IMAP:HOLD:(\d+):(\d+)$/.exec(String(row.folder_id));
    const token=String(row.page_token||"");
    if(!match||match[1]!==String(last.uidvalidity)||
-     !/^oversize:\d+:header_triaged_(?:possible_optout|possible_bounce|other)$/.test(token))
+     !/^oversize:\d+:header_triaged_(?:possible_optout|possible_bounce|other)(?::body_unavailable)?$/.test(token))
     continue;
    const uid=Number(match[2]);
    if(Number.isSafeInteger(uid)&&uid>0&&uid<=last.lastUid)
@@ -165,19 +180,25 @@
    oversizeReviewUids:oversized.map(item=>item.uid),
    oversizeContentUid:selective?.uid??null});
   let processed=0,replies=0,bounces=0,held=0,recovered=0,uid=last?.lastUid||0;
-  async function reconcileReadable(item,auditKey=null){
+  async function reconcileReadable(item,auditKey=null,deliveryNoticeOnly=false){
    const msg=await parseInboundMime(item.raw,item.receivedAt);
    if(auditKey){
     const prior=await env.DB.prepare("SELECT page_token FROM lark_mail_folder_sync_state WHERE folder_id=?").bind(auditKey).first();
     if(prior){
      const value=JSON.parse(prior.page_token);
      if(value.message_id!==msg.message_id)throw Error("imap_audit_identity_conflict");
+     if(deliveryNoticeOnly&&value.disposition!=="delivery_notice_reconciled")
+      throw Error("imap_delivery_notice_requires_review");
      return;
     }
    }
    let disposition="delivery_notice_reconciled";
+   // A historical delivery hold must not be reclassified as ordinary mail
+   // simply because a new parser returned different content.
+   if(deliveryNoticeOnly&&!parseSmtpDeliveryNotice(msg).checked&&!identifyLarkBounce(msg,msg.body)?.is_notice)
+    throw Error("imap_delivery_notice_requires_review");
    const smtpNotice=await processSmtpDeliveryNotice(env,msg,item.receivedAt);
-   if(smtpNotice.checked){
+   if(smtpNotice.checked&&!allowProviderNativeNotice(smtpNotice,msg)){
     if(!smtpNotice.matched)throw Error("imap_delivery_notice_requires_review");
     bounces+=smtpNotice.new_events||0;
    }else{
@@ -232,6 +253,27 @@
   }
   for(const review of reviews){
    const item=(batch.reviewMessages||[]).find(value=>value.uid===review.uid);
+   if(review.notice){
+    // Use the existing read-only, size-bounded UID fetch. Preserve the
+    // unresolved hold on any deterministic failure; no automatic repeat.
+    let reconciled=false,attempted=Boolean(item)||(batch.reviewFailures||[]).includes(review.uid);
+    if(item&&item.oversize!==true&&item.unreadable!==true){
+     try{
+      await reconcileReadable(item,AUDIT_PREFIX+batch.uidvalidity+":"+review.uid,true);
+      reconciled=true;
+     }catch(error){
+      if(!reviewReason(error))throw error;
+     }
+    }
+    if(attempted){
+     const changed=await env.DB.prepare(`UPDATE lark_mail_folder_sync_state
+       SET page_token=?,backfill_complete=?,updated_at=CURRENT_TIMESTAMP
+       WHERE folder_id=? AND page_token=? AND backfill_complete=0`)
+      .bind(reconciled?"reconciled_legacy_notice":LEGACY_NOTICE_ATTEMPTED,reconciled?1:0,review.folderId,review.token).run();
+     if(reconciled)recovered+=Number(changed?.meta?.changes||0);
+    }
+    continue;
+   }
    if(!item){
     // A failed old-UID retry cannot roll back successfully fetched new mail.
     // The held message remains unresolved; future retries are throttled.
@@ -279,7 +321,7 @@
    let reconciled=false;
    if(batch.oversizeRecovered?.uid===selective.uid){
     try{
-     await reconcileReadable(batch.oversizeRecovered);
+     await reconcileReadable(batch.oversizeRecovered,AUDIT_PREFIX+batch.uidvalidity+":"+selective.uid);
      // Idempotency-safe CRM effects MUST finish before clearing the original
      // unresolved oversized hold. A partial/unknown parser failure never clears.
      const changed=await env.DB.prepare(`UPDATE lark_mail_folder_sync_state
@@ -298,7 +340,7 @@
     const changed=await env.DB.prepare(`UPDATE lark_mail_folder_sync_state
       SET page_token=?,updated_at=CURRENT_TIMESTAMP
       WHERE folder_id=? AND page_token=? AND backfill_complete=0`)
-     .bind(selective.token+':body_unavailable',selective.folderId,selective.token).run();
+     .bind(selective.token.replace(/:body_unavailable$/,'')+':body_unavailable:mime_v2_attempted',selective.folderId,selective.token).run();
     selectiveUnavailable+=Number(changed?.meta?.changes||0);
    }
   }
