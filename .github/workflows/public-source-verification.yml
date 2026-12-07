@@ -1,0 +1,34 @@
+name: Public source verification
+on:
+  pull_request:
+    branches: [clean-slate-pages]
+  push:
+    branches: [clean-slate-pages]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-source-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  public-source-contracts:
+    if: github.repository == 'mfitz6849-create/energy-with-mark-production-source'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Validate exact SQL inventory locally
+        run: node .github/scripts/validate-production-d1.mjs
+      - name: Verify reviewed static asset output
+        run: node scripts/build-public-assets.mjs
+      - name: Public source tests only, without private evidence
+        run: node .github/scripts/run-public-source-contracts.mjs
+      - name: Worker public unit and shared contract tests
+        if: always()
+        working-directory: workers/energy-with-mark-follow-up
+        run: node scripts/run-test-groups.mjs

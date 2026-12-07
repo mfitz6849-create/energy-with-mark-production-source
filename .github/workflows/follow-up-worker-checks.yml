@@ -65,6 +65,7 @@ permissions:
 
 jobs:
   worker-validation:
+    if: github.repository == 'mfitz6849-create/energy-with-mark-rebuild'
     name: Tests and Wrangler dry-run
     runs-on: ubuntu-latest
     defaults:
