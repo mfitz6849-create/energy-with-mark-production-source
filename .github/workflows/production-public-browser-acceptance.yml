@@ -18,6 +18,7 @@ permissions:
   contents: read
 jobs:
   test-public-customer-journey:
+    if: github.repository == 'mfitz6849-create/energy-with-mark-rebuild'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
