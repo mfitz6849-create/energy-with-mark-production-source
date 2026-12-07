@@ -1,4 +1,4 @@
-import {buildGrowthGuide} from "./owner-growth-policy.mjs?v=20261031-owner-easy2";
+import {buildGrowthGuide} from "./owner-growth-policy.mjs?v=20261207-source-opening1";
 const $=id=>document.getElementById(id);
 const panel=$("growth-owner-guide"),status=$("growth-owner-status"),warnings=$("growth-owner-warnings");
 const metrics=$("growth-owner-metrics"),list=$("growth-owner-list"),brief=$("growth-owner-brief");

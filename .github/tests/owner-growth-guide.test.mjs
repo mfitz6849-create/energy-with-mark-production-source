@@ -77,7 +77,7 @@ test("unavailable source is not an empty or send-ready list",()=>{
  assert.equal(g.metrics.length,0);
  assert.ok(g.warnings.length);
 });
-test("guided page is read-only and original national research, lawful contact and campaign controls are preserved",()=>{
+test("guide reads prospects and allows only explicit research-only contact evidence submission",()=>{
  const html=readFileSync(new URL("../../crm/acquisition/advanced/index.html",import.meta.url),"utf8");
  const guide=readFileSync(new URL("../../crm/acquisition/owner-growth-guide.mjs",import.meta.url),"utf8");
  const original=readFileSync(new URL("../../crm/acquisition/acquisition.js",import.meta.url),"utf8");
@@ -90,7 +90,15 @@ test("guided page is read-only and original national research, lawful contact an
  assert.match(html,/id="research-csv-file"/);
  assert.match(guide,/\/api\/crm\/acquisition-workspace/);
  assert.match(guide,/credentials:"same-origin"/);
- assert.doesNotMatch(guide,/method\s*:\s*["'](?:POST|PUT|PATCH|DELETE)["']/);
+ const writes=guide.match(/method\s*:\s*["'](?:POST|PUT|PATCH|DELETE)["']/g)||[];
+ assert.deepEqual(writes,['method:"POST"']);
+ assert.match(guide,/contactForm\?\.addEventListener\("submit",async event=>/);
+ assert.match(guide,/fetch\("\/api\/crm\/acquisition-contact-review",\{\s+method:"POST"/);
+ assert.match(guide,/data\.marketing_permission!=="not_established"\|\|data\.email_sent!==false\|\|data\.campaign_created!==false/);
+ const contact=readFileSync(new URL("../../functions/api/crm/acquisition-contact-review.ts",import.meta.url),"utf8");
+ assert.match(contact,/contact_basis='none'/);
+ assert.match(contact,/campaign_id IS NULL AND contact_suppressed=0/);
+ assert.match(contact,/NOT EXISTS\(SELECT 1 FROM acquisition_outreach_drafts/);
  assert.match(original,/ewm:acquisition-loaded/);
  assert.match(original,/set_campaign_status/);
 });
@@ -98,8 +106,10 @@ test("guided page is read-only and original national research, lawful contact an
 test("source-specific unsent opening contains only saved recent business facts",()=>{
  const fresh=buildGrowthGuide(source(),now);
  assert.match(fresh.briefs[0].sample,/operating production kitchen/);
- assert.match(fresh.briefs[0].sample,/Unsent wording idea for review/);
+ assert.match(fresh.briefs[0].sample,/Unsent wording idea.*CHECK THE SOURCE FIRST/);
+ assert.match(fresh.briefs[0].sample,/Australian businesses/);
+ assert.doesNotMatch(fresh.briefs[0].sample,/\.\./);
  const stale=buildGrowthGuide(source([row({source_checked_at:"2025-01-01"})]),now);
- assert.doesNotMatch(stale.briefs[0].sample,/operating production kitchen/);
+ assert.equal(stale.briefs[0].sample,null);
  assert.ok(fresh.warnings.some(x=>x.includes("national research master is not independently synchronized")));
 });

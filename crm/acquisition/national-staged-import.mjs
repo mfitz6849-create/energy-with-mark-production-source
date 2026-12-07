@@ -45,7 +45,7 @@ async function refresh(){
 const AUTOKEY="ewm-run108-research-only-sync-attempt-v1";
 let pageAutoAttempted=false;
 function mayAutoTry(){
- try{if(sessionStorage.getItem(AUTOKEY)==="attempted"||sessionStorage.getItem(AUTOKEY)==="paused")return false;}
+ try{if(["running","attempted","paused","failed"].includes(sessionStorage.getItem(AUTOKEY)))return false;}
  catch{}return !pageAutoAttempted;
 }
 function remember(flag){
@@ -54,21 +54,23 @@ function remember(flag){
 }
 async function begin({automatic=false,baseline=null}={}){
  if(inProgress)return;
- try{baseline=baseline||await refresh();}
- catch(e){say(e instanceof Error?e.message:"Cannot verify the database.");return;}
- if(!baseline||baseline.staged_run!==RUN||baseline.staged_total!==COUNT||baseline.exact_id_and_name_verified<0){
-  say("The trusted research source could not be matched to Production. No import attempted.");return;
- }
- if(baseline.all_staged_records_present){
-  say("The exact reviewed research IDs are already present in the production CRM. No import was needed.");return;
- }
- // Owner-approved autonomous research-only intake when the signed-in CRM is opened.
- // A source import is NOT a marketing send or permission grant.
- // The owner can also resume the same guarded research-only batches with one click.
- if(automatic)remember("running");
+ // Reserve before the first await: manual and automatic entry points cannot overlap.
  inProgress=true;stopRequested=false;start.disabled=true;stop.disabled=false;
+ remember("running");
  let examined=0,inserted=0,duplicates=0,held=0,completed=false;
  try{
+  baseline=baseline||await refresh();
+  if(stopRequested){say("Research sync paused before any batch. No import attempted.");return;}
+  if(!baseline||baseline.staged_run!==RUN||baseline.staged_total!==COUNT||
+    !Number.isSafeInteger(baseline.exact_id_and_name_verified)||baseline.exact_id_and_name_verified<0||
+    baseline.exact_id_and_name_verified>COUNT){
+   throw Error("The trusted research source could not be matched to Production. No import attempted.");
+  }
+  if(baseline.all_staged_records_present){
+   completed=true;
+   say("The exact reviewed research IDs are already present in the production CRM. No import was needed.");return;
+  }
+  // Owner-approved autonomous research-only intake; never grants permission or sends mail.
   for(let offset=0;offset<COUNT;offset+=BATCH){
    if(stopRequested)break;
    say("Checking research batch "+(Math.floor(offset/BATCH)+1)+" of "+Math.ceil(COUNT/BATCH)+"…");

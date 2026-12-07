@@ -49,20 +49,31 @@ test("readback certifies source identity and explicitly refuses missing contact 
  assert.match(api,/requireOwner/);
  assert.match(api,/isOwnerApplicationHost/);
  assert.match(api,/cache-control":"private, no-store/);
- assert.match(api,/WHERE idempotency_key LIKE 'national:%'/);
+ assert.match(api,/WHERE idempotency_key IN \(/);
+ assert.match(api,/originalIds\.slice\(i,i\+90\)/);
+ assert.match(api,/\.bind\(\.\.\.keys\)/);
+ assert.match(api,/new Set\(originalIds\)\.size!==staged\.rows\.length/);
  assert.match(api,/norm\(item\.organization_name\)!==norm\(row\.organization_name\)/);
- assert.match(api,/item\.contact_basis!=="none"/);
+ assert.match(api,/const basis=String\(item\.contact_basis\|\|"none"\)/);
+ assert.match(api,/if\(Number\(item\.contact_suppressed\)===1\)\{suppressed\+\+;continue;\}/);
+ assert.match(api,/if\(basis==="verified_business_relevance"\)\{owner_reviewed_basis_recorded\+\+;continue;\}/);
+ assert.match(api,/if\(basis!=="none"\)\{other_basis_recorded\+\+;continue;\}/);
  assert.match(api,/all_staged_records_present/);
- assert.match(api,/not legal verification/);
+ assert.match(api,/do not prove legal send clearance/);
  assert.doesNotMatch(api,/onRequestPost|onRequestPut|onRequestDelete/);
 });
-test("owner-controlled one-click interface does not import on page load and can safely stop",()=>{
+test("owner-authorised research-only reconciliation uses guarded readback and can safely pause",()=>{
  const html=read("../../crm/acquisition/advanced/index.html");
  const code=read("../../crm/acquisition/national-staged-import.mjs");
  assert.match(html,/id="national-staged-import"/);
  assert.match(html,/id="national-staged-start"/);
  assert.match(html,/id="national-staged-stop"/);
- assert.match(code,/window\.confirm\(/);
+ assert.match(code,/if\(wrap\)void refresh\(\)\.then\(baseline=>/);
+ assert.match(code,/if\(mayAutoTry\(\)\)/);
+ assert.match(code,/void begin\(\{automatic:true,baseline\}\)/);
+ assert.match(code,/inProgress=true;stopRequested=false;start\.disabled=true;stop\.disabled=false;\s+remember\("running"\)/);
+ assert.match(code,/if\(stopRequested\)\{say\("Research sync paused before any batch/);
+ assert.match(code,/\["running","attempted","paused","failed"\]\.includes\(sessionStorage\.getItem\(AUTOKEY\)\)/);
  assert.match(code,/start\?\.addEventListener\("click",\(\)=>void begin\(\)\)/);
  assert.match(code,/stopRequested/);
  assert.match(code,/action:"import_prepared_national_run108_batch"/);
@@ -76,4 +87,31 @@ test("repaired acquisition event handler registers only one listener per page, n
  assert.match(code,/window\.addEventListener\("hashchange",showImportTarget\)/);
  assert.match(code,/document\.addEventListener\("ewm:acquisition-loaded",\(\)=>\{showImportTarget\(\);if\(panel\)void load\(\);\}\)/);
  assert.doesNotMatch(code,/document\.addEventListener\("ewm:acquisition-loaded",\(\)=>\{function showImportTarget/);
+});
+
+
+test("Manual and automatic import cannot overlap during source readback, and pause stops before writes",async()=>{
+ const {runInNewContext}=await import("node:vm");
+ const code=read("../../crm/acquisition/national-staged-import.mjs");
+ const nodes=new Map(),store=new Map();
+ const document={getElementById(id){if(!nodes.has(id))nodes.set(id,{disabled:false,textContent:"",listeners:{},addEventListener(k,f){this.listeners[k]=f;}});return nodes.get(id);},dispatchEvent(){}};
+ const sessionStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+ const pending=[],requests=[];
+ const reply=data=>({ok:true,redirected:false,status:200,headers:{get:()=> "application/json"},json:async()=>data});
+ const fetch=async(path,init={})=>{requests.push({path,method:init.method||"GET"});return new Promise(resolve=>pending.push(resolve));};
+ const baseline={ok:true,staged_run:108,staged_total:619,exact_id_and_name_verified:618,remaining:1,all_staged_records_present:false};
+ runInNewContext(code,{document,sessionStorage,fetch,CustomEvent:class {},console});
+ assert.equal(requests.length,1);
+ const start=nodes.get("national-staged-start"),stop=nodes.get("national-staged-stop");
+ start.listeners.click();start.listeners.click();
+ assert.equal(requests.length,2);
+ assert.equal(start.disabled,true);
+ stop.listeners.click();
+ pending[0](reply(baseline));pending[1](reply(baseline));
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(requests.length,2);
+ assert.ok(requests.every(r=>r.method==="GET"));
+ assert.equal(start.disabled,false);assert.equal(stop.disabled,true);
+ assert.equal([...store.values()][0],"paused");
+ assert.match(nodes.get("national-staged-status").textContent,/paused before any batch/);
 });

@@ -52,7 +52,7 @@ function reviewedProspect(p,now){
    !/(?:Research ID|NAT-|VIC-MFG-|ABN|NMI|kWh|consent|unverified|may|might|could|rebate|grant|http|@|\d{3,})/i.test(fact);
  const opening=factSupported&&concise?
   "Unsent wording idea — CHECK THE SOURCE FIRST: I came across "+title+
-  " while looking at local businesses. "+fact+
+  " while looking at Australian businesses. "+fact.replace(/[.]+$/,"")+
   ". Would you be open to a short, free conversation about your energy costs?":null;
  return {id:String(p.id||""),name:title,sector,state:state,label,score,
   address:[where,clean(p?.postcode,"")].filter(Boolean).join(" "),
