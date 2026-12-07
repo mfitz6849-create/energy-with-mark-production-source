@@ -23,10 +23,11 @@ const routes={
 };
 test("old indexed static URLs point to their single current 301 destination",async()=>{
  const lines=(await read("_redirects")).split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith("#")).map(s=>s.split(/\s+/));
- assert.equal(lines.length,Object.keys(routes).length);
+ const permanent=lines.filter(([, ,status])=>status==="301");
+ assert.equal(permanent.length,Object.keys(routes).length);
  assert.equal(new Set(lines.map(([source])=>source)).size,lines.length,"duplicate redirect source");
  for(const [old,dst] of Object.entries(routes)){
-  assert.deepEqual(lines.find(([source])=>source===old),[old,dst,"301"]);
+  assert.deepEqual(permanent.find(([source])=>source===old),[old,dst,"301"]);
   const [path,fragment]=dst.split("#");
   assert.ok(!Object.hasOwn(routes,path),"redirect chain: "+old);
   const target=path==="/"?"index.html":path.slice(1)+"index.html";
@@ -35,4 +36,15 @@ test("old indexed static URLs point to their single current 301 destination",asy
   if(fragment) assert.ok([...html.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].some(m=>m[1]===fragment),"missing fragment: "+dst);
  }
  assert.ok(!lines.some(([source])=>/^\/(?:api|crm)(?:\/|$)/.test(source)));
+});
+
+test("Internal privacy redirects remain separate from historical permanent redirects",async()=>{
+ const lines=(await read("_redirects")).split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith("#")).map(s=>s.split(/\s+/));
+ const paths=["/workers","/.github","/migrations","/test","/scripts","/docs"].flatMap(x=>[x,x+"/*"]).concat(["/README.md","/.gitignore","/.gitattributes"]);
+ const internal=lines.filter(([, ,status])=>status==="302");
+ assert.equal(internal.length,paths.length);
+ for(const p of paths)assert.deepEqual(internal.find(([src])=>src===p),[p,"/","302"]);
+ assert.ok(lines.every(([, ,status])=>["301","302"].includes(status)));
+ assert.equal(new Set(lines.map(([src])=>src)).size,lines.length);
+ assert.ok(!lines.some(([src])=>/^\/(?:api|crm)(?:\/|$)/.test(src)));
 });
