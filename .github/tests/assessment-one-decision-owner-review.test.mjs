@@ -18,7 +18,7 @@ test("one finished-report card contains exact PDF, three main answers, covering 
  assert.match(crm,/Approve PDF and email · schedule delivery/);
  assert.match(crm,/button\.disabled=true/);
  assert.match(css,/min-height:52px/);
- assert.match(html,/crm\.js\?v=20261031-assessment-one-decision1/);
+ assert.match(html,/crm\.js\?v=20261207-assessment-receipts1/);
 });
 test("technical manifests and correction actions remain optional but intact",()=>{
  assert.match(crm,/Technical report manifest \(audit information\)/);
@@ -35,7 +35,9 @@ test("technical manifests and correction actions remain optional but intact",()=
 test("no extra approval and an owner cannot schedule without passing live checks",()=>{
  assert.match(crm,/assessment-approval-readiness\?report_id=/);
  assert.match(crm,/button\.disabled=Boolean\(report\.review_hold\)/);
- assert.match(crm,/if\(!response\.ok\)throw Error\(result\.error/);
+ assert.match(crm,/if\(!response\.ok\)\{retryAllowed=\[400,422\]\.includes\(response\.status\);throw Error\(result\.error/);
+ assert.match(crm,/queuedAssessmentReceiptConfirmed\(response\.status,result,report\.id\)/);
+ assert.match(crm,/Refresh the assessment record before approving again/);
  assert.match(crm,/Approved and queued\. Provider confirmation is pending/);
  assert.doesNotMatch(crm,/window\.confirm\("Approve/);
  assert.match(approve,/assessmentEvidenceChangedAfterReport/);

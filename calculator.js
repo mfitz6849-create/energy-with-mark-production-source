@@ -1237,10 +1237,13 @@ assessmentForm?.addEventListener("submit", async (event) => {
     }
     if (body.ok !== true || !/^EWM-[0-9A-F]{10}$/.test(body.reference || "")) throw new Error("Your request could not be confirmed. Please try again.");
     requestSaved = true;
-    if (response.status === 202 && !body.duplicate) window.EWMAnalytics?.trackEnquiryCreated?.("assessment", body.reference);
-    clearPendingAssessment();
     savedReference = body.reference;
-    track("assessment_selected");
+    clearPendingAssessment();
+    // A reporting integration must never undo a confirmed customer receipt.
+    try {
+      if (response.status === 202 && !body.duplicate) window.EWMAnalytics?.trackEnquiryCreated?.("assessment", body.reference);
+      track("assessment_selected");
+    } catch {}
     if (billFiles.length) {
       const uploadForm = new FormData();
       uploadForm.set("reference", body.reference);

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
 import {businessManagerScorecard} from "../../functions/business-manager-scorecard.mjs";
+import {melbourneDayBounds} from "../../functions/api/crm/today-summary-policy.mjs";
 import {reconcileManagerSupplyJobs} from "../../workers/energy-with-mark-follow-up/src/native-agents.js";
 const GENERAL="e7c6c1f0-880e-4c62-8abe-cbe8b9a1d506";
 const GAMEON="f6b74e38-48ae-472e-94ac-e4e8075f4102";
@@ -32,7 +33,8 @@ function dbTest(){
 }
 test("manager differentiates qualified raw prospects from unique release-backed candidates",async()=>{
  const {db,raw}=dbTest();const now=new Date(),p=crypto.randomUUID(),draft=crypto.randomUUID(),digest="a".repeat(64);
- const earlier=new Date(now.getTime()-30*60000).toISOString();
+ // Keep this synthetic same-day row inside the Melbourne reporting period, including just after midnight.
+ const earlier=new Date(Math.max(Date.parse(melbourneDayBounds(now).start),now.getTime()-30*60000)).toISOString();
  raw.prepare("INSERT INTO acquisition_prospects (id,campaign_id,status,contact_suppressed,contact_basis,contact_address_source_url,contact_expectation_evidence,source_checked_at,created_at) VALUES (?,?,?,?,?,?,?,?,?)").run(p,GENERAL,"qualified",0,"verified_business_relevance","https://official.example/a","Verified role",earlier,earlier);
  raw.prepare("INSERT INTO acquisition_outreach_drafts VALUES (?,?,?,?,?,?,?,?)").run(draft,GENERAL,p,"review_ready",digest,"system:chatgpt-qualified-handoff",earlier,"{}");
  raw.prepare("INSERT INTO acquisition_events VALUES (?,'draft_prepared',?,?)").run("draft-release:"+draft,"system:chatgpt-qualified-handoff",JSON.stringify({body_sha256:digest,review_action:"upstream_owner_authorized_release"}));

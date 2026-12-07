@@ -75,3 +75,19 @@ test("existing fictional report contract remains valid",async()=>{
  assert.equal(checkAssessmentReturnManifest(saved).ok,true);
  assert.equal(validateReturnedAssessmentManifest(saved).ok,true);
 });
+test("Owner report receipt requires exact local PDF hash, owner review and no contact",async()=>{
+ const {storedAssessmentReceiptConfirmed:verify}=await import("../../crm/assessment-return-preflight.mjs");
+ const id="10000000-0000-4000-8000-000000000001",sha="a".repeat(64);
+ const valid={ok:true,customer_contacted:false,report:{id,sha256:sha,status:"owner_review"}};
+ assert.equal(verify(201,valid,sha),true);
+ for(const body of [null,{}, {...valid,ok:false},{...valid,customer_contacted:true},{...valid,report:{...valid.report,id:"wrong"}},{...valid,report:{...valid.report,sha256:"b".repeat(64)}},{...valid,report:{...valid.report,status:"approved"}}])assert.equal(verify(201,body,sha),false);
+ assert.equal(verify(200,valid,sha),false);assert.equal(verify(201,valid,null),false);
+});
+test("Owner approval receipt must identify the exact report and queued delivery without contact",async()=>{
+ const {queuedAssessmentReceiptConfirmed:verify}=await import("../../crm/assessment-return-preflight.mjs");
+ const id="10000000-0000-4000-8000-000000000001",other="10000000-0000-4000-8000-000000000002";
+ const valid={ok:true,status:"queued",request_id:"assessment:"+id+":"+"b".repeat(32),not_before:"2026-12-07T12:00:00Z",customer_contacted:false};
+ assert.equal(verify(201,valid,id),true);
+ for(const body of [null,{}, {...valid,ok:false},{...valid,customer_contacted:true},{...valid,status:"sent_confirmed"},{...valid,request_id:"assessment:"+other+":"+"b".repeat(32)},{...valid,not_before:"invalid"}])assert.equal(verify(201,body,id),false);
+ assert.equal(verify(200,valid,id),false);assert.equal(verify(201,valid,other),false);
+});
