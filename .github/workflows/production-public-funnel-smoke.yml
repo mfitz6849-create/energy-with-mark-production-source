@@ -1,0 +1,36 @@
+name: Production public funnel acceptance smoke
+on:
+  push:
+    branches: [clean-slate-pages]
+    paths:
+      - ".github/workflows/production-public-funnel-smoke.yml"
+      - "scripts/production-smoke.ps1"
+      - "scripts/production-public-synthetic-api.mjs"
+      - "functions/api/solar-estimate.ts"
+      - "energy-check/**"
+      - "free-assessment/**"
+      - "index.html"
+      - "site.js"
+      - "calculator.js"
+      - "public-*.css"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  production-public-funnel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run original public Production smoke tests without writing data
+        shell: pwsh
+        run: |
+          ./scripts/production-smoke.ps1 -BaseUrl "https://energywithmark.com.au" -SkipSourceSyntax
+      - name: Verify live anonymous calculator error and limited-result paths
+        run: node scripts/production-public-synthetic-api.mjs
+      - name: State the acceptance limit
+        if: always()
+        shell: bash
+        run: |
+          echo "This controlled read-only-and-anonymous-calculation test covers public routing, form markup, health, privacy, owner Access protection and redirects."
+          echo "It does NOT prove browser interaction, responsive rendering, accepted customer submissions, or Operational repeatability."

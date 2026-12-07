@@ -1,0 +1,45 @@
+/* Focused work sits above existing provider and CRM workflows without replacing them. */
+#details,#action-area{min-width:0;max-width:100%}
+#details>section{margin:16px 0}
+.job-evidence{background:#f2f8fa;border:1px solid #d4e2ea;border-radius:11px;padding:14px}
+.job-evidence h2,.job-media h2{font-size:17px;margin:0 0 7px}
+.job-evidence p{font-size:15px;line-height:1.55;margin:0}
+.job-media{margin:17px 0;border:1px solid #bed6df;padding:15px;border-radius:12px}
+.job-media video{display:block;width:min(100%,330px);max-height:460px;margin:auto;border-radius:10px;background:#061c28}
+.job-post-copy{margin:10px 0;padding:12px 14px;border:1px solid #d4e5e8;border-radius:9px;overflow-wrap:anywhere;white-space:pre-wrap;background:#fff}
+.job-post-copy>h3{font-size:15px;margin:0 0 7px;color:#21536a}
+.job-post-copy p{font-size:15px;margin:5px 0;overflow-wrap:anywhere}
+.job-change{border:1px solid #d8e3e5;border-radius:10px;padding:12px 14px;margin:15px 0;background:#fbfdfd}
+.job-change>summary{cursor:pointer;font-weight:750;color:#285a70}
+.job-change .primary{margin-top:12px;width:100%}
+#action-area .primary,#action-area .secondary{width:100%;margin-top:10px}
+.field textarea{min-height:100px}
+.safety-notice{margin:13px 0;background:#fff6e7;border-left:4px solid #c28b2c;padding:11px 14px;border-radius:6px;font-size:14px;line-height:1.5;color:#634b29}
+.job-success{margin:15px 0;background:#edf7ef;border-left:4px solid #328a57;padding:13px 15px;border-radius:6px;font-weight:700}
+@media(max-width:390px){.job-media{padding:10px}.job-post-copy{padding:10px}}
+
+/* Small, predictable source-evidence controls. Only the current job is visible. */
+#action-area form{display:grid;gap:13px;min-width:0;margin:18px 0}
+#action-area .field{display:block;font-weight:700;margin-top:10px}
+#action-area .field input:not([type="checkbox"]),#action-area .field textarea,
+#action-area .field select{display:block;width:100%;max-width:100%;min-width:0;min-height:48px;
+ padding:11px 12px;margin-top:7px;border:1px solid #9eb5c5;border-radius:9px;
+ color:#18384a;background:#fff;font:400 16px/1.45 system-ui,Arial,sans-serif}
+#action-area .field textarea{min-height:105px;resize:vertical}
+#action-area .field input[type="checkbox"]{width:19px;height:19px;accent-color:#146b50;
+ vertical-align:middle;margin:0 8px 0 0}
+#action-area .primary:disabled{opacity:.65;cursor:not-allowed}
+.guided-checklist{padding-left:25px;margin:17px 0 21px;font-size:15px;color:#2c4e61}
+.guided-checklist li{padding:2px 0 8px;overflow-wrap:anywhere}
+#details .proof{margin:14px 0;overflow-wrap:anywhere}
+#action-area .job-change>form{padding-top:10px}
+@media(max-width:390px){#action-area .field select{min-height:52px}}
+
+/* One finished media file and all destination captions on the guided job. */
+.job-finished-media{border:1px solid #c7dbe3;background:#f8fbfc;border-radius:12px;padding:12px;margin:16px 0}
+.job-finished-preview{display:block;width:min(100%,620px);max-width:100%;max-height:620px;height:auto;object-fit:contain;margin:auto;border-radius:8px;background:#e9f1f3}
+.job-finished-platform{padding:14px;margin:12px 0;border:1px solid #d4e5e8;border-radius:10px;background:#fff;overflow-wrap:anywhere;white-space:pre-wrap}
+.job-finished-platform h3{font-size:17px;margin:0 0 8px;color:#164b63}
+.job-finished-platform p{font-size:15px;line-height:1.55;margin:10px 0}
+.job-change textarea.field{display:block;width:100%;min-height:100px;margin-top:12px;padding:10px;border:1px solid #9eb5c5;border-radius:8px;font:inherit}
+@media(max-width:390px){.job-finished-media,.job-finished-platform{padding:10px}}

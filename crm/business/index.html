@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#092b3d">
+<title>My Business — Energy With Mark</title>
+<link rel="stylesheet" href="/crm/owner-simple.css?v=20261109-today1">
+<link rel="stylesheet" href="/crm/business/business.css?v=20261109-business1">
+<script type="module" src="/crm/business/business.mjs?v=20261110-social-reconciliation1"></script>
+<script type="module" src="/crm/business/manager-priorities.mjs?v=20261113-manager1"></script><link rel="stylesheet" href="/crm/shared/owner-ui.css?v=20261109-unified2">
+<script defer src="/crm/shared/owner-ui.js?v=20261109-unified1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to my business overview</a>
+<header class="top"><strong>Energy With Mark</strong><nav class="main-links" aria-label="Main sections">
+<a href="/crm/today/">Today</a><a href="/crm/customers/">Customers</a>
+<a href="/crm/content-plan/">Content</a><a href="/crm/business/" aria-current="page">My Business</a>
+<details class="nav-more"><summary>More</summary><div>
+<a href="/crm/acquisition/">Find more customers</a><a href="/crm/social/">Social media</a>
+<a href="/crm/proposals/">Proposals</a><a href="/crm/communications/">Business email</a>
+<a href="/crm/work/?section=6">Installations and handover</a>
+<a href="/crm/work/?section=7">Aftercare</a>
+<a href="/crm/system-health/">System health and file transfers</a>
+<a href="/crm/performance/">Detailed CRM performance</a>
+<a href="/crm/?view=details">Detailed CRM</a>
+</div></details></nav></header>
+<main id="main" class="business-overview">
+ <div class="business-heading">
+  <div><p class="eyebrow">Your business at a glance</p><h1>My Business</h1>
+  <p class="lead">See what your business has done and how it's performing.</p></div>
+  <button type="button" id="refresh">Refresh figures</button>
+ </div>
+ <div class="period-selector" role="group" aria-label="Compare business performance">
+  <button type="button" id="period-week" class="period-choice" aria-pressed="true">This week</button>
+  <button type="button" id="period-month" class="period-choice" aria-pressed="false">This month</button>
+ </div>
+ <p id="business-dates" class="muted" aria-live="polite">Checking dates…</p>
+ <p id="status" role="status" class="business-status">Reading real business records…</p>
+ <section class="card business-summary" aria-labelledby="at-glance-heading"><h2 id="at-glance-heading">At a glance</h2>
+  <div class="business-metrics" id="overview-metrics"></div>
+  <p class="business-commentary" id="business-observation" aria-live="polite"></p>
+ </section>
+ <section class="card" id="find-customers" aria-labelledby="find-heading">
+  <div class="business-section-heading"><div><h2 id="find-heading">Find more customers</h2>
+  <p class="muted">Businesses found, contacted and converted into opportunities.</p></div>
+  <a class="business-link" href="/crm/acquisition/">See details</a></div>
+  <div id="prospects-metrics" class="business-metrics"></div>
+  <p class="business-source" id="prospects-source"></p>
+ </section>
+ <details class="card business-method" id="business-manager-priorities">
+  <summary>AI Business Manager — priorities and verified progress</summary>
+  <p class="muted">Live, read-only results. This is not another task system and never sends an email.</p>
+  <p id="manager-priority-status" role="status">Open to read the current specialist bottlenecks.</p>
+  <div id="manager-priority-results"></div>
+  <p><a href="/crm/agents/">Open the existing AI Team</a> · <a href="/crm/library/">Find research and the original source archive</a></p>
+ </details>
+ <section class="card" id="social-media" aria-labelledby="social-heading">
+  <div class="business-section-heading"><div><h2 id="social-heading">Social media</h2>
+  <p class="muted">Images and videos produced, approvals, real publishing and audience results.</p></div>
+  <a class="business-link" href="/crm/social/">See details</a></div>
+  <div id="social-metrics" class="business-metrics"></div>
+  <p class="business-source" id="social-source"></p>
+ </section>
+ <section class="card" id="customers-sales" aria-labelledby="customers-heading">
+  <div class="business-section-heading"><div><h2 id="customers-heading">Customers and sales</h2>
+  <p class="muted">New enquiries and real sales opportunities.</p></div>
+  <a class="business-link" href="/crm/customers/">See details</a></div>
+  <div id="customers-metrics" class="business-metrics"></div>
+  <p class="business-source" id="customers-source"></p>
+ </section>
+ <section class="card" id="assessments-proposals" aria-labelledby="assessment-heading">
+  <div class="business-section-heading"><div><h2 id="assessment-heading">Assessments and proposals</h2>
+  <p class="muted">Advice prepared, proposals saved and customer decisions.</p></div>
+  <a class="business-link" href="/crm/proposals/">See details</a></div>
+  <div id="assessment-metrics" class="business-metrics"></div>
+  <p class="business-source" id="assessment-source"></p>
+ </section>
+ <section class="card" id="installations-aftercare" aria-labelledby="installation-heading">
+  <div class="business-section-heading"><div><h2 id="installation-heading">Installations and aftercare</h2>
+  <p class="muted">Projects completed, reviews and referrals.</p></div>
+  <a class="business-link" href="/crm/work/?section=7">See details</a></div>
+  <div id="installation-metrics" class="business-metrics"></div>
+  <p class="business-source" id="installation-source"></p>
+ </section>
+ <section class="card" id="website-search" aria-labelledby="website-heading">
+  <div class="business-section-heading"><div><h2 id="website-heading">Website and search</h2>
+  <p class="muted">Visitors, search visibility and enquiries generated.</p></div>
+  <div class="business-links"><a href="https://analytics.google.com/analytics/web/" rel="noopener noreferrer" target="_blank">Analytics</a><a href="https://search.google.com/search-console" rel="noopener noreferrer" target="_blank">Search Console</a></div></div>
+  <div id="website-metrics" class="business-metrics"></div>
+  <p class="business-source" id="website-source"></p>
+ </section>
+ <section class="card" id="business-income" aria-labelledby="income-heading">
+  <div class="business-section-heading"><div><h2 id="income-heading">Business income</h2>
+  <p class="muted">Commission expected and recorded as received. Bank confirmation is separate.</p></div>
+  <a class="business-link" href="/crm/performance/">See details</a></div>
+  <div id="income-metrics" class="business-metrics"></div>
+  <p class="business-source" id="income-source"></p>
+ </section>
+ <details class="card business-method" id="business-source-archive"><summary>Find an older file or research source</summary>
+ <p>Everyday files are already under the correct customer, proposal or Social Media job. Use these links only when you need to find an older original or check an evidence source.</p>
+ <p><a href="/crm/social/#view=files">Find my saved videos and artwork</a> ·
+ <a href="/crm/agents/#knowledge-search">Find a research source</a> ·
+ <a href="/crm/library/">Search older file and research records</a></p>
+ </details>
+ <details class="card business-method" id="business-data-info"><summary>About these figures and comparisons</summary>
+  <p>Numbers come from saved business records. A verified zero means no matching records were found.
+  <strong>Not verified</strong> means the system cannot confirm the result.</p>
+  <p>The current week or month is compared with the same amount of elapsed time in the previous period.
+  Scheduled posts and sent emails are counted separately from completed publication and verified delivery.</p>
+  <p>For reports about system connections or private file transfers, open <a href="/crm/system-health/">System health</a>.</p>
+ </details>
+ <p class="business-footer"><a href="/crm/today/">Back to Today</a> · <a href="/crm/system-health/">System health</a></p>
+</main></body></html>

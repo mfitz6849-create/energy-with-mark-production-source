@@ -1,0 +1,31 @@
+/* Today standard: one customer, one proposal job, one obvious action. */
+.ewm-proposal-job{background:#fff;border:1px solid #d8e4eb;border-radius:14px;padding:24px;box-shadow:0 3px 15px #0d2b4d0a;margin:20px 0;color:#14324a;max-width:900px}
+.ewm-proposal-job h2{font:750 26px/1.25 system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;margin:6px 0 12px;color:#14324a}
+.ewm-proposal-job h3{font:750 22px/1.28 system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;margin:0 0 12px;color:#14324a}
+.ewm-proposal-job .proposal-job-intro{font-size:16px;color:#53697b;line-height:1.55;max-width:740px}
+.ewm-proposal-job #proposal-job-status{padding:14px 17px;background:#eef4f6;border:1px solid #d4e1e6;color:#1b495f;border-radius:9px;line-height:1.5;font-size:15px;margin:15px 0}
+.ewm-proposal-job .proposal-job-stage{padding:8px 0 10px;max-width:760px}
+.ewm-proposal-job .proposal-job-stage>p{line-height:1.55;color:#445e70;font-size:15px}
+.ewm-proposal-job form{display:grid;gap:17px;margin:17px 0 4px}
+.ewm-proposal-job form>label{display:grid;gap:7px;color:#14324a;font:700 15px/1.45 system-ui,Arial,sans-serif}
+.ewm-proposal-job :is(input[type="url"],input[type="text"],input:not([type]),input[type="date"],textarea,input[type="file"]){width:100%;min-width:0;max-width:100%;min-height:46px;padding:12px;border:1px solid #9db5c2;border-radius:9px;background:#fff;color:#153349;font:16px/1.4 system-ui,Arial,sans-serif}
+.ewm-proposal-job textarea{resize:vertical;min-height:275px;white-space:pre-wrap}
+.ewm-proposal-job :is(button,.proposal-job-link){font:700 16px/1.25 system-ui,Arial,sans-serif;border-radius:10px;padding:13px 18px;min-height:48px;border:1px solid #a6bec9;background:#fff;color:#123951;cursor:pointer;text-decoration:none;max-width:100%}
+.ewm-proposal-job .proposal-job-primary{background:#123951!important;color:white!important;border-color:#123951!important}
+.ewm-proposal-job .proposal-job-primary:hover{background:#27526a!important}
+.ewm-proposal-job .proposal-job-primary:disabled,.ewm-proposal-job button:disabled{opacity:.55;cursor:wait}
+.ewm-proposal-job a:not(.proposal-job-link){color:#124d68;text-decoration:underline;text-underline-offset:2px}
+.ewm-proposal-job .proposal-job-link{display:inline-flex;align-items:center;justify-content:center;margin-top:10px}
+.ewm-proposal-job .proposal-job-file{background:#f3f7fa;border:1px solid #d8e4eb;border-radius:9px;padding:13px;overflow-wrap:anywhere;margin:13px 0;line-height:1.5}
+.ewm-proposal-job .proposal-job-muted{color:#53697b!important;font-size:14px!important;line-height:1.55}
+.ewm-proposal-job details{margin-top:17px;border:1px solid #d8e4eb;border-radius:10px;padding:13px 15px}
+.ewm-proposal-job details summary{font-weight:700;color:#17485f;cursor:pointer;line-height:1.45;min-height:28px}
+.ewm-proposal-job details[open]>summary{margin-bottom:13px}
+.ewm-proposal-job .proposal-history-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:10px 0;padding:9px;border-bottom:1px solid #e0e7eb}
+.ewm-proposal-job .proposal-history-row>span{font-size:13px;color:#53697b}
+.ewm-proposal-job .proposal-history-row>button{min-height:38px;font-size:13px;padding:7px 12px}
+.proposal-specialist-tools{border:1px solid #cbdce4;background:#f6f9fb;border-radius:13px;padding:16px;margin:22px 0}
+.proposal-specialist-tools>summary{cursor:pointer;font-weight:750;font:700 16px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#31576d}
+.proposal-specialist-tools[open]>summary{border-bottom:1px solid #dce7eb;padding-bottom:14px}
+.ewm-proposal-job [hidden],.proposal-specialist-tools[hidden]{display:none!important}
+@media(max-width:650px){.ewm-proposal-job{padding:16px;margin:12px 0}.ewm-proposal-job h2{font-size:23px!important}.ewm-proposal-job .proposal-job-stage{padding:0}.ewm-proposal-job :is(button,.proposal-job-link){width:100%}.ewm-proposal-job textarea{min-height:230px}}

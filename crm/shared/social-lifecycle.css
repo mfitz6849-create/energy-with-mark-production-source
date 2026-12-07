@@ -1,0 +1,14 @@
+/* Owner-facing live social lifecycle. Clear status, no duplicate approval surfaces. */
+.ewm-lifecycle-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+.ewm-lifecycle-card{border:1px solid #c9dce3;border-radius:12px;padding:13px;background:#f8fbfc;display:flex;flex-direction:column;gap:6px}
+.ewm-lifecycle-card strong{font-size:29px;color:#113e56;line-height:1.1}
+.ewm-lifecycle-card span{font-size:14px;font-weight:700;color:#173d4f}
+.ewm-lifecycle-card small,.ewm-lifecycle-help{font-size:13px;color:#4b5f6d;line-height:1.5}
+.ewm-lifecycle-items{display:grid;gap:8px;margin:12px 0}
+.ewm-lifecycle-item{border-left:3px solid #bad0da;padding:8px 12px;display:flex;flex-direction:column;gap:3px;background:#f8fbfc}
+.ewm-lifecycle-item strong{font-size:14px;color:#173d4f}.ewm-lifecycle-item span{font-size:13px;font-weight:600}
+.ewm-lifecycle-item small{font-size:12px;color:#4b5f6d}
+.ewm-lifecycle-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.ewm-lifecycle-links a{display:inline-block;padding:9px 12px;background:#134359;color:#fff;text-decoration:none;border-radius:9px;font-weight:600}
+.ewm-lifecycle-links a:focus-visible{outline:3px solid #d1a044;outline-offset:3px}
+@media(max-width:390px){.ewm-lifecycle-cards{grid-template-columns:1fr 1fr}.ewm-lifecycle-card{padding:9px}.ewm-lifecycle-card strong{font-size:24px}}

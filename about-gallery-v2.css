@@ -1,0 +1,22 @@
+/* About Mark v2 — permanent genuine owner photography; no HEAD requests or script dependency.
+   All images have verified source dimensions and visible captions. */
+.ewm-public .ewm-bio-read-story{display:inline-flex;margin-top:18px;font-size:16px;font-weight:800;color:#dff5e8;text-underline-offset:4px}
+.ewm-public .ewm-bio-real-gallery{margin:26px 0 28px;gap:14px;align-items:stretch}
+.ewm-public .ewm-bio-real-photo{display:flex;flex-direction:column;min-width:0;margin:0;overflow:hidden;border:1px solid #6a9e9c;border-radius:14px;background:#082d40;box-shadow:0 10px 25px #0004}
+.ewm-public .ewm-bio-real-photo img{width:100%;display:block;object-fit:contain;background:#09283b}
+.ewm-public .ewm-bio-real-photo figcaption{color:#e9f2f5;padding:12px 15px 15px;font-size:14px;line-height:1.5}
+.ewm-public .ewm-bio-real-photo-main figcaption{color:#fbe0a4;font-weight:750}
+.ewm-public .ewm-bio-real-gallery-baking{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:auto auto}
+.ewm-public .ewm-bio-real-gallery-baking .ewm-bio-real-photo-main{grid-column:1;grid-row:1/span 2}
+.ewm-public .ewm-bio-real-gallery-baking .ewm-bio-real-photo-main img{height:clamp(350px,44vw,570px);object-fit:contain}
+.ewm-public .ewm-bio-real-gallery-baking .ewm-bio-real-photo:not(.ewm-bio-real-photo-main) img{height:clamp(145px,17vw,235px);object-fit:contain}
+.ewm-public .ewm-bio-real-gallery-racing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.ewm-public .ewm-bio-real-gallery-racing .ewm-bio-real-photo-main{grid-column:1/-1}
+.ewm-public .ewm-bio-real-gallery-racing .ewm-bio-real-photo-main img{height:clamp(260px,33vw,450px);object-fit:contain}
+.ewm-public .ewm-bio-real-gallery-racing .ewm-bio-real-photo:not(.ewm-bio-real-photo-main) img{height:clamp(150px,15vw,220px);object-fit:contain}
+.ewm-public .ewm-bio-real-gallery-racing .ewm-bio-real-photo:not(.ewm-bio-real-photo-main) figcaption{font-size:13px}
+.ewm-public .ewm-bio-real-gallery img{filter:none}
+.ewm-public .ewm-bio-real-gallery figcaption{flex:1}
+@media(max-width:800px){.ewm-public .ewm-bio-real-gallery-racing{grid-template-columns:repeat(2,minmax(0,1fr))}.ewm-public .ewm-bio-real-gallery-racing .ewm-bio-real-photo-main{grid-column:1/-1}}
+@media(max-width:620px){.ewm-public .ewm-bio-real-gallery-baking,.ewm-public .ewm-bio-real-gallery-racing{grid-template-columns:1fr;grid-template-rows:auto}.ewm-public .ewm-bio-real-gallery-baking .ewm-bio-real-photo-main,.ewm-public .ewm-bio-real-gallery-racing .ewm-bio-real-photo-main{grid-column:1;grid-row:auto}.ewm-public .ewm-bio-real-gallery img,.ewm-public .ewm-bio-real-gallery-baking .ewm-bio-real-photo-main img,.ewm-public .ewm-bio-real-gallery-racing .ewm-bio-real-photo-main img,.ewm-public .ewm-bio-real-gallery-baking .ewm-bio-real-photo:not(.ewm-bio-real-photo-main) img,.ewm-public .ewm-bio-real-gallery-racing .ewm-bio-real-photo:not(.ewm-bio-real-photo-main) img{height:auto;max-height:480px;object-fit:contain}.ewm-public .ewm-bio-real-photo figcaption{padding:11px 13px 14px}}
+@media(prefers-reduced-motion:reduce){.ewm-public .ewm-bio-real-gallery *{scroll-behavior:auto}}

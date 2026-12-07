@@ -1,0 +1,52 @@
+<!doctype html><html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Add a business | Energy With Mark</title>
+<link rel="stylesheet" href="/crm/owner-simple.css?v=20261109-today1">
+<link rel="stylesheet" href="/crm/acquisition/add-business.css?v=20261109-intake1">
+<script type="module" src="/crm/acquisition/add-business.mjs?v=20261109-intake1"></script><link rel="stylesheet" href="/crm/shared/owner-ui.css?v=20261109-unified2">
+<script defer src="/crm/shared/owner-ui.js?v=20261109-unified1"></script>
+</head><body>
+<a class="skip" href="#main">Skip to add business</a>
+<header class="top"><strong>Energy With Mark</strong><nav class="main-links" aria-label="Main sections">
+<a href="/crm/today/">Today</a><a href="/crm/customers/">Customers</a><a href="/crm/acquisition/advanced/#view=browse" aria-current="page">Research Records</a>
+<a href="/crm/acquisition/">Find Customers</a><a href="/crm/business/">My Business</a></nav></header>
+<main id="main" class="ewm-add-business">
+ <a class="back" href="/crm/acquisition/advanced/#view=browse">← Back to Research Records</a>
+ <p class="eyebrow">OWNER ONLY · CUSTOMER DISCOVERY</p><h1>Add a business</h1>
+ <p class="intro">Enter whatever you know. The research team will check the business and prepare the next appropriate action. Only the name is required.</p>
+ <form id="add-business-form">
+  <section class="card"><h2>1. Who is the business?</h2>
+   <div class="fields">
+    <label class="wide"><span class="field-label">Business or organisation name <span class="required" aria-hidden="true">*</span></span><input name="organization_name" autocomplete="organization" maxlength="160" required placeholder="Business or club name"></label>
+    <label>Website <input name="website_url" type="url" maxlength="600" placeholder="https://example.com.au"></label>
+    <label>Email address (if known) <input name="business_email" type="email" maxlength="254" placeholder="Optional"></label>
+    <label>Phone number (if known) <input name="contact_phone" type="tel" maxlength="60" placeholder="Optional"></label>
+    <label>Address or location <input name="address_text" maxlength="240" placeholder="Street address, venue or other clue"></label>
+    <label>Suburb or town <input name="locality" maxlength="120" placeholder="Optional"></label>
+    <label>State or territory <select name="state"><option value="">Not sure</option><option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option><option>SA</option><option>TAS</option><option>VIC</option><option>WA</option></select></label>
+    <label>Type of business (optional) <select name="sector_hint"><option value="">Let AI decide</option><option value="business">General business</option><option value="industrial">Workshop / manufacturing</option><option value="farm">Farm / agriculture</option><option value="club">Sporting club</option><option value="community">Community group</option><option value="partner">Business partner</option></select></label>
+   </div>
+  </section>
+  <section class="card"><h2>2. How did you find it?</h2>
+   <div class="fields">
+    <label>Where did you discover it? <select name="discovery_source"><option value="">Not recorded</option><option value="in_person">Saw it / visited</option><option value="recommendation">Someone recommended it</option><option value="website">Website / social media</option><option value="event">Event / networking</option><option value="other">Other</option></select></label>
+    <label class="wide">Your notes (optional) <textarea name="owner_notes" rows="3" maxlength="1600" placeholder="Why it caught your attention, who to ask for, anything useful to investigate"></textarea></label>
+   </div>
+  </section>
+  <section class="card"><h2>3. Which campaign?</h2>
+   <label>Research priority <select name="campaign_id" id="business-campaign"><option value="">Let AI choose the most suitable campaign</option></select></label>
+   <p class="muted" id="campaign-loading" role="status">Checking current campaign options…</p>
+   <p class="muted">Choosing a campaign only guides research. It does not approve contact or start sending.</p>
+  </section>
+  <section class="card save">
+   <button class="primary" id="save-business" type="submit">Save business &amp; start research</button>
+   <a href="/crm/acquisition/advanced/#view=browse" class="back">Cancel</a>
+   <p id="business-result" role="status" aria-live="polite"></p>
+   <div id="business-saved" hidden><p>The research request is saved. There is no further job for you here.</p>
+    <a href="/crm/acquisition/advanced/#view=browse" class="back">Return to Research Records</a>
+    <button type="button" id="add-another">Add another business</button></div>
+   <p class="muted">This saves an unverified research request only. It does not record marketing permission, create an approved prospect, change any existing campaign or send a message.</p>
+  </section>
+ </form>
+</main></body></html>

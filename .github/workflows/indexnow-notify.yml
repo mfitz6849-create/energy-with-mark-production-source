@@ -1,0 +1,32 @@
+name: Notify IndexNow about changed public pages
+
+on:
+  push:
+    branches: [clean-slate-pages]
+    paths:
+      - "**/*.html"
+      - "sitemap.xml"
+      - "a69b57653c574e5d9ae6a9d55e07e98c.txt"
+      - ".github/scripts/indexnow-submit.mjs"
+      - ".github/workflows/indexnow-notify.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify changed public pages on Production and submit once
+        run: node .github/scripts/indexnow-submit.mjs "${{ github.event.before }}" "${{ github.sha }}"

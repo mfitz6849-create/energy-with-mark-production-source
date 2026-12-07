@@ -1,0 +1,26 @@
+# Private D1 release-audit exports contain customer and bill data.
+# Store them only on an authorised secured operator machine; never commit them.
+audit/private/
+*.d1-raw-snapshot.json
+*.d1-original-rows.json
+
+# Original confidential source archives must stay outside Git.
+/functions/data/acquisition-why-proposals.json
+/functions/data/national-run108-reviewed.json
+/functions/v5-historical-research.json
+/functions/national-research-snapshot.json
+/functions/data/owner-research-initial-2026-11-02.json
+
+# Never commit local credentials, provider caches or private audit fixtures.
+.wrangler/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+private-audit/
+
+# Generated website output; never commit deployment output or temporary build files.
+/dist-ewm-public/
+/.ewm-static-build-*/

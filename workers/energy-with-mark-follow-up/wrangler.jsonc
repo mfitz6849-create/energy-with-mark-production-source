@@ -1,0 +1,64 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "energy-with-mark-follow-up",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-24",
+  "workers_dev": true,
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  },
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": false,
+      "persist": true
+    },
+    "traces": {
+      "enabled": false,
+      "head_sampling_rate": 1,
+      "persist": true
+    }
+  },
+  "vars": {
+    "ACQUISITION_OUTREACH_ENABLED": "false",
+    "EWM_IMAP_INBOUND_ENABLED": "true",
+    "EWM_SMTP_AUTH_PROBE_ENABLED": "true",
+    "EWM_OUTREACH_TRANSPORT": "smtp",
+    "EWM_ASSURANCE_AI_ENABLED": "true"
+  },
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ewm-business-crm",
+      "database_id": "ea90fda8-560e-470b-bda5-97aabb56af51",
+      "migrations_dir": "../../migrations"
+    }
+  ],
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "ewm-business-crm-preview",
+        "database_id": "8ba3fbec-45bf-4944-be51-ad9df301dd1d"
+      }
+    ],
+    "vars": {
+      "EWM_WORKER_PREVIEW": "isolated"
+    }
+  },
+  "r2_buckets": [
+    {
+      "binding": "EWM_MEDIA",
+      "bucket_name": "energy-with-mark-social"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}

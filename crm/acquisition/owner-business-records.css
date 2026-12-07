@@ -1,0 +1,16 @@
+#owner-manual-records{padding:13px 16px 18px;margin:16px 0;border:1px solid #cbdce4;border-radius:12px;background:#f7fafb}
+#owner-manual-records h3{font-size:21px;line-height:1.3;color:#17435c;margin:0 0 6px}
+#owner-manual-records p{margin:7px 0;line-height:1.5}
+.owner-manual-card{border:1px solid #d1dfe5;border-radius:10px;background:#fff;padding:15px;margin:11px 0}
+.owner-manual-card strong{font-size:17px;color:#193d52}
+.owner-manual-sub{font-size:13px;color:#496777}
+.owner-manual-stage{font-size:14px;font-weight:700;color:#325b47}
+.owner-manual-detail{padding-top:12px;border-top:1px solid #d9e3e9;margin-top:12px}
+.owner-manual-detail[hidden],#owner-manual-more[hidden]{display:none!important}
+.owner-manual-fact{overflow-wrap:anywhere}
+#owner-manual-records button{border:1px solid #a9c4c9;padding:10px 12px;border-radius:9px;background:#fff;color:#123c52;font-size:14px;font-weight:700;cursor:pointer}
+#owner-manual-records button:focus-visible{outline:3px solid #edbe58;outline-offset:2px}
+.ewm-owner-page #acq-full-queue .acq-queue-link{display:inline-flex;align-items:center;min-height:43px}
+.ewm-owner-page #acq-full-queue .acq-queue-card strong{font-size:17px}
+
+.owner-manual-edit{display:inline-block;margin-top:10px;color:#124d6a;text-decoration:underline;font-size:14px;font-weight:700}

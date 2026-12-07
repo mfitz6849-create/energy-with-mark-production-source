@@ -1,0 +1,64 @@
+/* One Today-style mailbox, with original technical/customer tools preserved. */
+body.ewm-unified main.ewm-mail-main{max-width:1120px!important}
+.ewm-mail-main .mail-page-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}
+.ewm-mail-main .mail-page-heading p{margin:7px 0}
+.ewm-mail-main .mail-primary,.ewm-mail-main .mail-secondary,.ewm-mail-main .mail-nav-button,.ewm-mail-main .mail-nav-link{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;
+ font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;border-radius:9px;cursor:pointer;text-decoration:none
+}
+.ewm-mail-main .mail-primary{background:#123951;border:1px solid #123951;color:white}
+.ewm-mail-main .mail-secondary{background:white;border:1px solid #b9cbd6;color:#15384e}
+.ewm-mail-main .mail-primary:hover{background:#255670}
+.ewm-mail-main .mail-secondary:hover{background:#eaf2f6}
+.ewm-mail-main .mail-primary:disabled,.ewm-mail-main .mail-secondary:disabled{cursor:wait;opacity:.6}
+.ewm-mail-main .mail-connection-state{font-size:13px;color:#506a7a;margin:0 0 14px;min-height:20px}
+.ewm-mail-main .mail-app{display:grid;grid-template-columns:195px minmax(0,1fr);gap:16px;align-items:start}
+.ewm-mail-main .mail-sidebar{background:white;border:1px solid #d8e4eb;border-radius:14px;padding:12px;display:grid;gap:5px;box-shadow:0 3px 15px #0d2b4d0a}
+.ewm-mail-main .mail-nav-button,.ewm-mail-main .mail-nav-link{justify-content:space-between;background:transparent;color:#15384e;border:0;text-align:left;width:100%;font-size:14px;gap:5px}
+.ewm-mail-main .mail-nav-button[aria-current="page"]{background:#e6eff3;color:#0b3750;font-weight:800}
+.ewm-mail-main .mail-nav-button:not([aria-current="page"]):hover{background:#f2f6f8}
+.ewm-mail-main .mail-nav-link{margin-top:10px;border-top:1px solid #e1e8ed;border-radius:0;font-weight:600}
+.ewm-mail-main .mail-content{background:white;border:1px solid #d8e4eb;border-radius:14px;padding:22px;min-height:430px;box-shadow:0 3px 15px #0d2b4d0a}
+.ewm-mail-main .mail-list-toolbar{display:flex;gap:12px;align-items:start;justify-content:space-between;margin-bottom:12px}
+.ewm-mail-main .mail-list-toolbar h2,.ewm-mail-main .mail-editor-heading h2{margin:0 0 3px;font-size:25px}
+.ewm-mail-main .mail-muted{color:#53697b;font-size:13px;line-height:1.5;margin:5px 0}
+.ewm-mail-main .mail-search-label{display:block;font-weight:700;font-size:14px;color:#315164;margin:10px 0 5px}
+.ewm-mail-main #mail-search{width:100%;padding:10px 13px;min-height:47px;border:1px solid #99b0bf;border-radius:9px;font:inherit}
+.ewm-mail-main #mail-list-status{padding:10px 0 8px}
+.ewm-mail-main .mail-message-list{display:grid;gap:0;margin:5px 0 15px}
+.ewm-mail-main .mail-message-row{
+ display:grid;grid-template-columns:minmax(115px,.9fr) minmax(0,2.1fr) auto;
+ width:100%;gap:10px;align-items:center;text-align:left;
+ border:0;border-bottom:1px solid #e0e8ec;border-radius:0;
+ background:white;color:#14324a;min-height:70px;padding:12px 6px;cursor:pointer;
+ font:400 14px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+.ewm-mail-main .mail-message-row:hover,.ewm-mail-main .mail-message-row:focus-visible{background:#eff5f8}
+.ewm-mail-main .mail-message-row .mail-sender{font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ewm-mail-main .mail-message-row .mail-subject{font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ewm-mail-main .mail-message-row .mail-snippet{display:block;color:#53697b;font-size:13px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ewm-mail-main .mail-message-row .mail-date{white-space:nowrap;color:#53697b;font-size:12px}
+.ewm-mail-main .mail-message-row .mail-priority-flag{font-size:11px;color:#2a6a5a}
+.ewm-mail-main .mail-reader,.ewm-mail-main .mail-editor{border-top:1px solid #d8e4eb;margin-top:14px;padding-top:20px}
+.ewm-mail-main .mail-reader h2{margin:18px 0 8px;overflow-wrap:anywhere}
+.ewm-mail-main .mail-reader-body{font:15px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#16384a;white-space:pre-wrap;overflow-wrap:anywhere;max-height:65vh;overflow-y:auto;background:#f7fafb;border:1px solid #e3eaf0;border-radius:10px;padding:18px;margin:18px 0}
+.ewm-mail-main .mail-reader-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+.ewm-mail-main #mail-priority-change{min-width:120px;padding:10px;border-radius:8px;border:1px solid #9fb7c3}
+.ewm-mail-main .mail-reader-actions label{font-size:13px;color:#365365}
+.ewm-mail-main .mail-editor-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:16px}
+.ewm-mail-main #mail-compose-form{display:grid;gap:15px}
+.ewm-mail-main #mail-compose-form>label:not(.mail-check){display:grid;gap:6px;font-weight:700}
+.ewm-mail-main #mail-compose-form :is(input[type=email],input[name=subject],textarea){box-sizing:border-box;max-width:100%;width:100%;padding:11px 13px;border:1px solid #9fb7c3;border-radius:9px;font:16px/1.5 system-ui,Arial,sans-serif;color:#14324a;background:white}
+.ewm-mail-main #mail-compose-form textarea{min-height:240px;resize:vertical}
+.ewm-mail-main .mail-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#315167}
+.ewm-mail-main .mail-check input{width:18px;height:18px;flex:0 0 auto;margin-top:2px}
+.ewm-mail-main .mail-editor-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ewm-mail-main #mail-compose-status{margin:5px 0;min-height:24px;font-weight:650;overflow-wrap:anywhere}
+.ewm-mail-main .mail-reader-attachment{font-size:14px;line-height:1.6;border:1px solid #d8e4eb;background:#f7fafb;padding:10px 12px;border-radius:8px;margin:7px 0;overflow-wrap:anywhere}
+.ewm-mail-main .mail-legacy-tools{background:#fff;border:1px solid #d8e4eb;border-radius:13px;padding:15px 19px;margin:25px 0}
+.ewm-mail-main .mail-legacy-tools>summary{cursor:pointer;color:#315167;font-size:15px;font-weight:700}
+.ewm-mail-main #mail-reader[hidden],.ewm-mail-main #mail-editor[hidden],.ewm-mail-main #mail-message-list[hidden],.ewm-mail-main #mail-more[hidden],.ewm-mail-main #mail-search[hidden],.ewm-mail-main .mail-search-label[hidden]{display:none!important}
+.ewm-mail-main #mail-legacy-tools:not([open])>*:not(summary){display:none}
+@media(max-width:900px){.ewm-mail-main .mail-app{grid-template-columns:155px minmax(0,1fr)}.ewm-mail-main .mail-content{padding:16px}.ewm-mail-main .mail-sidebar{padding:9px}.ewm-mail-main .mail-nav-button{padding:8px}}
+@media(max-width:670px){.ewm-mail-main .mail-page-heading{align-items:flex-start}.ewm-mail-main .mail-app{grid-template-columns:1fr}.ewm-mail-main .mail-sidebar{display:flex;gap:4px;overflow-x:auto;white-space:nowrap}.ewm-mail-main .mail-nav-button,.ewm-mail-main .mail-nav-link{width:auto;flex:0 0 auto;padding:9px 11px}.ewm-mail-main .mail-nav-link{border-top:0;border-left:1px solid #dde7e9;margin-top:0;margin-left:6px}.ewm-mail-main .mail-message-row{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;min-height:75px}.ewm-mail-main .mail-message-row .mail-sender{grid-column:1;grid-row:1}.ewm-mail-main .mail-message-row .mail-date{grid-column:2;grid-row:1}.ewm-mail-main .mail-message-row .mail-preview-cell{grid-column:1/-1;grid-row:2}.ewm-mail-main .mail-reader-body{padding:12px}.ewm-mail-main .mail-page-heading{flex-wrap:wrap}}
+@media(max-width:410px){.ewm-mail-main .mail-page-heading h1{font-size:31px}.ewm-mail-main .mail-content{padding:12px}.ewm-mail-main .mail-nav-button{font-size:13px}}

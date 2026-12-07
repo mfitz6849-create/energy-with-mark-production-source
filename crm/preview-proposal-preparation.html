@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; object-src 'none'; frame-ancestors 'none'">
+<title>Fictional proposal preparation demonstration | Energy With Mark</title>
+<link rel="stylesheet" href="/crm/preview-proposal-preparation.css">
+<script type="module" src="/crm/preview-proposal-preparation.mjs"></script>
+</head>
+<body>
+<main class="shell">
+<p class="eyebrow">ENERGY WITH MARK · FICTIONAL DEMONSTRATION</p>
+<h1>Internal proposal preparation</h1>
+<p class="intro">This page tests the <strong>same note generator</strong> used by the proposal workspace with fixed fictional data. It does not access your CRM, read a bill, run ChatGPT Work, create an OpenSolar project or send messages. All customer and proposal details are simulated.</p>
+<section class="panel">
+<h2>Choose a fictional case</h2>
+<label for="scenario">Demonstration scenario</label>
+<select id="scenario">
+<option value="missing">No bill, no customer direction or sent assessment</option>
+<option value="unverified">Unverified evidence received; no sent assessment</option>
+</select>
+<button id="generate" type="button">Generate internal preparation note</button>
+<p id="test-status" role="status" aria-live="polite">No fictional note has been generated yet.</p>
+</section>
+<section class="panel">
+<h2>Owner-only planning note — not a proposal</h2>
+<label for="output">Copy this test note for review, or compare its missing-evidence guidance with the selected case.</label>
+<textarea id="output" rows="21" readonly placeholder="Choose a fictional case and press Generate."></textarea>
+<button id="copy" type="button" disabled>Copy fictional note</button>
+<p class="fine">This demonstration makes no database changes. A live customer case still requires a signed-in owner session and genuine verified evidence before any design or proposal action.</p>
+</section>
+<p class="fine"><a href="/crm/proposals/">Open the owner proposal workspace</a> (normal owner authentication and Preview API restrictions still apply).</p>
+</main>
+</body></html>

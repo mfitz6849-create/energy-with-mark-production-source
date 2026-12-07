@@ -1,0 +1,13 @@
+# Customers v18 — formal assessment report and delivery status
+
+31 October 2026. Owner-approved continuation of assessment preparation to formal review, approval and delivery without creating another workflow.
+
+Existing Production `/crm/` already provides a consent-gated de-identified ChatGPT assessment handoff, returned report PDF plus matching JSON manifest, source-hash integrity verification, owner-review hold/revision/rejection, separate approval-readiness review and approved Lark delivery queue. The three-page print draft prepared inside `/crm/customers/` is a PRIVATE owner worksheet and cannot be uploaded or counted as a formal returned assessment without meeting the original handoff/report contract.
+
+Version 18 adds a read-only `Formal report and delivery` panel inside the owner-only Customers evidence review. On the existing 'Review saved energy details' click it separately reads the pre-existing owner-authenticated `GET /api/crm/assessment-report?enquiry_id=<uuid>`, and offers an explicit Refresh status button. The panel gives concise status, specific next steps, and a direct owner CRM deep link to `/crm/?focus_enquiry=<uuid>#crm-enquiry-<uuid>`. No new API, database, Worker, or report send. The old protected endpoint independently checks owner authentication and application host.
+
+Truthful status mapping is limited to existing formal CRM records: no formal report; returned in owner review; held; approved with no sent receipt; queued/sending/accepted-by-Lark but unconfirmed; uncertain/held/cancelled delivery; or sent-confirmed with linked sent_confirmed_at for the LATEST formal report. A 'sent' report status without a receipt is unconfirmed. An older report receipt never confirms a newer report. A linked sent-confirmed receipt does not itself prove customer receipt, reading, agreement or acceptance.
+
+On customer selection and evidence refresh, the request version counter invalidates outdated responses; unexpected endpoint failures display 'Formal report status unavailable', never a false 'no report'. All displayed information is textContent or static linked steps. The normal formal owner approval and delivery controls remain exclusively in the original CRM. Customer selection, bill review permissions, current privacy and report approvals are not bypassed.
+
+Pre-commit V8 synthetic smoke exercises no-report, owner review, hold, approved, queue, accepted-by-Lark, uncertain, sent label, confirmed sent and newer-report-over-older-receipt. Structural HTML and syntax checks passed; Node regression test saved but full suite and real owner-authenticated view must be verified separately. Do not create fictional customers or send email for testing. Three acceptance stages remain Ready, In Use, Operational.

@@ -1,0 +1,71 @@
+/* Owner-first Customers: the same visual baseline as Today and My Business. */
+.ewm-customers{max-width:970px;margin:0 auto;padding:28px 0 50px}
+.ewm-customers h1{font-size:clamp(30px,3.3vw,42px);font-weight:750;line-height:1.18}
+.ewm-customers h2{font-size:clamp(21px,2.1vw,25px);line-height:1.3;margin:0 0 16px}
+.ewm-customers .card{padding:24px 25px;margin:18px 0}
+.ewm-customers .lead{margin:7px 0}
+.customer-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.customer-head .btn{min-height:48px;display:inline-flex;align-items:center;gap:7px}
+.customer-head .primary,.customer-intake button.primary{background:#123951;color:#fff;border:1px solid #123951;border-radius:9px;padding:12px 17px;font-weight:750}
+.customer-label,.customer-intake label{display:grid;gap:7px;color:#244b5d;font-weight:650;margin:10px 0}
+.ewm-customers input:not([type="checkbox"]),.ewm-customers select,.ewm-customers textarea{width:100%;min-height:46px;padding:11px 13px;font-size:16px;border:1px solid #9ab0ba;border-radius:9px;background:#fff;color:#14324a;max-width:100%}
+.ewm-customers textarea{min-height:100px;resize:vertical}
+.ewm-customers input:focus-visible,.ewm-customers select:focus-visible,.ewm-customers textarea:focus-visible{outline:3px solid #d6a52f;outline-offset:2px}
+.customer-filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.customer-filters select{width:auto!important;max-width:350px!important}
+.customer-filters button{min-height:46px}
+.customer-results{display:grid;gap:8px;margin-top:12px}
+.customer-row{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:#14324a;border:1px solid #d8e4eb;border-radius:10px;padding:13px 15px;background:#f8fafb}
+.customer-row:hover,.customer-row:focus-visible{border-color:#5c9b9a;background:#f0f7f7}
+.customer-row strong{font-size:17px;line-height:1.3;display:block}
+.customer-row small{display:block;color:#53697b;font-size:13px;margin-top:5px;overflow-wrap:anywhere}
+.customer-row-side{display:grid;gap:4px;text-align:right;font-size:12px;flex-shrink:0}
+.customer-needs{font-weight:750;color:#96580f}
+.customer-active{font-weight:750;color:#0c7165}
+.customer-muted{color:#667785}
+.customer-open{font-size:13px;color:#23627d}
+.customer-back{display:inline-block;color:#205a76;margin-bottom:11px;min-height:30px;font-size:15px;font-weight:650;text-decoration:none}
+.customer-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.customer-fields .wide{grid-column:span 2}
+.customer-intake .required{color:#9b4f16}
+.customer-interest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:11px 0 15px}
+.customer-interest-grid label{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #d8e4eb;background:#f8fafb;border-radius:9px;line-height:1.3;min-height:45px;margin:0;font-size:15px}
+.customer-interest-grid input{width:19px;height:19px;flex:none}
+.customer-save{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.customer-save #save-result{flex-basis:100%;margin:0;color:#385b6c;font-size:14px}
+#possible-duplicates{border-left:4px solid #cfab53;background:#fff8eb;padding:14px;width:100%;display:grid;gap:9px}
+#possible-duplicates[hidden]{display:none!important}
+.customer-status-text{font-size:14px;color:#53697b}
+#customer-profile{display:grid;gap:10px}
+.customer-fact{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid #d8e4eb}
+.customer-fact strong{font-size:14px;color:#315b65}
+.customer-fact span{overflow-wrap:anywhere}
+.customer-alert{background:#fff1e2;color:#79470d;border-radius:9px;padding:12px;font-size:14px}
+.customer-history-entry{display:grid;gap:3px;border-bottom:1px solid #d8e4eb;padding:12px 0}
+.customer-history-entry strong{font-size:16px}
+.customer-history-entry span{font-size:12px}
+.customer-history-note{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0;color:#31546a}
+.customer-additional{display:flex;gap:15px;flex-wrap:wrap}
+.customer-additional a{color:#1f657c;min-height:44px;display:inline-flex;align-items:center}
+.ewm-footnote{font-size:13px}
+@media(max-width:700px){.ewm-customers{padding:18px 12px 40px}.ewm-customers .card{padding:17px}.customer-fields,.customer-interest-grid{grid-template-columns:1fr}.customer-fields .wide{grid-column:auto}.customer-head .btn{width:100%;justify-content:center}.customer-row{align-items:flex-start}.customer-fact{grid-template-columns:1fr;gap:3px}.customer-filters select{width:100%!important}.customer-row-side{min-width:105px}}
+@media(max-width:390px){.ewm-customers h1{font-size:29px}.customer-row{flex-direction:column}.customer-row-side{text-align:left;display:flex;flex-wrap:wrap}}
+
+/* Paused, closed and reopened relationships use the same uncluttered customer style. */
+.customer-waiting{color:#1c617b;font-weight:750}
+.customer-lifecycle-panel{border-left:4px solid #257266}
+.customer-lifecycle-status{font-size:18px;font-weight:750;margin:4px 0 8px;color:#123951}
+#customer-lifecycle-current{overflow-wrap:anywhere}
+.customer-lifecycle-panel .btn{min-height:46px}
+.customer-lifecycle-options{border:1px solid #d8e4eb;border-radius:10px;padding:12px 15px;margin:18px 0}
+.customer-lifecycle-options legend{font-weight:700;font-size:16px;padding:0 4px}
+.customer-lifecycle-options label{display:flex;gap:10px;align-items:flex-start;margin:9px 0;padding:7px 3px;font-size:16px;line-height:1.4}
+.customer-lifecycle-options input{flex-shrink:0;width:20px;height:20px;margin:1px 0 0}
+#customer-lifecycle-form[hidden],#customer-followup-date-row[hidden]{display:none!important}
+#customer-lifecycle-form>label,#customer-followup-date-row>label{display:grid;gap:6px;font-weight:650;margin:13px 0}
+#customer-followup-date-row>p{font-size:13px;margin:3px 0}
+.customer-lifecycle-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px}
+.customer-lifecycle-actions button{min-height:46px}
+.customer-lifecycle-disclaimer{font-size:13px;margin:14px 0 0}
+#customer-lifecycle-result{font-size:14px;line-height:1.5}
+@media(max-width:390px){.customer-lifecycle-actions button{width:100%}}

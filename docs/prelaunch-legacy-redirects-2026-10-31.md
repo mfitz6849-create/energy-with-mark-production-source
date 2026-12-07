@@ -1,0 +1,7 @@
+# 31 October 2026 — obsolete public URL consolidation
+
+External search surfaced older Energy With Mark URLs: /home.html, /book.html, /upload-bill.html, /tools.html, /contact.html, /how-i-get-paid.html, /index.html. The old single-file customer service pages (except index.html, which remains the site root asset) are absent from this Production Pages source. Stale search snippets can take time to update. Adding exact static HTTP 301 redirects prevents old links from leading to obsolete or missing service routes, assuming those URLs are handled by Cloudflare Pages static assets.
+
+Targets: /energy-check/, /free-assessment/, /calculator/, /how-it-works/, or /. All target source assets exist. No wildcard, query, CRM/API, authentication, Worker, customer data, privacy form, backend, or sending logic is touched. The special /index.html -> / route consolidates to the existing canonical homepage and works even if the original static file is present per Cloudflare Pages static redirect semantics.
+
+Cloudflare docs https://developers.cloudflare.com/pages/configuration/redirects/ . A Pages Functions route takes precedence and will not use _redirects. No matching legacy .html function was found in source. Source coverage is not proof of deployed HTTP 301; actual live response/Location and updated search indexing need later verification.

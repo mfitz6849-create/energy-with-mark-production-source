@@ -1,0 +1,46 @@
+# Internal repository paths are not public website assets. Privacy containment 7 Dec 2026.
+/workers / 302
+/workers/* / 302
+/.github / 302
+/.github/* / 302
+/migrations / 302
+/migrations/* / 302
+/test / 302
+/test/* / 302
+/scripts / 302
+/scripts/* / 302
+/docs / 302
+/docs/* / 302
+/README.md / 302
+/.gitignore / 302
+/.gitattributes / 302
+
+# Permanent redirects for observed old search-result URLs, 31 Oct 2026.
+/home.html /energy-check/ 301
+/book.html /free-assessment/ 301
+/upload-bill.html /free-assessment/ 301
+/tools.html /calculator/ 301
+/contact.html /free-assessment/ 301
+/how-i-get-paid.html /how-it-works/ 301
+/index.html / 301
+
+# Resolve the legacy duplicate URL identified in Search Console, 10 Nov 2026.
+/home-energy /free-assessment/ 301
+/home-energy/ /free-assessment/ 301
+
+# Preserve legacy commercial demand-charge article links (22 Nov 2026).
+/articles/how-demand-charges-affect-commercial-battery.html /learn/business-demand-charges/ 301
+
+# Historical guides with equivalent current pages.
+/articles/does-battery-mean-whole-home-backup.html /learn/battery-backup-blackouts/ 301
+/articles/what-information-needed-for-solar-assessment.html /learn/free-energy-assessment-what-to-expect/ 301
+/learn.html /learn/ 301
+
+/articles/is-commercial-battery-worth-it.html /learn/commercial-battery-value/ 301
+
+# Restored historical search destinations with matching worked examples.
+/example-assessment.html /learn/free-energy-assessment-what-to-expect/#ewm-decision-title 301
+/articles/how-electricity-tariffs-affect-battery-value.html /learn/solar-battery-payback/#ewm-decision-title 301
+
+# Recover a legacy search landing page verified as 404 on 3 December 2026.
+/who-i-work-with.html /how-it-works/#process-properties-title 301

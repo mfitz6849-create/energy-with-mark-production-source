@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /crm/
+Disallow: /progress/
+Disallow: /bill-upload/
+
+Sitemap: https://energywithmark.com.au/sitemap.xml

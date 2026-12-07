@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {webcrypto} from 'node:crypto';
+import {verifyPrivateMedia} from '../../functions/private-media-verification.mjs';
+import {sha256} from '../../functions/social-content-policy.mjs';
+globalThis.crypto??=webcrypto;
+const bytes=new Uint8Array(32);bytes.set([102,116,121,112],4);
+const hash=await sha256(bytes);
+const proof={sha256:hash,source_id:'EWM_VIDEO_999',size:32,mime:'video/mp4',kind:'verified_studio_video'};
+const head={size:32,httpMetadata:{contentType:'video/mp4'},customMetadata:{sha256:hash,source_id:proof.source_id,source_kind:proof.kind,state:'held'}};
+const bucket=(meta=head,data=bytes)=>({head:async()=>meta,get:async()=>({size:data.length,arrayBuffer:async()=>data.buffer})});
+test('stored bytes and identity pass; no mutation or publication method required',async()=>assert.equal(await verifyPrivateMedia(bucket(),'private',proof),true));
+test('corrupt stored bytes fail even when metadata and size match',async()=>{const bad=bytes.slice();bad[31]=1;assert.equal(await verifyPrivateMedia(bucket(head,bad),'private',proof),false);});
+test('wrong source, type and state fail closed',async()=>{for(const key of ['source_id','source_kind','state'])assert.equal(await verifyPrivateMedia(bucket({...head,customMetadata:{...head.customMetadata,[key]:'wrong'}}),'private',proof),false);assert.equal(await verifyPrivateMedia(bucket({...head,httpMetadata:{contentType:'text/html'}}),'private',proof),false);});
+test('missing and truncated storage fail closed',async()=>{assert.equal(await verifyPrivateMedia(bucket(null),'private',proof),false);assert.equal(await verifyPrivateMedia(bucket(head,bytes.slice(0,16)),'private',proof),false);});

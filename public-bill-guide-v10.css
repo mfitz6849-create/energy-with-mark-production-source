@@ -1,0 +1,89 @@
+/* Energy With Mark — illustrated electricity bill guide, v10.
+   Content is descriptive, not a customer bill, rate quote or numerical estimate. */
+.ewm-public .ewm-bill-guide{max-width:1460px;margin:0 auto;padding:22px 25px 78px;color:#e9f3fa;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.ewm-public .ewm-bill-guide .eyebrow{font-size:12px;letter-spacing:.14em;font-weight:850;color:#f5c871}
+.ewm-public .ewm-bill-guide h1,.ewm-public .ewm-bill-guide h2,.ewm-public .ewm-bill-guide h3{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.035em}
+.ewm-public .ewm-bill-breadcrumb{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin:0 0 23px;color:#c0d4df;font-size:14px}
+.ewm-public .ewm-bill-breadcrumb a{color:#d4f1e7;font-weight:750}
+.ewm-public .ewm-bill-hero{display:grid;grid-template-columns:1.08fr .92fr;min-height:510px;border:1px solid #5e8e96;border-radius:24px;overflow:hidden;background:linear-gradient(110deg,#0a293f,#16474e);box-shadow:0 24px 64px #0007}
+.ewm-public .ewm-bill-hero>div:first-child{padding:clamp(28px,4vw,65px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.ewm-public .ewm-bill-hero h1{font-size:clamp(46px,5vw,76px);line-height:1.05;color:#fff;margin:8px 0 22px}
+.ewm-public .ewm-bill-hero h1 em{font-style:normal;color:#a8e77d}
+.ewm-public .ewm-bill-hero>div:first-child>p:not(.eyebrow){font-size:clamp(18px,1.6vw,22px);line-height:1.56;color:#e5eff4;margin:0 0 18px}
+.ewm-public .ewm-bill-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.ewm-public .ewm-bill-hero-actions .button{font-size:16px;font-weight:850;min-height:52px;padding:14px 22px;border-radius:11px;background:#f5c871;color:#142d42}
+.ewm-public .ewm-bill-hero-actions .button.secondary{background:#0b2c43;color:#fff;border:2px solid #f5c871}
+.ewm-public .ewm-bill-hero .ewm-bill-hero-note{font-size:13px!important;color:#c5dfe8!important}
+.ewm-public .ewm-bill-hero-visual{min-height:490px;position:relative;display:flex;align-items:center;justify-content:center;padding:30px;background-image:linear-gradient(0deg,#051f33b3,#0c345588),url("/assets/visuals/ai-property-gallery-v2.webp");background-position:center,0% center;background-size:100% 100%,400% 100%;background-repeat:no-repeat}
+.ewm-public .ewm-bill-visual-tag{position:absolute;top:27px;right:25px;font-size:12px;font-weight:850;letter-spacing:.12em;color:#fff;background:#0d334dc7;border:1px solid #a5d6d8;border-radius:8px;padding:8px 11px}
+.ewm-public .ewm-bill-paper{width:min(380px,98%);background:#f2f8fa;min-height:385px;transform:rotate(-3deg);border-radius:18px;box-shadow:15px 22px 39px #0008;padding:36px 32px;display:flex;flex-direction:column;gap:16px;color:#143246}
+.ewm-public .ewm-bill-paper-title{font-size:24px;font-weight:850;letter-spacing:-.025em}
+.ewm-public .ewm-bill-paper-line{height:9px;width:66%;background:#b9d0dc;border-radius:99px}
+.ewm-public .ewm-bill-paper-line.long{width:93%}
+.ewm-public .ewm-bill-paper-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 5px}
+.ewm-public .ewm-bill-paper-blocks span{font-size:12px;padding:10px 5px;text-align:center;border-radius:9px;background:#dcecf2;color:#1d5666;font-weight:800}
+.ewm-public .ewm-bill-paper-bars{height:100px;display:flex;align-items:end;gap:11px;border-bottom:3px solid #9bb8c7}
+.ewm-public .ewm-bill-paper-bars i{display:block;width:20%;border-radius:5px 5px 0 0;background:linear-gradient(#addd7c,#278d74)}
+.ewm-public .ewm-bill-paper-bars i:nth-child(1){height:43%}
+.ewm-public .ewm-bill-paper-bars i:nth-child(2){height:85%}
+.ewm-public .ewm-bill-paper-bars i:nth-child(3){height:64%;background:linear-gradient(#f5c871,#d79040)}
+.ewm-public .ewm-bill-paper-bars i:nth-child(4){height:56%;background:linear-gradient(#7bc7d6,#278899)}
+.ewm-public .ewm-bill-paper>strong{font-size:20px;margin-top:auto;letter-spacing:-.02em}
+.ewm-public .ewm-bill-hero-visual>small{position:absolute;bottom:12px;right:15px;font-size:10px;color:#e2eef3;background:#09283bdc;border-radius:6px;padding:5px 9px}
+.ewm-public .ewm-bill-section-head{max-width:910px;margin:0 0 28px}
+.ewm-public .ewm-bill-section-head h2{font-size:clamp(30px,3.5vw,50px);color:#fff;line-height:1.13;margin:8px 0 15px}
+.ewm-public .ewm-bill-section-head>p:not(.eyebrow){font-size:18px;color:#c8dfe7;line-height:1.56}
+.ewm-public .ewm-bill-equation{padding:53px 0 21px}
+.ewm-public .ewm-bill-equation-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.ewm-public .ewm-bill-equation-flow>div{border:1px solid #c7dbe3;background:#f2f7fa;border-radius:16px;min-height:162px;padding:22px 21px;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.ewm-public .ewm-bill-symbol{color:#0a7d60;font-size:30px;font-weight:900;line-height:1}
+.ewm-public .ewm-bill-equation-flow strong{font-size:19px;color:#17354a;line-height:1.25}
+.ewm-public .ewm-bill-equation-flow small{font-size:15px;line-height:1.45;color:#496274}
+.ewm-public .ewm-bill-caveat{font-size:13px;line-height:1.5;color:#c4d8e1;margin:18px 0}
+.ewm-public .ewm-bill-walkthrough{padding:51px 0 26px;scroll-margin-top:25px}
+.ewm-public .ewm-bill-parts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ewm-public .ewm-bill-parts li{background:#f0f7fa;border:1px solid #bdd3df;border-radius:16px;padding:23px 22px;display:flex;gap:15px;align-items:flex-start;min-height:220px}
+.ewm-public .ewm-bill-parts li>b{display:grid;place-items:center;flex:none;border-radius:12px;background:#d6f0de;color:#0b785c;width:50px;height:50px;font-size:22px}
+.ewm-public .ewm-bill-parts li strong{display:block;color:#143548;font-size:21px;line-height:1.25;margin:1px 0 10px}
+.ewm-public .ewm-bill-parts li p{font-size:16px;line-height:1.6;color:#446073;margin:0}
+.ewm-public .ewm-bill-solar{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:center;border:1px solid #5b9092;border-radius:21px;background:linear-gradient(120deg,#104150,#164d4b);margin:46px 0;padding:36px}
+.ewm-public .ewm-bill-solar h2{font-size:clamp(30px,3vw,43px);color:#fff;line-height:1.17;margin:9px 0 19px}
+.ewm-public .ewm-bill-solar-copy>p:not(.eyebrow){font-size:17px;line-height:1.65;color:#e0eef2;margin:0 0 14px}
+.ewm-public .ewm-bill-solar-copy>a{color:#ffe1a8;font-size:16px;font-weight:850}
+.ewm-public .ewm-bill-solar-flow{display:grid;grid-template-columns:.85fr 1.15fr;gap:15px;padding:24px;background:#ecf6f7;border-radius:17px;color:#15374a}
+.ewm-public .ewm-bill-solar-flow>div:first-child{display:flex;flex-direction:column;justify-content:center;gap:9px;background:#d9ebda;border-radius:12px;padding:20px}
+.ewm-public .ewm-bill-solar-flow>div:first-child:before{content:"☀";color:#da9d33;font-size:54px;line-height:1}
+.ewm-public .ewm-bill-solar-flow strong,.ewm-public .ewm-bill-solar-flow b{font-size:17px;line-height:1.25;color:#15374a}
+.ewm-public .ewm-bill-solar-flow span{font-size:14px;line-height:1.5;color:#476173}
+.ewm-public .ewm-bill-solar-paths{display:grid;gap:10px}
+.ewm-public .ewm-bill-solar-paths>div{padding:17px;background:#fff;border:1px solid #c5dbe3;border-radius:12px;display:flex;flex-direction:column;gap:8px}
+.ewm-public .ewm-bill-solar-paths>div:before{content:"→";font-size:22px;line-height:1;color:#148266}
+.ewm-public .ewm-bill-solar-flow>small{grid-column:1/-1;color:#627988;font-size:12px;line-height:1.45}
+.ewm-public .ewm-bill-audiences,.ewm-public .ewm-bill-faq{padding:30px 0}
+.ewm-public .ewm-bill-audience-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ewm-public .ewm-bill-audience-grid article{background:#f0f7fa;border:1px solid #c2d6e0;padding:25px 21px;border-radius:15px}
+.ewm-public .ewm-bill-audience-grid strong{display:block;font-size:20px;line-height:1.23;color:#15364c;margin:0 0 12px}
+.ewm-public .ewm-bill-audience-grid p{font-size:16px;line-height:1.6;color:#446074;margin:0}
+.ewm-public .ewm-bill-faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ewm-public .ewm-bill-faq-list details{padding:0 20px;background:#f0f7fa;border:1px solid #bdcfdb;border-radius:13px;color:#16374b}
+.ewm-public .ewm-bill-faq-list summary{padding:17px 0;cursor:pointer;font-size:17px;font-weight:800;line-height:1.45}
+.ewm-public .ewm-bill-faq-list details[open] summary{color:#0e795e}
+.ewm-public .ewm-bill-faq-list details p{font-size:16px;line-height:1.65;color:#496476;margin:0 0 21px}
+.ewm-public .ewm-bill-next{margin:35px 0;padding:35px 38px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;background:linear-gradient(110deg,#0d374d,#185153);border:1px solid #5c9594;border-radius:21px}
+.ewm-public .ewm-bill-next h2{font-size:clamp(30px,3.3vw,46px);line-height:1.13;margin:8px 0 15px;color:#fff}
+.ewm-public .ewm-bill-next p:not(.eyebrow){font-size:17px;line-height:1.55;color:#d5e8ed}
+.ewm-public .ewm-bill-next-actions{display:flex;flex-direction:column;align-items:stretch;gap:11px}
+.ewm-public .ewm-bill-next-actions .button{text-align:center;font-weight:850;font-size:16px;min-height:51px;background:#f5c871;color:#132e44}
+.ewm-public .ewm-bill-next-actions .button.secondary{border:2px solid #f5c871;background:#123448;color:#fff}
+.ewm-public .ewm-bill-next-actions>a:not(.button){text-align:center;color:#c8f0da;font-size:15px;font-weight:800}
+.ewm-public .ewm-bill-sources{border-top:1px solid #4b7285;padding:30px 0}
+.ewm-public .ewm-bill-sources h2{font-size:28px;color:#fff}
+.ewm-public .ewm-bill-sources>p{font-size:16px;line-height:1.6;color:#c4d8e2}
+.ewm-public .ewm-bill-sources ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;margin:25px 0;list-style:none}
+.ewm-public .ewm-bill-sources li{border:1px solid #4b7e8a;border-radius:12px;padding:17px;background:#12384d}
+.ewm-public .ewm-bill-sources li a{color:#d4f1df;font-size:15px;font-weight:800;line-height:1.4}
+.ewm-public .ewm-bill-sources .ewm-bill-review-date{font-size:13px;color:#b9ced9}
+@media(max-width:1120px){.ewm-public .ewm-bill-parts{grid-template-columns:repeat(2,minmax(0,1fr))}.ewm-public .ewm-bill-audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ewm-public .ewm-bill-equation-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.ewm-public .ewm-bill-hero,.ewm-public .ewm-bill-solar,.ewm-public .ewm-bill-next{grid-template-columns:minmax(0,1fr);min-height:0}.ewm-public .ewm-bill-hero-visual{min-height:420px}.ewm-public .ewm-bill-sources ul{grid-template-columns:1fr}.ewm-public .ewm-bill-faq-list{grid-template-columns:1fr}}
+@media(max-width:600px){.ewm-public .ewm-bill-guide{padding:15px 13px 55px}.ewm-public .ewm-bill-hero>div:first-child{padding:29px 21px}.ewm-public .ewm-bill-hero h1{font-size:clamp(38px,10vw,52px)}.ewm-public .ewm-bill-hero-actions{width:100%;display:grid}.ewm-public .ewm-bill-hero-actions .button{width:100%;text-align:center}.ewm-public .ewm-bill-hero-visual{min-height:330px;padding:20px}.ewm-public .ewm-bill-paper{min-height:305px;padding:27px 23px;gap:10px}.ewm-public .ewm-bill-paper-title{font-size:19px}.ewm-public .ewm-bill-paper-bars{height:65px}.ewm-public .ewm-bill-parts,.ewm-public .ewm-bill-audience-grid,.ewm-public .ewm-bill-equation-flow{grid-template-columns:1fr}.ewm-public .ewm-bill-parts li{min-height:0}.ewm-public .ewm-bill-equation-flow>div{min-height:0}.ewm-public .ewm-bill-solar{padding:25px 19px}.ewm-public .ewm-bill-solar-flow{grid-template-columns:1fr;padding:16px}.ewm-public .ewm-bill-solar-flow>small{grid-column:1}.ewm-public .ewm-bill-next{padding:26px 21px}}
+@media(prefers-reduced-motion:reduce){.ewm-public .ewm-bill-hero-visual,.ewm-public .ewm-bill-paper{transition:none}}

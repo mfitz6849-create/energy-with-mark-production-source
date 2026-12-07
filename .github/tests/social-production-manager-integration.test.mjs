@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
+test("manager is a bounded, owner-only read from persisted evidence and cannot publish",()=>{
+ const api=read("../../functions/api/crm/social-production-manager.ts");
+ assert.match(api,/requireOwner/);
+ assert.match(api,/ewm_social_production_queue/);
+ assert.match(api,/WHERE active=1/);
+ assert.match(api,/LIMIT 150/);
+ assert.doesNotMatch(api,/onRequestPost|UPDATE |INSERT |DELETE |sendEmail|publishPost/);
+});
+test("scheduled worker owns existing bounded manager; no new paid agent",()=>{
+ const worker=read("../../workers/energy-with-mark-follow-up/src/social-production-manager.js");
+ const scheduler=read("../../workers/energy-with-mark-follow-up/src/index.js");
+ assert.match(worker,/runSocialProductionManager/);
+ assert.match(worker,/source_tables_missing/);
+ assert.match(worker,/CREATE TABLE IF NOT EXISTS ewm_social_production_queue/);
+ assert.match(worker,/ON CONFLICT\(id\) DO UPDATE/);
+ assert.match(worker,/await env.DB.batch\(statements\)/);
+ assert.match(worker,/video_approved:videoApproved,captions_approved:captionsApproved/);
+ assert.match(scheduler,/runSocialProductionManager\(env\)/);
+ assert.match(scheduler,/Promise\.all\(\[studioIntake,finishedPosts,scheduleEvidence,publishingQueue\]\)/);
+ assert.match(scheduler,/runSocialScheduleEvidenceIntake\(env\)/);
+ assert.doesNotMatch(worker,/publishPost\(|sendEmail\(|owner_approved.*INSERT/);
+});
+test("simple owner view explains status, preserves exact approvals and needs no action for ordinary checks",()=>{
+ const html=read("../../crm/social/index.html");
+ const ui=read("../../crm/social/production-manager.mjs");
+ assert.match(html,/id="ewm-production-manager"/);
+ const css=read("../../crm/social/one-click-review.css");
+ assert.match(css,/:not\(#ewm-production-manager\)/);
+ assert.match(html,/not every ChatGPT Library draft/);
+ assert.match(html,/id="ewm-review-together"/);
+ assert.ok(html.indexOf('id="ewm-production-manager"')<html.indexOf('id="ewm-review-together"'));
+ assert.match(ui,/approved_video_finishing/);
+ assert.match(ui,/Corrections returned to production/);
+ assert.match(ui,/Historical file references are kept/);
+ assert.match(read("../../functions/api/crm/social-production-manager.ts"),/fullInventory\.filter\(x=>x\.stage==="original_not_received"\)/);
+ assert.match(ui,/Why this is not ready yet/);
+ assert.match(ui,/\/api\/crm\/social-production-manager/);
+ assert.doesNotMatch(ui,/method:\s*["']POST|publishPost|approve_batch/);
+});

@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+import { assessmentAiSharingDecision } from "../../functions/assessment-ai-handoff.js";
+const brief=readFileSync(new URL("../../functions/api/crm/assessment-brief.ts",import.meta.url),"utf8");
+const proposal=readFileSync(new URL("../../functions/api/crm/proposal-package.ts",import.meta.url),"utf8");
+const register=readFileSync(new URL("../../functions/api/crm/integrations.ts",import.meta.url),"utf8");
+test("assessment and OpenSolar pack must not join property records across customers",()=>{
+ assert.match(brief,/JOIN opportunities o ON o\.id = e\.opportunity_id AND o\.person_id = e\.person_id/);
+ assert.match(brief,/LEFT JOIN properties pr ON pr\.id = o\.property_id AND pr\.person_id = o\.person_id/);
+ assert.match(proposal,/JOIN opportunities o ON o\.id=e\.opportunity_id AND o\.person_id=e\.person_id/);
+ assert.match(proposal,/LEFT JOIN properties pr ON pr\.id=o\.property_id AND pr\.person_id=o\.person_id/);
+ assert.match(proposal,/WHERE p\.person_id=\? AND p\.id IN/);
+ assert.match(proposal,/\.bind\(item\.person_id, item\.opportunity_id, item\.opportunity_id, item\.opportunity_id\)\.all<PropertyRow>\(\)/);
+});
+test("cross-linked private property is not returned in assessment or multi-property proposal",()=>{
+ const db=new DatabaseSync(":memory:");
+ db.exec(`CREATE TABLE enquiries(id TEXT,person_id TEXT,opportunity_id TEXT);
+ CREATE TABLE opportunities(id TEXT,person_id TEXT,property_id TEXT);
+ CREATE TABLE properties(id TEXT,person_id TEXT,property_name TEXT);
+ CREATE TABLE opportunity_properties(opportunity_id TEXT,property_id TEXT,sort_order INTEGER);
+ INSERT INTO enquiries VALUES ('e-owner-a','person-a','o-owner-a');
+ INSERT INTO opportunities VALUES ('o-owner-a','person-a','p-owner-b');
+ INSERT INTO properties VALUES ('p-owner-b','person-b','Private Other Customer');
+ INSERT INTO opportunity_properties VALUES ('o-owner-a','p-owner-b',0);`);
+ const wrong=db.prepare("SELECT pr.property_name FROM enquiries e JOIN opportunities o ON o.id=e.opportunity_id LEFT JOIN properties pr ON pr.id=o.property_id WHERE e.id=?").get("e-owner-a");
+ assert.equal(wrong.property_name,"Private Other Customer");
+ const guarded=db.prepare("SELECT pr.property_name FROM enquiries e JOIN opportunities o ON o.id=e.opportunity_id AND o.person_id=e.person_id LEFT JOIN properties pr ON pr.id=o.property_id AND pr.person_id=o.person_id WHERE e.id=?").get("e-owner-a");
+ assert.equal(guarded.property_name,null);
+ const linked=db.prepare("SELECT p.property_name FROM properties p WHERE p.person_id=? AND p.id IN(SELECT property_id FROM opportunity_properties WHERE opportunity_id=?)").all("person-a","o-owner-a");
+ assert.equal(linked.length,0);
+ db.exec("UPDATE opportunities SET person_id='person-b' WHERE id='o-owner-a'");
+ const invalid=db.prepare("SELECT e.id FROM enquiries e JOIN opportunities o ON o.id=e.opportunity_id AND o.person_id=e.person_id WHERE e.id=?").get("e-owner-a");
+ assert.equal(invalid,undefined);
+ db.close();
+});
+test("privacy-minimised assessment policy honours express refusal, but does not invent a checkbox",()=>{
+ assert.equal(assessmentAiSharingDecision(null).allowed,true);
+ assert.equal(assessmentAiSharingDecision(JSON.stringify({allowed:false})).allowed,true);
+ assert.equal(assessmentAiSharingDecision(JSON.stringify({allowed:false,evidence_source:"customer_withdrew"})).allowed,false);
+ assert.match(brief,/assessmentAiSharingDecision\(permission\?\.details_json\)/);
+ assert.match(brief,/assessmentCaseIsActive\(enquiry\.status, enquiry\.stage\)/);
+ assert.match(brief,/Number\(enquiry\.do_not_contact\) === 1/);
+ assert.match(register,/without a separate public checkbox or invented opt-in/);
+ assert.match(register,/explicitly recorded refusal or withdrawal blocks handoff/);
+ assert.doesNotMatch(register,/requires an owner-recorded allowed sharing decision/);
+});

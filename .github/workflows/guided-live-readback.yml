@@ -1,0 +1,73 @@
+name: Guided owner Production readback
+on:
+  push:
+    branches: [clean-slate-pages]
+    paths:
+      - ".github/workflows/guided-live-readback.yml"
+      - "crm/work/**"
+      - "crm/job/**"
+      - "functions/api/crm/guided-prospect.ts"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guided-live-readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public job pages and secure owner APIs read-only
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          const base="https://energywithmark.com.au";
+          const pages=[
+            ["/crm/work/","ONE JOB AT A TIME"],
+            ["/crm/work/work.mjs?v=20261106-specialists1","renderProjectJob"],
+            ["/crm/work/specialist-work.mjs","renderProjectJob"],
+            ["/crm/job/","Opening your next job"],
+          ];
+          const audit=[];
+          for(const [path,needle] of pages){
+            let success=false,last="",classification="not_verified",contentVerified=false;
+            for(let attempt=0;attempt<3;attempt++){
+              try{
+                const response=await fetch(base+path,{cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(12000)});
+                const location=response.headers.get("location")||"";
+                const destination=location?new URL(location,base):null;
+                const trustedAuthRedirect=response.status===302&&destination&&
+                  (destination.origin===base||destination.hostname.endsWith(".cloudflareaccess.com"));
+                if(trustedAuthRedirect){
+                  success=true;classification="authentication_required";
+                  last="Owner authentication redirects this unauthenticated runner: "+destination.origin+destination.pathname;
+                  break;
+                }
+                const data=await response.text();
+                if(response.status===200&&data.includes(needle)){
+                  success=true;classification="content_verified";contentVerified=true;last="";break;
+                }
+                last=path+": HTTP "+response.status+"; marker found "+data.includes(needle);
+              }catch(e){last=path+": "+String(e);}
+              if(attempt<2)await new Promise(resolve=>setTimeout(resolve,3000));
+            }
+            audit.push({path,success,classification,contentVerified,last});
+          }
+          // Unauthenticated attempts cannot retrieve CRM content.
+          // No POST, PATCH, upload, business record or provider action is performed.
+          for(const path of [
+            "/api/crm/guided-prospect?prospect_id=ab6c809b-877a-46af-963a-24bf9c04f6d3",
+            "/api/crm/proposal-readiness?enquiry=ab6c809b-877a-46af-963a-24bf9c04f6d3",
+            "/api/crm/project-milestones?enquiry_id=ab6c809b-877a-46af-963a-24bf9c04f6d3"
+          ]){
+            try{
+              const response=await fetch(base+path,{cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(20000)});
+              const body=await response.text();
+              const denied=[301,302,303,307,308,401,403,404,429].includes(response.status);
+              const safe=denied&&!body.includes('"milestones":[')&&!body.includes('"prospect":{"id"');
+              audit.push({path,success:safe,last:safe?"":"Unexpected unprotected response: HTTP "+response.status});
+            }catch(e){audit.push({path,success:false,last:String(e)});}
+          }
+          for(const row of audit)console.log(JSON.stringify(row));
+          assert.ok(audit.every(x=>x.success),"A public page readback or owner authentication boundary is broken. An authentication redirect does not verify page rendering.");
+          console.log("WARNING: owner-page content is not authenticated/visually verified where classification=authentication_required.");
+          NODE

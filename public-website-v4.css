@@ -1,0 +1,26 @@
+/* Homepage focus and separate universal check — customer-facing only. */
+.ewm-public .ewm-quick-teaser{max-width:1250px;margin:36px auto;padding:36px;background:linear-gradient(110deg,#0d344b,#175052);border:1px solid #4c8886;border-radius:24px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.ewm-public .ewm-quick-teaser .eyebrow{color:#f4c567}
+.ewm-public .ewm-quick-teaser h2{font-size:clamp(30px,3.6vw,46px);line-height:1.15;margin:8px 0 14px;color:#fff}
+.ewm-public .ewm-quick-teaser p:not(.eyebrow){color:#d9e9ef;font-size:18px;line-height:1.6}
+.ewm-public .ewm-teaser-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:23px}
+.ewm-public .ewm-teaser-actions .button.secondary{background:#173b4f;color:#fff;border-color:#f4c567}
+.ewm-public .ewm-teaser-steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ewm-public .ewm-teaser-steps li{display:flex;align-items:center;gap:14px;padding:19px;background:#f2f7fa;border:1px solid #cadbe3;border-radius:13px;color:#173348;font-size:17px;font-weight:750}
+.ewm-public .ewm-teaser-steps span{font-size:24px;color:#14785d;font-weight:850}
+.ewm-public .ewm-questions-teaser{max-width:1250px;margin:35px auto;padding:32px 35px;border-radius:19px;background:#edf6fa;color:#173348;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.ewm-public .ewm-questions-teaser .eyebrow{color:#197154}
+.ewm-public .ewm-questions-teaser h2{color:#173348;font-size:clamp(24px,3vw,36px);line-height:1.2;margin:5px 0 12px}
+.ewm-public .ewm-questions-teaser p:not(.eyebrow){color:#425d6f;font-size:17px;margin:0}
+.ewm-public .ewm-questions-teaser .button.secondary{background:#173b4f;color:#fff;border-color:#f4c567;flex-shrink:0}
+.ewm-public .ewm-check-back{max-width:1190px;margin:0 auto;padding:37px 28px 0}
+.ewm-public .ewm-check-back a{color:#bdeee6;font-weight:750}
+.ewm-public .ewm-standalone-check{max-width:1190px;padding-top:20px;margin:0 auto;gap:45px}
+.ewm-public .ewm-standalone-check h1{font-size:clamp(36px,4.5vw,55px);line-height:1.12;color:#fff}
+.ewm-public .ewm-check-help{max-width:1120px;margin:0 auto 60px;padding:30px;background:#11354a;border:1px solid #478480;border-radius:19px;display:flex;align-items:center;flex-wrap:wrap;gap:17px}
+.ewm-public .ewm-check-help h2{flex:1 1 100%;color:#fff;font-size:30px;margin:0}
+.ewm-public .ewm-check-help p{flex:1 1 100%;color:#d8e8ee;font-size:17px;margin:0}
+.ewm-public .ewm-check-help .button{background:#f4c567;color:#173348}
+.ewm-public .ewm-check-help>a:not(.button){color:#bdeee6}
+.ewm-public .knowledge-main .ewm-faq-section{padding:32px 0;margin:32px 0}
+@media(max-width:770px){.ewm-public .ewm-quick-teaser{grid-template-columns:1fr;margin:20px 13px;padding:24px}.ewm-public .ewm-questions-teaser{margin:20px 13px;padding:23px;flex-direction:column;align-items:flex-start}.ewm-public .ewm-check-back{padding:25px 18px 0}.ewm-public .ewm-standalone-check{padding:18px 18px 42px}.ewm-public .ewm-check-help{margin:0 14px 40px;padding:24px}}

@@ -1,0 +1,30 @@
+/* About Mark v3: native full-resolution genuine owner portrait, natural proportions.
+   The previous About asset was only 240 × 237 pixels. Genuine mark-front is 750 × 938. */
+.ewm-public .ewm-about-hero .ewm-about-portrait{
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  min-height:400px;
+  aspect-ratio:4/5;
+  overflow:hidden;
+  border-radius:19px;
+  background:radial-gradient(ellipse at 55% 25%,#326f7f 0%,#19465b 57%,#0b2d43 100%);
+}
+.ewm-public .ewm-about-hero .ewm-about-portrait img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-height:none;
+  object-fit:contain;
+  object-position:center bottom;
+  transform:none;
+  filter:none;
+}
+@media(max-width:850px){
+ .ewm-public .ewm-about-hero .ewm-about-portrait{width:min(100%,440px);min-height:320px;aspect-ratio:4/5;margin-inline:auto}
+ .ewm-public .ewm-about-hero .ewm-about-portrait img{height:100%;width:100%;object-fit:contain}
+}
+@media(max-width:560px){
+ .ewm-public .ewm-about-hero .ewm-about-portrait{min-height:260px;width:min(100%,340px);aspect-ratio:4/5}
+}

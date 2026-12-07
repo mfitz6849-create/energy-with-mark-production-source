@@ -1,0 +1,43 @@
+name: Production public browser acceptance
+on:
+  push:
+    branches: [clean-slate-pages]
+    paths:
+      - ".github/workflows/production-public-browser-acceptance.yml"
+      - "scripts/production-public-ui.mjs"
+      - "scripts/production-detailed-report-ui.mjs"
+      - "assets/energy-snapshot-pdf.js"
+      - "calculator.js"
+      - "calculator/index.html"
+      - "scripts/assessment-guided-review-ui.mjs"
+      - "scripts/consultation-guided-ui.mjs"
+      - "crm/work/consultation.mjs"
+      - "crm/job/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-public-customer-journey:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install temporary browser test dependency
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright
+      - name: Confirm preinstalled Chrome browser
+        run: google-chrome --version || google-chrome-stable --version
+      - name: Check live customer-funnel usability and required inputs at four widths
+        run: node scripts/production-public-ui.mjs
+      - name: Test live detailed estimate and actual PDF download with synthetic bill
+        run: node scripts/production-detailed-report-ui.mjs
+      - name: Test isolated guided owner review at three widths and corrupt PDF refusal
+        run: node scripts/assessment-guided-review-ui.mjs
+      - name: Test isolated owner consultation booking UX and synthetic hold
+        run: node scripts/consultation-guided-ui.mjs
+      - name: Record acceptance boundary
+        if: always()
+        run: |
+          echo "Read-only public UI tests: no enquiry submissions, named CRM records, actual customer conversions, or Operational repeatability established."

@@ -1,0 +1,52 @@
+
+/* Owner-first front door. All original forms and checks remain mounted and untouched. */
+main.ewm-owner-page{width:min(1160px,calc(100% - 40px));max-width:1160px;margin:0 auto;padding:30px 0 70px;font-size:17px;line-height:1.55;color:#183449}
+main.ewm-owner-page .ewm-simple-home,main.ewm-owner-page .ewm-simple-focus{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.ewm-owner-page .ewm-simple-home h1{font-size:clamp(31px,3.5vw,44px);line-height:1.15;margin:5px 0 12px;color:#102e48}
+.ewm-owner-page .ewm-simple-home p{font-size:18px;max-width:780px;margin:0 0 20px}
+.ewm-owner-page .ewm-simple-home .ewm-kicker{font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:13px;color:#39715a}
+.ewm-owner-page .ewm-task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}
+.ewm-owner-page .ewm-task{background:#fff;border:1px solid #c9d9e0;border-radius:16px;padding:24px;box-shadow:0 3px 14px #1934460b}
+.ewm-owner-page .ewm-task h2{font-size:24px;line-height:1.22;color:#12394f;margin:0 0 10px}
+.ewm-owner-page .ewm-task p{font-size:16px;line-height:1.55;margin:0 0 16px;color:#496172}
+.ewm-owner-page .ewm-task .ewm-action, .ewm-owner-page .ewm-simple-focus .ewm-action, .ewm-owner-page .ewm-simple-home .ewm-action{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:11px 18px;background:#103a55;color:white;border:2px solid #103a55;border-radius:10px;font:700 16px/1.2 system-ui,Arial,sans-serif;cursor:pointer;text-decoration:none}
+.ewm-owner-page .ewm-task .ewm-action:hover,.ewm-owner-page .ewm-task .ewm-action:focus-visible{background:#1d587a}
+.ewm-owner-page .ewm-simple-home .ewm-secondary,.ewm-owner-page .ewm-simple-focus .ewm-secondary{background:#fff;color:#133c55;border-color:#9ab5c2}
+.ewm-owner-page .ewm-action:focus-visible{outline:3px solid #eabf61;outline-offset:3px}
+.ewm-owner-page .ewm-guide{font-size:16px;color:#476172;padding:16px 18px;border-left:4px solid #d6ae61;background:#fff;border-radius:10px;max-width:900px}
+.ewm-owner-page .ewm-simple-focus{border-bottom:1px solid #cbdbe2;padding:0 0 22px;margin:0 0 22px}
+.ewm-owner-page .ewm-simple-focus h1{font-size:34px;line-height:1.2;margin:12px 0}
+.ewm-owner-page .ewm-simple-focus p{font-size:17px;max-width:850px;margin:0 0 15px}
+.ewm-owner-page .ewm-focus-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.ewm-owner-page.ewm-simple-mode > :not(.ewm-simple-home):not(.ewm-simple-focus):not([data-ewm-active]){display:none!important}
+.ewm-owner-page.ewm-simple-mode > .ewm-simple-home[hidden], .ewm-owner-page .ewm-simple-focus[hidden]{display:none!important}
+.ewm-owner-page [data-ewm-child-hidden]{display:none!important}
+.ewm-owner-page.ewm-simple-mode [data-ewm-active]{display:block!important;max-width:100%;width:100%}
+.ewm-owner-page.ewm-simple-mode .growth-owner-note,.ewm-owner-page.ewm-simple-mode .studio-reality{font-size:16px;line-height:1.5}
+.ewm-owner-page.ewm-simple-mode .growth-owner-item strong{font-size:17px}
+.ewm-owner-page.ewm-simple-mode .growth-owner-item span{font-size:15px}
+.ewm-owner-page.ewm-simple-mode .growth-owner-button{font-size:16px;min-height:44px}
+.ewm-owner-page.ewm-simple-mode .growth-owner-card h2{font:700 25px/1.25 system-ui,Arial,sans-serif}
+.ewm-owner-page.ewm-simple-mode .growth-owner-metric span{font-size:14px}
+.ewm-owner-page.ewm-simple-mode .studio-plan-item p{font-size:16px}
+.ewm-owner-page.ewm-simple-mode .studio-actions a{font-size:16px}
+.ewm-owner-page .ewm-technical-link{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.ewm-owner-page .ewm-work-description{font-size:17px!important}
+.ewm-owner-page.ewm-simple-mode #social-advanced>summary{display:none}
+.ewm-owner-page.ewm-simple-mode #social-advanced{border:0;padding:0}
+.ewm-owner-page.ewm-simple-mode #social-advanced .social-advanced-body{display:block}
+.topbar nav{display:flex;flex-wrap:wrap;justify-content:end;gap:9px;align-items:center}
+.topbar nav a{font-size:15px;white-space:nowrap}
+@media(max-width:820px){main.ewm-owner-page{width:calc(100% - 28px);padding:20px 0 55px}.ewm-owner-page .ewm-task-grid{grid-template-columns:1fr}.ewm-owner-page .ewm-task{padding:21px}.ewm-owner-page .ewm-task h2{font-size:22px}.topbar{flex-wrap:wrap;gap:10px}.topbar nav{justify-content:start}.topbar nav a{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.ewm-owner-page .ewm-task{transition:border-color .15s,box-shadow .15s}.ewm-owner-page .ewm-task:hover{border-color:#7da5b2;box-shadow:0 5px 20px #12394f16}}
+
+/* Optional details: keep technical evidence available without dominating the owner's day. */
+.acquisition-main .growth-review-details{border:1px solid #cbdce2;border-radius:10px;background:#f7fafb;padding:0;margin:12px 0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.acquisition-main .growth-review-details>summary{display:list-item;list-style:disclosure-closed inside;cursor:pointer;font-weight:700;font-size:17px;line-height:1.4;color:#17405a;padding:14px 16px}
+.acquisition-main .growth-review-details[open]>summary{list-style:disclosure-open inside;border-bottom:1px solid #d4e1e7}
+.acquisition-main .growth-review-details>div{padding:12px}
+.acquisition-main .growth-review-details summary:focus-visible{outline:3px solid #e9b34b;outline-offset:3px}
+.acquisition-main .growth-owner-card>h2{line-height:1.2}
+.acquisition-main .growth-owner-brief .growth-owner-facts{font-size:16px;line-height:1.5}
+
+.ewm-owner-page #ewm-add-business-shortcut[hidden]{display:none!important}

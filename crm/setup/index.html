@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>System Readiness | Energy With Mark</title>
+  <link rel="icon" href="/assets/brand/favicon.ico">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/crm.css">
+  <script defer src="/crm/setup/setup.js"></script>
+  <script defer src="/crm/setup/production-release.js?v=0029-preflight-20261106-1"></script>
+  <script defer src="/crm/setup/production-upgrade.js?v=0029-20261106-1"></script>
+<link rel="stylesheet" href="/crm/owner-simple.css?v=20261109-today1">
+<link rel="stylesheet" href="/crm/shared/owner-ui.css?v=20261109-unified2">
+<script defer src="/crm/shared/owner-ui.js?v=20261109-unified1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="/crm/" aria-label="Energy With Mark owner CRM">
+      <img src="/assets/brand/ewm-lockup-horizontal.svg" alt="Energy With Mark" width="288" height="59">
+    </a>
+    <nav aria-label="Owner navigation"><a href="/crm/">Back to Today &amp; CRM</a></nav>
+  </header>
+  <main id="main" class="crm-main">
+    <p class="eyebrow">OWNER ONLY · SYSTEM READINESS</p>
+    <h1>Customer system setup</h1>
+    <p class="crm-intro">Check the customer-assessment database before using the new sales workflows. This page uses your existing secure Energy With Mark sign-in; no Cloudflare token or terminal commands are required.</p>
+    <section class="today-panel" aria-labelledby="setup-title">
+      <h2 id="setup-title">Section 2 database</h2>
+      <p id="setup-status" role="status" aria-live="polite">Checking the connected database…</p>
+      <p class="crm-meta" id="setup-detail"></p>
+      <div id="setup-action" hidden>
+        <p><strong>One-time preparation.</strong> This creates only the approved assessment and proposal database structures and records their migrations. It does not send customer messages or change existing customer information.</p>
+        <label><input id="setup-consent" type="checkbox"> I authorise this one-time additive database update.</label>
+        <p><button id="setup-run" class="crm-button" type="button" disabled>Complete Section 2 setup</button></p>
+      </div>
+      <div id="legacy-index-action" hidden>
+        <p><strong>Repair two missing Lark mail indexes only.</strong>
+          This is a separate, limited maintenance operation. It restores only
+          <code>lark_mail_messages_received_idx</code> and
+          <code>lark_mail_messages_contact_idx</code> after rechecking the entire
+          existing legacy schema. It does not update customer records, send mail,
+          create the migration ledger, or activate Section 2.</p>
+        <label><input id="legacy-index-consent" type="checkbox">
+          I authorise the two additive Lark index definitions only.</label>
+        <p><button id="legacy-index-run" class="crm-button" type="button" disabled>
+          Restore two Lark indexes</button></p>
+      </div>
+      <div id="baseline-adoption-action" hidden>
+        <h3>Verify existing database and activate assessment records</h3>
+        <p>The legacy database already contains the structures from migrations 0001–0014,
+          but the migration history table is missing. A matching, complete SQL audit
+          allows the existing schema to be <strong>adopted</strong> into a documented migration history;
+          this does not claim the original migrations were individually executed.
+          The same approved operation will then add the missing assessment and proposal
+          structures from migrations 0015–0016.</p>
+        <p><strong>Before proceeding:</strong> the system will recheck all 33 legacy SQL
+          definitions, foreign keys, database integrity and recovery bookmark.
+          If any check fails, it will refuse to change the database.
+          No customer information is deleted and no customer messages are sent.
+          A database repair is not equivalent to end-to-end sales-system readiness.</p>
+        <label><input id="baseline-adoption-consent" type="checkbox">
+          I authorise adoption of the verified 0001–0014 database baseline and
+          addition of assessment/proposal migrations 0015–0016.</label>
+        <p><button id="baseline-adoption-run" class="crm-button" type="button" disabled>
+          Reconcile database and add Section 2 records</button></p>
+      </div>
+      <p id="setup-result" role="status" aria-live="polite"></p>
+    </section>
+    <section class="today-panel" aria-labelledby="prod-preflight-title">
+      <h2 id="prod-preflight-title">Whole-system Production release check</h2>
+      <p>Before we release the new customer, marketing, social and assessment tools, view the live database's migration history and key table names. This is a read-only owner check. It does not run setup, change records or send messages.</p>
+      <div id="production-release-report" aria-live="polite" aria-atomic="false">
+        <p id="production-release-state" role="status">Checking the live Production database…</p>
+        <p id="production-release-detail" class="crm-meta"></p>
+        <div id="production-release-tables" hidden>
+          <h3>Key database tables</h3>
+          <ul id="production-release-table-list"></ul>
+        </div>
+        <div id="production-release-pending" hidden>
+          <h3>Work still needed in the database</h3>
+          <ol id="production-release-pending-list"></ol>
+        </div>
+        <p id="production-release-risk" class="crm-meta" hidden></p>
+        <section id="production-migration-safety" aria-labelledby="production-migration-safety-title" hidden>
+          <h3 id="production-migration-safety-title">Existing customer and bill record checks</h3>
+          <p id="production-migration-safety-status" role="status"></p>
+          <p id="production-migration-safety-summary" class="crm-meta"></p>
+          <ul id="production-migration-safety-alerts"></ul>
+          <p class="crm-meta">This only shows totals and problems found. It does not show private customer details, run migrations, or create a backup. A recovery point and full file integrity checks are still required.</p>
+        </section>
+        <section id="production-postmigration-panel" hidden aria-labelledby="production-postmigration-title">
+  <h3 id="production-postmigration-title">Check after all 29 database updates</h3>
+  <p id="production-postmigration-status" role="status"></p>
+  <p id="production-postmigration-detail" class="crm-meta"></p>
+  <ul id="production-postmigration-problems"></ul>
+  <p class="crm-meta">A clear database check does not confirm that customer forms, scheduled work, mail or proposals are operational. Separate tests remain required.</p>
+</section>
+        <section id="production-recovery-point" hidden aria-labelledby="production-recovery-point-title">
+          <h3 id="production-recovery-point-title">Database recovery point</h3>
+          <p id="production-recovery-status" role="status"></p>
+          <p id="production-recovery-bookmark" class="crm-meta" style="overflow-wrap:anywhere"></p>
+          <p class="crm-meta">A bookmark is a possible recovery point, not a saved copy or a tested restore. The active D1 Time Travel backend must be confirmed before migrations. Do not share the bookmark in public logs.</p>
+        </section>
+      </div>
+      <p><button id="production-release-refresh" class="crm-button" type="button">Check Production again</button> <a href="/api/crm/production-release-preflight" target="_blank" rel="noopener noreferrer">View full read-only record</a></p>
+      <p class="crm-meta"><strong>Important:</strong> This check never runs a migration or changes a customer record. Even when the database looks ready, we must still verify backups, Worker builds, customer journeys and permission controls before releasing the full system.</p>
+    </section>
+    <section class="today-panel" aria-labelledby="production-upgrade-title">
+      <h2 id="production-upgrade-title">Apply the remaining Production index migration</h2>
+      <p>The only pending approved migration is <code>0029_acquisition_inbox_reply_indexes.sql</code>. It adds two indexes that speed up linking inbound prospect replies to verified sent deliveries. This is a real change to the live Production database, not a Preview test.</p>
+      <p><strong>Safety:</strong> This control is enabled only when the exact 28-migration history shows 0029 next, and both indexes from 0028 have been checked. The owner route rechecks the schema, existing index definitions and primary D1 recovery bookmark, then applies the two indexes and one ledger entry in a single atomic batch. It does not rewrite customer rows or bill files, send email, publish content, or run any later migration.</p>
+      <p id="production-upgrade-current" role="status">Checking the release route…</p>
+      <label class="check"><input id="production-upgrade-understood" type="checkbox"><span>I approve applying only migration 0029, the two reviewed inbox indexes, to the live Energy With Mark Production database.</span></label>
+      <label>For confirmation, enter <strong>APPLY APPROVED PRODUCTION MIGRATION</strong>
+        <input id="production-upgrade-confirmation" type="text" autocomplete="off" spellcheck="false">
+      </label>
+      <p><button id="production-upgrade-start" class="crm-button" type="button" disabled>Apply 0029 inbox indexes</button></p>
+      <p id="production-upgrade-progress" role="status" aria-live="polite"></p>
+      <p class="crm-meta">This does not send emails, post social content, activate scheduled follow-ups, or promote the website. Those release steps are separate. The recovery bookmark is never displayed or sent by this page.</p>
+    </section>
+    <p><a href="/crm/">Return to customer management</a></p>
+  </main>
+  <footer class="footer"><a href="/privacy">Privacy</a><span>Owner-only database diagnostics. No customer rows are displayed.</span></footer>
+</body>
+</html>

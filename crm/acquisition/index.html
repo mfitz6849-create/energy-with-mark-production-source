@@ -1,0 +1,162 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#092b3d">
+<title>Find More Customers | Energy With Mark</title>
+<link rel="stylesheet" href="/crm/owner-simple.css?v=20261109-today1">
+<link rel="stylesheet" href="/crm/acquisition/campaigns.css?v=20261109-campaign-message2">
+<script type="module" src="/crm/acquisition/campaigns.mjs?v=20261109-campaign-authorisation1"></script>
+<script type="module" src="/crm/acquisition/direct-import.mjs?v=20261116-quota1"></script>
+<script type="module" src="/crm/acquisition/gameon-direct-import.mjs?v=20261118-recovery2"></script>
+<script type="module" src="/crm/acquisition/manual-webmail.mjs?v=20261116-backup1"></script>
+<script type="module" src="/crm/acquisition/gameon-recovery.mjs?v=20261116-source1"></script>
+<script type="module" src="/crm/acquisition/archive-triage.mjs?v=20261118-recovery2"></script>
+<link rel="stylesheet" href="/crm/shared/owner-ui.css?v=20261109-unified2">
+<script defer src="/crm/shared/owner-ui.js?v=20261109-unified1"></script>
+</head><body><a class="skip" href="#main">Skip to campaign management</a>
+<header class="top"><strong>Energy With Mark</strong><nav class="main-links" aria-label="Main sections">
+<a href="/crm/today/">Today</a><a href="/crm/customers/">Customers</a><a href="/crm/content-plan/">Content</a><a href="/crm/business/">My Business</a>
+<details class="nav-more"><summary>More</summary><div><a href="/crm/acquisition/" aria-current="page">Find More Customers</a>
+<a href="/crm/acquisition/advanced/#view=campaigns">Outreach approvals</a>
+<a href="/crm/acquisition/advanced/#view=browse">Research records</a>
+<a href="/crm/system-health/">System health</a></div></details></nav></header>
+<main class="campaign-home" id="main">
+ <div class="campaign-heading"><div><p class="eyebrow">Your business growth</p><h1>Find More Customers</h1>
+  <p class="lead">Direct your AI research team, review campaigns and approve important outreach decisions.</p></div></div>
+ <p id="campaign-status" role="status" aria-live="polite">Checking your current campaign directions…</p>
+ <section class="card campaign-start" aria-labelledby="campaign-start-title">
+  <div class="campaign-section-top"><div><h2 id="campaign-start-title">Start a campaign</h2><p class="muted">Tell AI what opportunity to pursue, or set your own direction.</p></div>
+   <button type="button" id="campaign-new-toggle" class="primary">+ Start a campaign</button></div>
+  <form id="campaign-create" class="campaign-form" hidden>
+   <fieldset><legend>How would you like to plan it?</legend>
+    <label><input type="radio" name="mode" value="ai" checked> Let AI design and optimise it</label>
+    <label><input type="radio" name="mode" value="manual"> I'll provide the campaign direction</label>
+   </fieldset>
+   <label>Campaign name<input name="name" maxlength="120" required placeholder="e.g. Sporting clubs — solar and battery assessments"></label>
+   <label>Who should the campaign focus on?<input name="audience" maxlength="240" required placeholder="Organisations, regions or industries"></label>
+   <label>What would you like to achieve?<textarea name="instructions" maxlength="2000" rows="4" required placeholder="Describe the opportunity and any experience or priorities AI should use."></textarea></label>
+   <p class="muted">This starts research and planning for a 30-day cycle, not automatic customer emails. Give the new campaign a research percentage below.</p>
+   <div class="campaign-actions"><button type="submit" class="primary">Save research campaign</button><button type="button" id="campaign-create-cancel">Cancel</button></div>
+   <p id="campaign-create-result" role="status" aria-live="polite"></p>
+  </form>
+ </section>
+ <section class="card" id="campaign-current" aria-labelledby="campaign-current-title">
+  <div class="campaign-section-top"><div><h2 id="campaign-current-title">Current campaigns</h2><p class="muted">Existing campaign records, approvals and sending settings are preserved. This page does not independently verify live provider sending.</p></div>
+   <button type="button" id="campaign-refresh">Refresh</button></div>
+  <div id="campaign-list" class="campaign-list"></div>
+ </section>
+ <section class="card" id="campaign-allocations" aria-labelledby="campaign-allocations-title">
+  <h2 id="campaign-allocations-title">Share research resources</h2>
+  <p class="muted">Use percentages to divide your existing hourly National Prospect Intelligence task between campaigns. Total active research must equal 100%.</p>
+  <form id="allocation-form"><div id="allocation-fields" class="campaign-allocation-fields"></div>
+   <p id="allocation-total" class="muted"></p>
+   <button type="submit" class="primary">Save research allocation</button><p role="status" id="allocation-result"></p>
+  </form>
+   <p class="muted">Sending allocations remain separate from research. Live campaign authority is checked against its saved approval before status is displayed; opening this page never sends email or changes an allocation.</p>
+ </section>
+ <section class="card" id="original-research-recovery" aria-labelledby="original-research-title">
+  <div class="campaign-section-top"><div>
+   <h2 id="original-research-title">Recover original research</h2>
+   <p class="muted">Existing business and club research is classified by its saved evidence. The original checks are retained; no emails are sent and no contact permissions are assumed.</p>
+  </div><button type="button" id="original-research-refresh">Refresh</button></div>
+  <div id="original-research-counts" aria-live="polite"></div>
+  <div id="original-research-progress" aria-live="polite"></div>
+  <h3>Highest-priority contact discovery</h3>
+  <ol id="original-research-focus" style="padding-left:1.5rem"></ol>
+  <label for="original-research-stage">Show the next research work</label>
+  <select id="original-research-stage">
+   <option value="">Classification totals</option>
+   <option value="identity_review">Potential duplicates</option>
+   <option value="contact_source_and_permission_review">Email recorded — contact evidence review</option>
+   <option value="business_contact_discovery">Research only — find a suitable business contact</option>
+   <option value="source_evidence_refresh">Original source needs review</option>
+   <option value="existing_restriction">Restricted — no contact</option>
+  </select>
+  <ul id="original-research-next" class="campaign-list" style="list-style:none;padding:0"></ul>
+  <p class="muted" id="original-research-status" role="status">Checking original CRM research…</p>
+  <p class="muted"><a href="/crm/acquisition/advanced/#view=browse">Open full research records</a> · Research classification is not marketing consent or send-ready status.</p>
+ </section>
+ <section class="card" id="manual-webmail-backup" aria-labelledby="manual-webmail-heading">
+  <h2 id="manual-webmail-heading">Temporary backup: send from Lark webmail</h2>
+  <p>When the Lark API is unavailable, this lets you use the existing signed-in Lark webmail tab while the CRM controls prospect eligibility, campaign allocation and the 20-attempt daily limit resetting at midnight Melbourne time.</p>
+  <p class="muted"><strong>One email at a time.</strong> Check the live Lark Inbox and Sent folders first. Then reserve the CRM draft, copy its recipient, subject and exact approved text into Lark, send, verify it in Lark Sent and record your confirmation here. If unsure whether it sent, choose <strong>Hold as uncertain</strong>; never resend blindly.</p>
+  <p><a href="https://gjp8f0h3zz9w.jp.larksuite.com/mail/" target="_blank" rel="noopener noreferrer">Open Lark Mail</a></p>
+  <p id="webmail-backup-status" role="status" aria-live="polite">Loading current CRM eligibility and warm-up allowance…</p>
+  <div id="webmail-backup-usage" class="muted"></div>
+  <div id="webmail-backup-item" hidden>
+   <p><strong id="webmail-backup-org"></strong> · <span id="webmail-backup-campaign"></span></p>
+   <label>Recipient
+    <input id="webmail-backup-recipient" readonly aria-label="Approved recipient">
+   </label>
+   <button type="button" id="webmail-copy-recipient">Copy recipient</button>
+   <label>Subject
+    <input id="webmail-backup-subject" readonly aria-label="Approved subject">
+   </label>
+   <button type="button" id="webmail-copy-subject">Copy subject</button>
+   <label>Approved message — paste ABOVE the existing Lark signature
+    <textarea id="webmail-backup-body" readonly rows="10" aria-label="Approved email message without duplicate plain-text signature"></textarea>
+   </label>
+   <button type="button" id="webmail-copy-body">Copy message only (keep portrait signature)</button>
+   <p><strong>Keep your Lark email signature with your portrait.</strong> In Lark, click in the message ABOVE the signature, then paste. Do not select all or replace your portrait/signature. The CRM omits only its duplicate plain-text signature; the approved message and unsubscribe link stay intact. If Lark does not show your portrait and contact details, do not send until the signature is restored.</p>
+   <details><summary>View original CRM-approved text and signature</summary><textarea id="webmail-original-body" readonly rows="10" aria-label="Full original CRM approved email text for comparison"></textarea></details>
+   <div id="webmail-backup-reserve">
+    <label><input type="checkbox" id="webmail-checked-inbox"> I have checked the current Lark Inbox and Sent folders for this recipient, and found no prior send, reply or opt-out.</label>
+    <button type="button" class="primary" id="webmail-reserve">Reserve this approved email</button>
+   </div>
+   <div id="webmail-backup-confirm" hidden>
+    <p><strong>Reserved in CRM.</strong> Now send this exact message using Lark webmail, then verify the recipient and subject in the live Sent folder.</p>
+    <label><input type="checkbox" id="webmail-observed-sent"> I verified the matching recipient, subject and my existing portrait signature in Lark Sent (no duplicate signature).</label>
+    <button type="button" class="primary" id="webmail-confirm-sent">Record Lark Sent confirmation</button>
+    <button type="button" id="webmail-uncertain">Hold as uncertain — do not resend</button>
+   </div>
+  </div>
+  <div style="margin:14px 0;padding:10px 0;border-top:1px solid #c5d4da"><p><strong>Game On research recovery</strong> — turn previously qualified sporting-club contacts with independently verified official-source facts into current, campaign-approved Game On drafts. The old general draft is retained as held. This does not send emails or change campaign shares.</p><button type="button" id="gameon-prepare" class="primary">Prepare eligible Game On drafts</button><p id="gameon-prepare-status" role="status" aria-live="polite"></p></div>
+  <button type="button" id="webmail-refresh">Refresh backup status</button>
+  <p class="muted">A recorded confirmation is identified as owner-observed, not as API-verified delivery. No emails are sent by the CRM backup page itself.</p>
+ </section>
+ <section class="card" aria-labelledby="campaign-review-title">
+  <h2 id="campaign-review-title">Outreach decisions needing you</h2>
+  <p class="muted">Read complete personal messages and approve only when required. Current email approvals and contact checks are preserved.</p>
+  <a class="btn primary" href="/crm/acquisition/advanced/#view=campaigns">Review prepared outreach</a>
+  <a class="btn" href="/crm/acquisition/advanced/#view=contact">Contact exceptions</a>
+ </section>
+ <section class="card" id="campaign-handoff" aria-labelledby="campaign-handoff-title">
+  <h2 id="campaign-handoff-title">Instructions for your AI research team</h2>
+  <p class="muted">One existing hourly ChatGPT task manages all campaigns. Updating these instructions does not create another task.</p>
+  <details><summary>View complete current instructions</summary>
+   <label for="campaign-task-instructions">Campaign directions to use in the existing task</label>
+   <textarea id="campaign-task-instructions" rows="10" readonly></textarea>
+   <button type="button" id="campaign-copy-instructions">Copy task instructions</button>
+   <button type="button" id="campaign-confirm-task-updated">I have updated the existing task</button>
+   <p id="campaign-copy-status" role="status" aria-live="polite"></p>
+  </details>
+  <p class="muted" id="campaign-task-info">Checking research task instructions…</p>
+ </section>
+ <section class="card" aria-labelledby="campaign-receipts-title">
+  <h2 id="campaign-receipts-title">Research handoffs received</h2>
+  <p class="muted">Private campaign-specific research receipts. They are not proof that customer emails have been sent.</p>
+  <div id="campaign-receipts"></div>
+  <details style="margin-top:14px"><summary>Import finished, verified research when Lark email is unavailable</summary>
+   <p class="muted">Backup route: paste the existing <code>ewm-chatgpt-qualified-outreach-v1</code> JSON from your AI prospect research task. The CRM applies the same source, contact, suppression and duplicate checks. This does not send emails.</p>
+   <form id="qualified-direct-form"><label for="qualified-direct-json">Finished research batch (JSON)</label>
+    <textarea id="qualified-direct-json" rows="9" maxlength="24576" placeholder="Paste the original verified qualified prospect batch here" required></textarea>
+    <button type="submit" class="primary">Validate and save research</button><p id="qualified-direct-status" role="status" aria-live="polite"></p></form>
+  </details>
+  <details style="margin-top:14px"><summary>Recover verified Game On club preview emails (no sending)</summary>
+   <p class="muted">Owner-only recovery for the existing <code>ewm-gameon-qualified-preview-v2</code> internal emails when the Lark API is unavailable. Original revision-13 packets can be recovered under current revision-14 campaign controls without changing their source evidence. The CRM checks contact evidence, the current owner-approved campaign, the approved message, duplicate and suppression history. Contacts without current send authority remain held; this does not send customer mail.</p>
+   <form id="gameon-direct-form">
+    <label for="gameon-direct-json">Verified Game On V2 packet (JSON)</label>
+    <textarea id="gameon-direct-json" rows="9" maxlength="24576" placeholder="Paste the original completed Game On qualified-preview packet (revision 13 or current)" required></textarea>
+    <button type="submit" class="primary">Validate and ingest Game On contacts</button>
+    <p id="gameon-direct-status" role="status" aria-live="polite"></p>
+   </form>
+  </details>
+ </section>
+ <section class="card"><h2>Find a researched business</h2>
+  <p class="muted">Older research tools and previous campaign approvals are preserved. Search the original records only when needed.</p>
+  <a class="btn" href="/crm/acquisition/advanced/#view=browse">Search saved prospects</a>
+  <details class="campaign-technical"><summary>Advanced research and existing campaign controls</summary>
+   <p class="muted">The previous tools remain available for existing work without changing their original approvals or evidence rules.</p>
+   <a class="btn" href="/crm/acquisition/advanced/">Open advanced acquisition tools</a>
+  </details>
+ </section>
+ <p class="muted">Cloudflare stores only small campaign directions and receipts. Research and personalisation stay with your existing ChatGPT National Prospect Intelligence task. No customer sends happen by opening this page.</p>
+</main></body></html>

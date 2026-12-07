@@ -1,0 +1,52 @@
+/* Bakery-specific public guide. No JS, analytics, API, CRM or customer changes. */
+.ewm-bakery{background:#061629;color:#eaf4f7}
+.ewm-bakery .topbar nav>a:not(.button){color:#edf5fc}
+.ewm-bakery .topbar nav>a[aria-current="page"]{color:#f4c76e!important;text-decoration:underline;text-underline-offset:7px}
+.ewm-bakery .bakery-main{max-width:1430px;margin:auto;padding:25px clamp(16px,3vw,36px) 72px}
+.ewm-bakery .bakery-main a:not(.button){color:#c8ef9e;text-underline-offset:3px}
+.ewm-bakery .bakery-breadcrumb{display:flex;flex-wrap:wrap;gap:11px;align-items:center;margin:0 0 22px;font-size:14px}
+.ewm-bakery .bakery-breadcrumb [aria-current="page"]{color:#f2f5f8}
+.ewm-bakery .bakery-main h2{font:800 clamp(28px,3.5vw,43px)/1.16 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.03em;color:#fff;margin:6px 0 18px}
+.ewm-bakery .bakery-main h3{font:800 clamp(19px,2vw,23px)/1.25 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:8px 0 11px}
+.ewm-bakery .bakery-main p,.ewm-bakery .bakery-main li{line-height:1.66}
+.ewm-bakery .bakery-main .eyebrow{color:#f4c76e;letter-spacing:.09em;font-weight:800;font-size:13px}
+.ewm-bakery .bakery-hero{display:grid;grid-template-columns:1.12fr .88fr;background:linear-gradient(130deg,#092b40,#165052);border:1px solid #478a8c;border-radius:24px;overflow:hidden;box-shadow:0 22px 50px #0006}
+.ewm-bakery .bakery-hero-copy{padding:clamp(28px,4vw,56px)}
+.ewm-bakery .bakery-hero h1{font:850 clamp(39px,4.5vw,65px)/1.07 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.045em;color:#fff;margin:12px 0 22px}
+.ewm-bakery .bakery-hero h1 em{font-style:normal;color:#b3e885}
+.ewm-bakery .bakery-hero-copy>p:not(.eyebrow){font-size:clamp(16px,1.45vw,19px);color:#e5f1f3}
+.ewm-bakery .bakery-hero-copy .bakery-small{font-size:14px!important;color:#c9e3e8!important}
+.ewm-bakery .bakery-hero-art{position:relative;min-height:390px;margin:0;background:#0b3141;overflow:hidden}
+.ewm-bakery .bakery-art-image{position:absolute;inset:0;background:linear-gradient(0deg,#041626b0,transparent 44%),url("/assets/visuals/ai-property-gallery-v2.webp");background-size:100% 100%,400% 100%;background-position:center,33.333% center;background-repeat:no-repeat}
+.ewm-bakery .bakery-hero-art figcaption{position:absolute;bottom:14px;left:16px;right:16px;background:#0b273bcf;color:#eef6f7;font-size:12px;border-radius:8px;padding:9px 11px}
+.ewm-bakery .bakery-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.ewm-bakery .bakery-actions .button{background:#f4c76e;color:#152e40;font-weight:850;min-height:49px;border-radius:10px;padding:13px 19px;text-align:center}
+.ewm-bakery .bakery-actions .button.secondary{background:#0d2d42;border:2px solid #f4c76e;color:#fff}
+.ewm-bakery .bakery-section{padding:clamp(35px,4vw,55px) 0 16px}
+.ewm-bakery .bakery-section>p{max-width:970px}
+.ewm-bakery .bakery-dayparts,.ewm-bakery .bakery-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+.ewm-bakery .bakery-dayparts article,.ewm-bakery .bakery-choice-grid article{background:#eef5f8;border:1px solid #bad6de;border-radius:16px;padding:25px;color:#1c3a4e;box-shadow:0 10px 25px #0002}
+.ewm-bakery .bakery-dayparts h3,.ewm-bakery .bakery-choice-grid h3{color:#14374a}
+.ewm-bakery .bakery-dayparts p,.ewm-bakery .bakery-choice-grid p{color:#365468;margin:0}
+.ewm-bakery .bakery-time{display:block;color:#006c59;font-weight:850;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.ewm-bakery .bakery-dayparts article:before{content:"";display:block;width:50px;height:5px;border-radius:5px;background:linear-gradient(90deg,#f0b95a,#82d29e);margin-bottom:16px}
+.ewm-bakery .bakery-note{font-size:13px;color:#c5d9e2}
+.ewm-bakery .bakery-panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,60px);align-items:center}
+.ewm-bakery .bakery-checklist{background:#103f4b;border:1px solid #66999a;border-radius:17px;padding:28px}
+.ewm-bakery .bakery-checklist h3{color:#f7cf7c}
+.ewm-bakery .bakery-checklist li{margin:0 0 8px;padding-left:3px}
+.ewm-bakery .bakery-checklist p{color:#d7e9ec}
+.ewm-bakery .bakery-choice-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ewm-bakery .bakery-choice-grid article>span{color:#06745d;font-weight:900;font-size:26px}
+.ewm-bakery .bakery-faq details{border:1px solid #64878d;border-radius:12px;margin:11px 0;background:#103344;overflow:hidden}
+.ewm-bakery .bakery-faq summary{cursor:pointer;font-weight:800;font-size:18px;padding:20px 23px;color:#fff}
+.ewm-bakery .bakery-faq summary:focus-visible,.ewm-bakery .bakery-actions .button:focus-visible{outline:3px solid #f4c76e;outline-offset:3px}
+.ewm-bakery .bakery-faq details p{margin:0;padding:0 23px 22px;color:#d7e6ee}
+.ewm-bakery .bakery-final{display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;margin:42px 0;padding:clamp(26px,4vw,44px);background:linear-gradient(120deg,#164f4d,#0c2b43);border:1px solid #73a88d;border-radius:20px}
+.ewm-bakery .bakery-final p{color:#e2f0ee}
+.ewm-bakery .bakery-final .bakery-actions{flex-direction:column;align-items:stretch}
+.ewm-bakery .bakery-sources{border-top:1px solid #6c8797;padding-top:24px}
+.ewm-bakery .bakery-sources h2{font-size:clamp(24px,2.5vw,30px)}
+.ewm-bakery .bakery-sources li{margin:8px 0}
+@media(max-width:1050px){.ewm-bakery .bakery-hero{grid-template-columns:1fr}.ewm-bakery .bakery-hero-art{min-height:260px}.ewm-bakery .bakery-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:730px){.ewm-bakery .bakery-main{padding:18px 16px 48px}.ewm-bakery .bakery-hero-copy{padding:28px 23px}.ewm-bakery .bakery-hero-art{min-height:210px}.ewm-bakery .bakery-dayparts,.ewm-bakery .bakery-choice-grid,.ewm-bakery .bakery-panel,.ewm-bakery .bakery-final{grid-template-columns:1fr}.ewm-bakery .bakery-dayparts article,.ewm-bakery .bakery-choice-grid article{padding:21px}.ewm-bakery .bakery-final{margin:28px 0}.ewm-bakery .bakery-actions .button{width:100%}.ewm-bakery .topbar nav>a:not(.button){font-size:13px}}

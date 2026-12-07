@@ -1,0 +1,39 @@
+.social-main{max-width:1180px}.social-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}.social-form label{display:grid;gap:.35rem;font-weight:650}.social-form .wide{grid-column:1/-1}.social-form input,.social-form select,.social-form textarea{width:100%;padding:.75rem;border:1px solid #9aacbf;border-radius:.5rem;background:white;color:#102441;font:inherit}.social-form textarea{min-height:6rem;resize:vertical}.social-form button,.social-main button{padding:.8rem 1rem;border:0;border-radius:.55rem;background:#adff32;color:#061b3a;font:inherit;font-weight:750;cursor:pointer}.social-cards{display:grid;gap:.75rem;margin:1rem 0}.social-card{padding:1rem;border:1px solid #ccdae8;border-radius:.65rem;background:#fff}.social-card h3{margin:.2rem 0 .5rem}.social-card p{margin:.35rem 0}.social-card pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.social-card label{display:flex;align-items:center;gap:.6rem}.social-media-preview{max-width:680px;margin:.75rem 0}.social-media-preview img,.social-media-preview video{display:block;width:100%;max-height:420px;object-fit:contain;background:#eff3f7;border-radius:.5rem}.social-work-order{max-height:24rem;overflow:auto;padding:1rem;background:#f1f5f9;border-radius:.6rem;white-space:pre-wrap;overflow-wrap:anywhere}.social-badge{display:inline-block;padding:.2rem .5rem;border-radius:99px;background:#e7f2fa;color:#073c62;font-size:.85rem}.social-main h3{margin-top:1.4rem}@media(max-width:700px){.social-form{grid-template-columns:1fr}.social-form .wide{grid-column:auto}}
+
+/* Simple owner-facing Social Studio. The existing approval/security work stays unchanged. */
+.studio-home{border-top:4px solid #437a5b}.studio-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1rem 0}
+.studio-stats>div{padding:.8rem;border-radius:.7rem;border:1px solid #c4d0db;background:#f7f9fa;display:grid;gap:.15rem}
+.studio-stats strong{font-size:1.7rem;color:#102441}.studio-stats span{font-size:.85rem}
+.studio-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.studio-actions a{display:flex;align-items:center;min-height:3rem;padding:.7rem .9rem;border:1px solid #a7c5b4;border-radius:.6rem;background:#eff6f1;color:#113b2b;font-weight:700;text-decoration:none}
+.studio-actions a:hover,.studio-actions a:focus-visible{background:#ddeee2;outline-offset:2px}
+.studio-reality{font-size:.9rem;color:#43546b;margin-top:.75rem}
+.studio-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.7rem;margin:1rem 0}
+.studio-plan-item{padding:.85rem;border:1px solid #ced9e2;border-radius:.6rem;background:#fff}
+.studio-plan-item h3{margin:.1rem 0 .4rem}.studio-plan-item p{margin:.3rem 0;font-size:.94rem}
+.studio-form-row{display:grid;grid-template-columns:2fr 1fr;gap:.75rem;margin:1rem 0}
+.studio-form-row label{display:grid;gap:.4rem;font-weight:650}
+.studio-form-row select,.studio-output,#studio-raw-files{display:block;width:100%;max-width:100%;padding:.7rem;border:1px solid #9aacbf;border-radius:.5rem;background:#fff;color:#102441;font:inherit}
+.studio-output-label{display:block;font-weight:700;margin:.8rem 0 .4rem}
+.studio-output{line-height:1.5;resize:vertical;min-height:10rem}
+.social-advanced{margin:1rem 0;border:1px solid #b6c8d6;border-radius:.75rem;padding:.75rem}
+.social-advanced>summary{font-weight:750;cursor:pointer;padding:.5rem;color:#17364f}
+.social-advanced-body{display:grid;gap:.8rem;margin-top:1rem}
+#studio-copy-plan:disabled,#studio-download-plan:disabled,#studio-copy-brief:disabled,#studio-download-brief:disabled,#studio-print-brief:disabled,#studio-copy-edit:disabled,#studio-download-edit:disabled,#studio-prepare-edit:disabled,#studio-pack-download:disabled,#studio-copy-approved:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:700px){.studio-stats,.studio-actions,.studio-form-row{grid-template-columns:1fr}}
+
+/* Raw presenter video previews are device-local and never uploaded by this control. */
+.studio-optional{margin:.8rem 0;padding:.7rem;border:1px solid #cad6e1;border-radius:.6rem}
+.studio-optional>summary{cursor:pointer;font-weight:700}
+#studio-video-previews video{display:block;width:100%;max-height:350px;margin-top:.5rem;border-radius:.45rem;background:#102441}
+#studio-pack-download{margin:.5rem 0}
+
+.studio-schedule-handoff{margin:1.1rem 0;padding:1rem;border:1px solid #adc7ba;border-radius:.75rem;background:#f5f9f6}
+.studio-schedule-handoff h3{margin:.2rem 0 .4rem}
+.studio-schedule-handoff .studio-form-row{grid-template-columns:1fr 1fr;align-items:end}
+.studio-output[hidden]{display:none}
+@media(max-width:700px){.studio-schedule-handoff .studio-form-row{grid-template-columns:1fr}}
+
+/* Never show the Work ZIP button or an empty next-step placeholder. */
+#ewm-work-publish-controls[hidden],#ewm-work-next[hidden]{display:none!important}
+#ewm-work-next>a{display:inline-block;margin:.4rem 0;font-weight:700}

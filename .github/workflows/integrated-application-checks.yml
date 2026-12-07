@@ -1,0 +1,35 @@
+name: One-system candidate integration checks
+
+on:
+  push:
+    branches:
+      - integration/one-system-20261028
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrated-contracts:
+    name: Public funnel, CRM, assessment and operator contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify all source-level and mocked route contract tests
+        run: |
+          node --experimental-strip-types --test $(find .github/tests -maxdepth 1 -name '*.test.mjs' ! -name 'detailed-estimate-existing-pv.test.mjs' -print)
+          node --experimental-strip-types --experimental-loader ./.github/tests/detailed-estimate-loader.mjs --test .github/tests/detailed-estimate-existing-pv.test.mjs
+      - name: Check shared browser scripts syntax
+        run: |
+          node --check site.js
+          node --check calculator.js
+          node --check crm.js
+          node --check communications.js
+      - name: Verify every Pages Function relative import resolves
+        run: node --test .github/tests/functions-import-resolution.test.mjs
+      - name: Compile all Cloudflare Pages Functions, including TypeScript, without deployment
+        run: npx --yes wrangler@4.152.0 pages functions build functions --outfile /tmp/ewm-pages-functions-integration-check.mjs

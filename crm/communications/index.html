@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Messages & Follow-ups | Energy With Mark</title>
+  <link rel="icon" href="/assets/brand/favicon.ico">
+  <link rel="stylesheet" href="/brand.css?v=20261024-owner-theme1">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/crm.css">
+  <link rel="stylesheet" href="/communications.css?v=20261024-followup-template1">
+
+  <link rel="stylesheet" href="/crm/communications/owner-mail-guide.css?v=20261031-followup-inbox1">
+
+<link rel="stylesheet" href="/crm/owner-simple.css?v=20261109-today1">
+<link rel="stylesheet" href="/crm/shared/owner-ui.css?v=20261109-unified2">
+<script defer src="/crm/shared/owner-ui.js?v=20261109-unified1"></script>
+<link rel="stylesheet" href="/crm/communications/mail-app.css?v=20261109-mail1">
+<script type="module" src="/crm/communications/mail-app.mjs?v=20261109-mail4"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="/" aria-label="Energy With Mark home"><img src="/assets/brand/ewm-lockup-horizontal.svg" alt="Energy With Mark" width="288" height="59"></a><nav aria-label="Business navigation"><a href="/crm/">My Business Today</a><a href="/crm/customers/">Customers</a><a href="/crm/acquisition/">Find Customers</a><a href="/crm/social/">Marketing</a><a href="/crm/performance/">Business Performance</a></nav></header>
+  <main id="main" class="crm-main communication-main ewm-mail-main">
+ <div class="mail-page-heading"><div><p class="eyebrow">YOUR BUSINESS MAILBOX</p><h1>Communications</h1>
+ <p class="lead">Important messages first. Read, reply or compose from your Energy With Mark mailbox.</p></div>
+ <button id="mail-compose-button" class="mail-primary" type="button">Compose email</button></div>
+ <div id="mail-connection-state" class="mail-connection-state" role="status" aria-live="polite">Checking the Lark Mail connection…</div>
+ <section class="mail-app" aria-label="Business email">
+  <nav class="mail-sidebar" aria-label="Mailbox folders">
+   <button class="mail-nav-button" data-mail-view="priority" type="button" aria-current="page">Priority Inbox <span id="mail-priority-count"></span></button>
+   <button class="mail-nav-button" data-mail-view="inbox" type="button">All Inbox</button>
+   <button class="mail-nav-button" data-mail-view="other" type="button">Other Mail</button>
+   <button class="mail-nav-button" data-mail-view="internal" type="button">System Reports</button>
+   <button class="mail-nav-button" data-mail-view="sent" type="button">Sent</button>
+   <button class="mail-nav-button" data-mail-view="drafts" type="button">Drafts</button>
+   <a class="mail-nav-link" href="https://gjp8f0h3zz9w.jp.larksuite.com/mail" target="_blank" rel="noopener noreferrer">Open Lark Mail</a>
+  </nav>
+  <div class="mail-content">
+   <div class="mail-list-toolbar">
+    <div><h2 id="mail-view-title">Priority Inbox</h2><p class="mail-muted" id="mail-view-desc">Messages that may require your attention</p></div>
+    <button id="mail-refresh" type="button" class="mail-secondary">Refresh</button>
+   </div>
+   <label class="mail-search-label" for="mail-search">Search messages currently loaded</label>
+   <input id="mail-search" type="search" placeholder="Sender, subject or message text" maxlength="120" autocomplete="off"/>
+   <p class="mail-muted" id="mail-list-status" role="status" aria-live="polite">Loading your mailbox…</p>
+   <div id="mail-message-list" class="mail-message-list" aria-label="Messages"></div>
+   <button id="mail-more" class="mail-secondary" type="button" hidden>Load older messages</button>
+   <section id="mail-reader" class="mail-reader" aria-label="Selected email" hidden>
+     <button id="mail-back" class="mail-secondary" type="button">Back to messages</button>
+     <h2 id="mail-reader-title"></h2>
+     <p id="mail-reader-meta" class="mail-muted"></p>
+     <p id="mail-reader-flag" class="mail-muted"></p>
+     <div id="mail-reader-actions" class="mail-reader-actions">
+      <button type="button" id="mail-reply" class="mail-primary">Reply</button>
+      <button type="button" id="mail-forward" class="mail-secondary">Forward</button>
+      <label for="mail-priority-change">Importance</label>
+      <select id="mail-priority-change"><option value="important">Important</option><option value="normal">Normal</option><option value="other">Other mail</option></select>
+     </div>
+     <p id="mail-priority-state" role="status" aria-live="polite" class="mail-muted"></p>
+     <pre id="mail-reader-body" class="mail-reader-body"></pre>
+     <div id="mail-reader-attachments"></div>
+   </section>
+   <section id="mail-editor" class="mail-editor" aria-label="Compose email" hidden>
+    <div class="mail-editor-heading"><h2 id="mail-compose-title">New email</h2><button id="mail-close-editor" class="mail-secondary" type="button">Close</button></div>
+    <form id="mail-compose-form">
+      <label>To <input name="to" id="mail-to" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"/></label>
+      <label>Subject <input name="subject" id="mail-subject" required maxlength="180"/></label>
+      <label>Message <textarea name="body" id="mail-body" required rows="12" maxlength="8000"></textarea></label>
+      <label class="mail-check"><input name="existing_relationship" id="mail-existing-relationship" type="checkbox" required/>
+       This is genuine one-to-one business correspondence or a requested reply, not marketing, unsolicited prospecting or a campaign.</label>
+      <p class="mail-muted">From mark@energywithmark.com.au. The approved signature is added automatically.
+       CRM customer restrictions and prospect eligibility checks remain in force. Attachments and marketing campaigns use their existing protected workflows.</p>
+      <div class="mail-editor-actions"><button id="mail-save-draft" type="button" class="mail-secondary">Save draft in Lark</button>
+       <button id="mail-send-now" type="submit" class="mail-primary">Review &amp; send</button></div>
+      <p id="mail-compose-status" role="status" aria-live="polite"></p>
+    </form>
+   </section>
+  </div>
+ </section>
+ <details id="mail-legacy-tools" class="mail-legacy-tools"><summary>Customer-specific assessment, CRM matching and technical mail tools</summary>
+  <p class="mail-muted">These existing protected workflows are retained for customer-linked report attachments, contact matching and other specialist actions. They are not part of everyday mail triage.</p>
+
+    <p class="eyebrow">OWNER ONLY · CUSTOMER COMMUNICATIONS</p>
+    <h1>Customer Messages &amp; Follow-ups</h1>
+    <p class="crm-intro">Each customer appears once with the next useful action. Open the message or customer task directly. Supporting instructions are optional; nothing is sent just by opening a record.</p>
+    <div id="owner-mail-guide" aria-label="My messages and recommended customer follow-ups">
+      <section class="owner-mail-card">
+        <div class="owner-mail-top">
+          <div><h2>What should I do next?</h2>
+            <p class="owner-mail-intro">Recent messages and overdue commitments are grouped by the exact customer record. Choose <strong>Open message</strong> or <strong>Open customer task</strong>. You can see more guidance when needed.</p>
+          </div>
+          <button id="owner-mail-refresh" type="button" class="owner-mail-button">Refresh my messages</button>
+        </div>
+        <p id="owner-mail-overview" class="owner-mail-muted" role="status" aria-live="polite">Checking saved messages and customer commitments…</p>
+        <div id="owner-mail-summary" class="owner-mail-summary" aria-live="polite"></div>
+        <div id="owner-mail-warnings" role="status" aria-live="polite"></div>
+      </section>
+      <section class="owner-mail-card" aria-labelledby="owner-mail-action-title">
+        <h2 id="owner-mail-action-title">Next customer follow-ups</h2>
+        <div id="owner-mail-actions" class="owner-mail-actions" aria-live="polite"><p class="owner-mail-muted">Reviewing the latest saved activity…</p></div>
+      </section>
+      <section id="owner-mail-brief" class="owner-mail-card owner-mail-brief" hidden aria-label="Full customer communication action brief"></section>
+    </div>
+    <details id="owner-mail-workspace" class="owner-mail-advanced">
+      <summary>Open Inbox, Sent, reply and email tools</summary>
+      <p class="crm-meta">Use these original guarded tools when you need to inspect the full message, save a draft, reply, confirm a genuine Sent item or fix a mailbox connection. The guide above never sends an email.</p>
+    <section class="crm-card connection-card" aria-labelledby="connection-title">
+      <div><h2 id="connection-title">Mailbox connection</h2><p id="connection-status" class="crm-meta" role="status" aria-live="polite">Checking connection…</p></div>
+      <a id="connect-lark" class="button" href="/api/crm/communications/connect" hidden>Connect Lark Mail</a>
+    </section>
+    <p id="connection-notice" class="crm-status" role="status" aria-live="polite"></p>
+    <section class="crm-card sync-card">
+      <h2>Inbox, sent, drafts and customer history</h2>
+      <p id="sync-status" class="crm-meta">Connect the approved mailbox to sync recent mail.</p>
+      <label for="mail-folder">Mailbox folder</label>
+      <select id="mail-folder" class="mail-folder"><option value="INBOX">Inbox</option><option value="SENT">Sent</option></select>
+      <button id="sync-inbox" class="button" type="button" disabled>Sync latest 20 Inbox messages</button>
+      <p class="micro">Only the latest 20 messages in the selected folder are read on request. Inbox messages link to an enquiry only through a matching sent-email thread or a unique existing enquiry email; ambiguous messages stay unlinked until the owner reviews and selects an exact sender-matching enquiry. Confirmed customer replies add a timeline event and move the follow-up to “Review customer reply”; this does not send a response. Sent messages are stored only when a single recipient matches an existing CRM contact or enquiry. No person or enquiry is created automatically. Standard non-inline attachments on matched Inbox messages can be downloaded from Lark; downloads are not copied into CRM storage. Email content is untrusted and must be reviewed. Saving creates an unsent Lark draft; the separate send action below requires the owner to review and confirm.</p>
+      <div id="inbox-items" class="inbox-items" aria-live="polite"></div>
+    </section>
+    <section class="crm-card draft-card" aria-labelledby="draft-title">
+      <h2 id="draft-title">Create a new email draft</h2>
+      <p class="crm-meta">A draft can only be saved for an email address linked to a CRM enquiry with email contact permission. Marketing drafts also require the customer’s separate marketing opt-in. Saving creates an unsent Lark draft. The separate send button requires you to review the full message and confirm before sending.</p>
+      <form id="draft-form" class="draft-form">
+        <label for="draft-to">To</label><input id="draft-to" name="to" type="email" autocomplete="email" required maxlength="254">
+        <label for="draft-purpose">Purpose</label>
+        <select id="draft-purpose" name="purpose" required>
+          <option value="service_response">Response to this customer enquiry</option>
+          <option value="marketing">Marketing update (separate opt-in required)</option>
+        </select>
+        <label for="draft-subject">Subject</label><input id="draft-subject" name="subject" required maxlength="180">
+        <label for="draft-body">Message</label><textarea id="draft-body" name="body" required maxlength="8000" rows="7"></textarea>
+        <p class="micro">Your approved Energy With Mark signature is added automatically by this business system when saving or sending. You do not need to type it. Marketing messages also need separate unsubscribe details.</p>
+        <button id="assessment-cover-template" class="button secondary-button" type="button">Insert assessment cover template</button>
+        <p id="assessment-template-note" class="micro">Use only after Mark approves the assessment. Review the exact customer, report and message before sending.</p>
+        <button id="assessment-followup-template" class="button secondary-button" type="button">Insert gentle assessment follow-up</button>
+        <p id="assessment-followup-note" class="micro">Before using, sync Inbox and Sent and confirm there is a genuine service reason to follow up. Do not use for a reply, booking, decline, deferral, changed preference or do-not-contact record. This only fills the editor; nothing is saved or sent.</p>
+        <label for="assessment-pdf">Approved assessment report (optional PDF, up to 1.8 MB)</label><input id="assessment-pdf" name="assessment_pdf" type="file" accept="application/pdf,.pdf">
+        <label class="check-row"><input id="assessment-approved" name="assessment_approved" type="checkbox"> I confirm this is the exact Mark-approved report for this customer.</label>
+        <p class="micro">With a PDF selected, the cover message must state there is no purchase obligation. The CRM records “Assessment sent” only after the matching message and report appear in the owner’s Sent sync.</p>
+        <button id="save-draft" class="button" type="submit" disabled>Save draft in Lark Mail</button>
+        <p id="draft-status" class="crm-meta" role="status" aria-live="polite"></p>
+      </form>
+      <div class="send-approval">
+        <p class="micro">To send, review the full recipient, purpose, subject and message above. The send action creates a fresh Lark message from your reviewed text plus the approved Energy With Mark signature and sends it only after you confirm. A saved draft remains a separate unsent item.</p>
+        <button id="send-email" class="button" type="button" disabled>Send this exact email now</button>
+        <p id="send-status" class="crm-meta" role="status" aria-live="polite"></p>
+        <button id="new-email-mode" class="button secondary-button" type="button" hidden>Compose a new email instead</button>
+      </div>
+    </section>
+    </details>
+
+ </details>
+</main>
+  <footer class="footer"><a href="/privacy">Privacy</a><span>Customer communication records are visible to the authorised owner only.</span></footer>
+</body>
+</html>
+

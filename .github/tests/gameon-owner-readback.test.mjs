@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+test("Owner-only Game On readback cannot change or send anything",()=>{
+ const code=readFileSync(new URL("../../functions/api/crm/gameon-recovery-status.ts",import.meta.url),"utf8");
+ assert.match(code,/requireOwner\(request,env\)/);
+ assert.match(code,/isOwnerApplicationHost/);
+ assert.match(code,/request\.headers\.get\("origin"\)/);
+ assert.match(code,/normalizeEmail/);
+ assert.match(code,/body\.emails\.length>8/);
+ assert.match(code,/acquisition_outreach_drafts/);
+ assert.match(code,/acquisition_outreach_deliveries/);
+ assert.match(code,/lark_mail_messages/);
+ assert.match(code,/external_emails_sent:0/);
+ assert.doesNotMatch(code,/\.run\(\)|\.batch\(|fetch\(\s*["']https:\/\/open\.larksuite/);
+ const intake=readFileSync(new URL("../../functions/api/crm/gameon-preview-import.ts",import.meta.url),"utf8");
+ assert.match(intake,/packet\?\.action==="readback"/);
+ assert.match(intake,/handleGameOnRecoveryReadback\(request,env,packet,true\)/);
+ assert.match(intake,/await requireOwner\(request,env\)/);
+});

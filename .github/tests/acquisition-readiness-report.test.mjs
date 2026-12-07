@@ -1,0 +1,55 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {DatabaseSync} from "node:sqlite";
+
+test("send-ready report counts distinct unsent prospects, preserving the owner-only read path",()=>{
+ const code=readFileSync(new URL("../../functions/api/crm/acquisition-launch.ts",import.meta.url),"utf8");
+ const start=code.indexOf("export const onRequestGet");
+ const end=code.indexOf("export const onRequestPost");
+ assert.ok(start>0&&end>start);
+ const read=code.slice(start,end);
+ assert.match(read,/ownerOnly\(request,env\)/);
+ assert.match(read,/COUNT\(DISTINCT d\.prospect_id\)/);
+ assert.match(read,/NOT EXISTS \(SELECT 1 FROM acquisition_outreach_deliveries/);
+ assert.match(read,/unique_released_prospects/);
+ assert.match(read,/readiness_by_campaign/);
+ assert.match(read,/structurally_approved_prospects/);
+ assert.match(read,/release_hash_match/);
+ assert.match(read,/contact_suppressed=0/);
+ assert.match(read,/read_only:true/);
+ assert.doesNotMatch(read,/\.run\(\)|\.batch\(|UPDATE acquisition_|INSERT INTO acquisition_|DELETE FROM acquisition_/);
+});
+
+test("readiness SQL distinguishes two drafts for one prospect, approved releases, and attempted sends",()=>{
+ const code=readFileSync(new URL("../../functions/api/crm/acquisition-launch.ts",import.meta.url),"utf8");
+ const start=code.indexOf("WITH reviewed AS (");
+ const end=code.indexOf("`).all()",start);
+ assert.ok(start>0&&end>start,"Campaign breakdown query should be preserved");
+ const sql=code.slice(start,end);
+ const db=new DatabaseSync(":memory:");
+ db.exec(`CREATE TABLE acquisition_campaigns(id TEXT PRIMARY KEY,name TEXT,status TEXT,channel TEXT);
+ CREATE TABLE acquisition_prospects(id TEXT PRIMARY KEY,contact_email TEXT,contact_basis TEXT,contact_suppressed INTEGER,status TEXT);
+ CREATE TABLE acquisition_outreach_drafts(id TEXT PRIMARY KEY,prospect_id TEXT,campaign_id TEXT,status TEXT,body_sha256 TEXT);
+ CREATE TABLE acquisition_outreach_deliveries(id TEXT PRIMARY KEY,draft_id TEXT);
+ CREATE TABLE acquisition_events(idempotency_key TEXT,event_type TEXT,details_json TEXT);`);
+ const hash="a".repeat(64);
+ db.prepare("INSERT INTO acquisition_campaigns VALUES(?,?,?,?)").run("c1","General","active","email");
+ const prospect=db.prepare("INSERT INTO acquisition_prospects VALUES(?,?,?,?,?)");
+ prospect.run("p1","a@example.org","verified_business_relevance",0,"qualified");
+ prospect.run("p2","b@example.org","verified_business_relevance",0,"qualified");
+ const draft=db.prepare("INSERT INTO acquisition_outreach_drafts VALUES(?,?,?,?,?)");
+ draft.run("d1","p1","c1","review_ready",hash);
+ draft.run("d2","p1","c1","review_ready",hash);
+ draft.run("d3","p2","c1","review_ready",hash);
+ draft.run("d4","p2","c1","held",hash);
+ db.prepare("INSERT INTO acquisition_outreach_deliveries VALUES(?,?)").run("t1","d3");
+ db.prepare("INSERT INTO acquisition_events VALUES(?,?,?)").run("draft-release:d1","draft_prepared",JSON.stringify({body_sha256:hash}));
+ const rows=db.prepare(sql).all();
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].released_unattempted_drafts,2);
+ assert.equal(rows[0].unique_released_prospects,1);
+ assert.equal(rows[0].structurally_approved_prospects,1);
+ assert.equal(rows[0].held_unattempted_drafts,1);
+ db.close();
+});

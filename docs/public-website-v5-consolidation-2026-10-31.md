@@ -1,0 +1,4 @@
+# Energy With Mark public website v5 — Homepage consolidation, 31 October 2026
+The owner approved simplification. Keep the personalised hero, four photo property cards, short dedicated check CTA, visual explanation of the energy review, Knowledge Hub bridge, short Mark introduction and consent-based enquiry form. Remove repetitive three-question and process sections; six detailed Who/What/Where/When/Why/How service explanations move to /about/ with the real portrait, professional background and transparent installer/payment explanation.
+Old inbound #how and #questions anchors remain on home, but point to the useful visual review block. Canonical /about/ and sitemap added. Public check, calculator, endpoints, CRM, customer data, consent fieldset and Worker left untouched.
+Structural source checks are not a substitute for real node tests, Cloudflare published-SHA proof or actual mobile and customer journey testing. No customer communication was sent.

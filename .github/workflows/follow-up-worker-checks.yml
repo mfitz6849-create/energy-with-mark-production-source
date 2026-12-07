@@ -1,0 +1,86 @@
+name: Follow-up Worker checks
+
+on:
+  push:
+    branches: [main, clean-slate-pages]
+    paths:
+      - "workers/energy-with-mark-follow-up/**"
+      - "functions/mail-system-readback.mjs"
+      - "functions/api/crm/smtp-imap-readback.ts"
+      - "crm/system-health/**"
+      - ".github/tests/smtp-imap-owner-readback.test.mjs"
+      - ".github/tests/lark-access-token.test.mjs"
+      - "functions/api/social-video-media/**"
+      - "crm/today/**"
+      - ".github/tests/today-social-production-pulse.test.mjs"
+      - ".github/tests/social-video-public-release.test.mjs"
+      - ".github/tests/finished-only-social-handoff.test.mjs"
+      - "functions/api/crm/enquiries.ts"
+      - "functions/api/enquiries.ts"
+      - "functions/api/bill-documents.ts"
+      - ".github/tests/bill-documents-upload.integration.test.mjs"
+      - ".github/tests/enquiry-status.integration.test.mjs"
+      - "functions/calculator-snapshot.js"
+      - "migrations/**"
+      - ".github/tests/enquiry-intake-type.test.mjs"
+      - ".github/tests/public-enquiry-intake.integration.test.mjs"
+      - ".github/tests/preview-d1-isolation.test.mjs"
+      - ".github/tests/enquiry-status.integration.test.mjs"
+      - "functions/follow-up-review.js"
+      - "crm.js"
+      - "crm.css"
+      - ".github/tests/follow-up-review.test.mjs"
+      - ".github/workflows/follow-up-worker-checks.yml"
+  pull_request:
+    paths:
+      - "workers/energy-with-mark-follow-up/**"
+      - "functions/mail-system-readback.mjs"
+      - "functions/api/crm/smtp-imap-readback.ts"
+      - "crm/system-health/**"
+      - ".github/tests/smtp-imap-owner-readback.test.mjs"
+      - ".github/tests/lark-access-token.test.mjs"
+      - "functions/api/social-video-media/**"
+      - "crm/today/**"
+      - ".github/tests/today-social-production-pulse.test.mjs"
+      - ".github/tests/social-video-public-release.test.mjs"
+      - ".github/tests/finished-only-social-handoff.test.mjs"
+      - "functions/api/crm/enquiries.ts"
+      - "functions/api/enquiries.ts"
+      - "functions/api/bill-documents.ts"
+      - ".github/tests/bill-documents-upload.integration.test.mjs"
+      - "functions/calculator-snapshot.js"
+      - "migrations/**"
+      - ".github/tests/enquiry-intake-type.test.mjs"
+      - ".github/tests/public-enquiry-intake.integration.test.mjs"
+      - ".github/tests/preview-d1-isolation.test.mjs"
+      - "functions/follow-up-review.js"
+      - "crm.js"
+      - "crm.css"
+      - ".github/tests/follow-up-review.test.mjs"
+      - ".github/workflows/follow-up-worker-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  worker-validation:
+    name: Tests and Wrangler dry-run
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers/energy-with-mark-follow-up
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install pinned Worker dependencies
+        run: npm install --no-audit --no-fund
+      - name: Verify non-destructive Production D1 migration and recovery contracts
+        run: |
+          node --test ../../.github/tests/production-index-only-migration.test.mjs ../../.github/tests/production-inbox-reply-index-migration.test.mjs ../../.github/tests/production-owner-migrations.test.mjs ../../.github/tests/production-release-preflight.test.mjs ../../.github/tests/production-postmigration-integrity.test.mjs ../../.github/tests/production-recovery-bookmark.test.mjs ../../.github/tests/production-index-only-ui.test.mjs ../energy-with-mark-follow-up/test/acquisition-inbox-index-plan.test.js
+      - name: Run Worker, customer-path and Preview isolation verification
+        run: npm run verify

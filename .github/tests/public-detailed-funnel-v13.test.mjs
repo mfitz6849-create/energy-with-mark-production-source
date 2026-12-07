@@ -1,0 +1,22 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const read=async p=>readFile(new URL("../../"+p,import.meta.url),"utf8");
+test("only one consented public enquiry route remains for detailed-calculator customers",async()=>{
+ const [page,intake,source,calc,css,quick]=await Promise.all(["calculator/index.html","free-assessment/index.html","site.js","calculator.js","public-detailed-funnel-v13.css","energy-check/index.html"].map(read));
+ assert.equal((page.match(/<form\b/g)||[]).length,1);
+ assert.ok(page.includes('id="detailed-calculator"'));
+ assert.ok(!page.includes('id="calculator-assessment-form"'));
+ assert.ok(intake.includes('<form id="enquiry-form">'));
+ assert.ok(intake.includes('name="consent" type="checkbox" value="yes" required'));
+ assert.ok(page.includes('data-detailed-handoff href="/free-assessment/?from=detailed&amp;request=assessment#enquire"'));
+ assert.ok(page.includes('data-detailed-handoff href="/free-assessment/?from=detailed&amp;next=contact#enquire"'));
+ assert.ok(quick.includes('href="/free-assessment/?from=quick&amp;request=assessment#enquire"'));
+ assert.ok(source.includes('const source = sourceMode === "detailed" ? detailed : sourceMode === "quick" ? quick : null;'));
+ assert.ok(!source.includes('const source = detailed || quick;'));
+ assert.ok(calc.includes('document.querySelectorAll("[data-detailed-handoff]")'));
+ assert.ok(calc.includes('sessionStorage.removeItem("ewm_detailed_check_v1")'));
+ assert.ok(calc.includes('fetch("/api/detailed-estimate"'));
+ assert.ok(page.includes('id="download-report"')&&page.includes('id="detailed-sunspot-link"'));
+ assert.ok(css.includes('@media(max-width:640px)'));
+});

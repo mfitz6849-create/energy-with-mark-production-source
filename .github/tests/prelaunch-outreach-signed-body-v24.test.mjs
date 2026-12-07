@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {withApprovedEmailSignature} from "../../functions/owner-signature.mjs";
+const read=p=>readFile(new URL("../../"+p,import.meta.url),"utf8");
+test("prospect emails are stored and reviewed with approved signature before release",async()=>{
+ const [api,worker]=await Promise.all(["functions/api/crm/acquisition-workspace.ts","workers/energy-with-mark-follow-up/src/acquisition-outreach.js"].map(read));
+ assert.match(api,/import \{ withApprovedEmailSignature \} from "\.\.\/\.\.\/owner-signature\.mjs"/);
+ assert.match(api,/const signedBody=withApprovedEmailSignature\(copy\.body\)/);
+ assert.match(api,/copy\.subject,signedBody,JSON\.stringify/);
+ assert.match(api,/body:signedBody,status:"held"/);
+ assert.match(api,/const bodyHash=await digest\(signedBody\)/);
+ assert.match(api,/const signedBody=withApprovedEmailSignature\(body\)/);
+ assert.match(api,/campaignId,subject,signedBody,JSON\.stringify/);
+ assert.match(api,/withApprovedEmailSignature\(String\(d\.body\|\|""\)\)!==String\(d\.body\|\|""\)/);
+ assert.match(api,/owner_acknowledges_possible_automatic_send/);
+ assert.match(api,/evaluateOutreachEligibility/);
+ assert.match(api,/contact_suppressed/);
+ assert.match(worker,/withApprovedEmailSignature\(String\(row\.body\)\)/);
+});
+test("approved text remains stable for the worker and preserves the unsubscribe mechanism",()=>{
+ const old="Hi Sam,\n\nCan we discuss workshop power costs?\n\nYou can opt out of future marketing: https://energywithmark.com.au/api/acquisition-unsubscribe?token=sampletoken\n\nRegards,\nMark\nEnergy With Mark";
+ const signed=withApprovedEmailSignature(old);
+ assert.match(signed,/Mark Fitzpatrick/);
+ assert.match(signed,/Renewable Energy Specialist/);
+ assert.match(signed,/0434 151 237/);
+ assert.match(signed,/api\/acquisition-unsubscribe\?token=sampletoken/);
+ assert.equal(withApprovedEmailSignature(signed),signed);
+ assert.ok(!signed.includes("Regards,\nMark\nEnergy With Mark"));
+});

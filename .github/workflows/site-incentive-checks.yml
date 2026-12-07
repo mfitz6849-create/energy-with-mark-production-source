@@ -1,0 +1,255 @@
+name: Public calculator and incentive checks
+
+on:
+  push:
+    branches: [main, clean-slate-pages]
+    paths:
+      - "learn/**"
+      - "index.html"
+      - "how-it-works/index.html"
+      - "free-assessment/index.html"
+      - "energy-check/index.html"
+      - "calculator/index.html"
+      - ".github/tests/public-readability-advice.test.mjs"
+      - "calculator.js"
+      - "assets/calculator-pdf-tables.js"
+      - ".github/tests/calculator-pdf-layout.test.mjs"
+      - "site.js"
+      - "functions/calculator-snapshot.js"
+      - "functions/api/health.ts"
+      - ".github/tests/health-route.test.mjs"
+      - ".github/tests/functions-import-resolution.test.mjs"
+      - ".github/tests/site-discovery.test.mjs"
+      - ".github/tests/prelaunch-legacy-redirects-v25.test.mjs"
+      - "_redirects"
+      - ".github/tests/privacy-mail-disclosure.test.mjs"
+      - "privacy/index.html"
+      - "public-guides-v1.css"
+      - ".github/tests/public-seo-guides-batch-01.test.mjs"
+      - "public-analytics.js"
+      - ".github/tests/ga4-privacy-attribution.test.mjs"
+      - ".github/tests/solar-model.test.mjs"
+      - "functions/api/enquiries.ts"
+      - ".github/tests/calculator-snapshot.test.mjs"
+      - "assets/calculator-pdf-tables.js"
+      - ".github/tests/calculator-pdf-layout.test.mjs"
+      - ".github/tests/calculator-analytics-event-flow.test.mjs"
+      - ".github/tests/detailed-calculator-carry-forward.test.mjs"
+      - ".github/tests/detailed-calculator-state.test.mjs"
+      - ".github/tests/crm-owner-identity.test.mjs"
+      - ".github/tests/bill-text-extract.test.mjs"
+      - ".github/tests/bill-review.test.mjs"
+      - ".github/tests/calendar-oauth.test.mjs"
+      - ".github/tests/lark-mailbox-identity.test.mjs"
+      - ".github/tests/consultation-calendar.test.mjs"
+      - ".github/tests/calendar-owner-block-readback.test.mjs"
+      - ".github/tests/consultation-crm-booking.test.mjs"
+      - "functions/api/crm/consultations.ts"
+      - "functions/consultation-owner-policy.mjs"
+      - ".github/tests/enquiry-intake-type.test.mjs"
+      - "functions/api/crm/calendar/**"
+      - "functions/api/crm/_bill-review.js"
+      - "functions/api/crm/bill-text-extract.ts"
+      - "crm.js"
+      - "crm/index.html"
+      - "crm.css"
+      - "crm/job/**"
+      - "crm/work/**"
+      - ".github/tests/guided-work-all-sections.test.mjs"
+      - ".github/tests/guided-specialist-work.test.mjs"
+      - "functions/api/crm/guided-prospect.ts"
+      - "crm/today/**"
+      - "crm/business/**"
+      - "functions/api/crm/operational-assurance.ts"
+      - "functions/api/crm/operational-assurance-observation.ts"
+      - "functions/operational-assurance-browser.mjs"
+      - ".github/tests/operational-assurance-browser-readback.test.mjs"
+      - ".github/tests/operational-assurance-owner-ui.test.mjs"
+      - ".github/tests/operational-assurance-hourly-outcomes.test.mjs"
+      - "crm/acquisition/**"
+      - "crm/social/**"
+      - ".github/tests/social-work-empty-queue.test.mjs"
+      - "functions/api/crm/campaign-autopilot.ts"
+      - "functions/api/acquisition-unsubscribe.ts"
+      - "functions/campaign-autopilot-policy.mjs"
+      - "workers/energy-with-mark-follow-up/src/first-campaign-samples.js"
+      - ".github/tests/campaign-one-approval-and-unsubscribe.test.mjs"
+      - ".github/tests/campaign-status-readback.test.mjs"
+      - "crm/customers/**"
+      - ".github/tests/guided-assessment-job.test.mjs"
+      - ".github/tests/assessment-stored-pdf-integrity.test.mjs"
+      - ".github/tests/assessment-followup-evidence.test.mjs"
+      - ".github/tests/assessment-delivery-commit-and-status.test.mjs"
+      - "crm/assessment-delivery-status.mjs"
+      - ".github/tests/detailed-model.test.mjs"
+      - ".github/tests/detailed-estimate-existing-pv.test.mjs"
+      - ".github/tests/detailed-estimate-loader.mjs"
+      - "functions/api/detailed-estimate.ts"
+      - "functions/detailed-model.ts"
+      - "functions/incentives.js"
+      - ".github/tests/incentive-guidance.test.mjs"
+      - "functions/social-work-receipt-normalize.mjs"
+      - "functions/social-native-receipt-policy.mjs"
+      - "functions/api/crm/social-native-receipts.ts"
+      - "migrations/0036_social_native_schedule_receipts.sql"
+      - ".github/tests/social-native-receipt-reporting.test.mjs"
+      - ".github/tests/social-work-uploaded-receipt-format.test.mjs"
+      - ".github/tests/social-work-actual-socialchamp-receipt.test.mjs"
+      - ".github/workflows/site-incentive-checks.yml"
+      - "functions/solar-model.ts"
+      - "workers/energy-with-mark-follow-up/**"
+  pull_request:
+    paths:
+      - "learn/**"
+      - "calculator.js"
+      - "assets/calculator-pdf-tables.js"
+      - ".github/tests/calculator-pdf-layout.test.mjs"
+      - "site.js"
+      - "functions/api/detailed-estimate.ts"
+      - "functions/detailed-model.ts"
+      - "functions/incentives.js"
+      - ".github/tests/incentive-guidance.test.mjs"
+      - ".github/tests/functions-import-resolution.test.mjs"
+      - ".github/tests/site-discovery.test.mjs"
+      - ".github/tests/prelaunch-legacy-redirects-v25.test.mjs"
+      - "_redirects"
+      - ".github/tests/privacy-mail-disclosure.test.mjs"
+      - "privacy/index.html"
+      - "public-guides-v1.css"
+      - ".github/tests/public-seo-guides-batch-01.test.mjs"
+      - "public-analytics.js"
+      - ".github/tests/ga4-privacy-attribution.test.mjs"
+      - ".github/tests/solar-model.test.mjs"
+      - ".github/tests/calculator-snapshot.test.mjs"
+      - "assets/calculator-pdf-tables.js"
+      - ".github/tests/calculator-pdf-layout.test.mjs"
+      - ".github/tests/calculator-analytics-event-flow.test.mjs"
+      - ".github/tests/detailed-calculator-carry-forward.test.mjs"
+      - ".github/tests/crm-owner-identity.test.mjs"
+      - ".github/tests/detailed-model.test.mjs"
+      - ".github/tests/detailed-estimate-existing-pv.test.mjs"
+      - ".github/tests/detailed-estimate-loader.mjs"
+      - "functions/solar-model.ts"
+      - ".github/tests/bill-review.test.mjs"
+      - ".github/tests/calendar-oauth.test.mjs"
+      - ".github/tests/lark-mailbox-identity.test.mjs"
+      - ".github/tests/consultation-calendar.test.mjs"
+      - ".github/tests/calendar-owner-block-readback.test.mjs"
+      - ".github/tests/consultation-crm-booking.test.mjs"
+      - "functions/api/crm/consultations.ts"
+      - "functions/consultation-owner-policy.mjs"
+      - ".github/tests/enquiry-intake-type.test.mjs"
+      - "functions/api/enquiries.ts"
+      - "functions/api/crm/calendar/**"
+      - "functions/api/crm/_bill-review.js"
+      - "functions/api/crm/bill-text-extract.ts"
+      - "crm.js"
+      - "crm/index.html"
+      - "crm.css"
+      - "crm/job/**"
+      - "crm/work/**"
+      - ".github/tests/guided-work-all-sections.test.mjs"
+      - ".github/tests/guided-specialist-work.test.mjs"
+      - "functions/api/crm/guided-prospect.ts"
+      - "crm/today/**"
+      - "crm/business/**"
+      - "functions/api/crm/operational-assurance.ts"
+      - "functions/api/crm/operational-assurance-observation.ts"
+      - "functions/operational-assurance-browser.mjs"
+      - ".github/tests/operational-assurance-browser-readback.test.mjs"
+      - ".github/tests/operational-assurance-owner-ui.test.mjs"
+      - ".github/tests/operational-assurance-hourly-outcomes.test.mjs"
+      - "crm/customers/**"
+      - ".github/tests/guided-assessment-job.test.mjs"
+      - ".github/tests/assessment-stored-pdf-integrity.test.mjs"
+      - ".github/tests/assessment-followup-evidence.test.mjs"
+      - ".github/tests/assessment-delivery-commit-and-status.test.mjs"
+      - "crm/assessment-delivery-status.mjs"
+      - "functions/social-work-receipt-normalize.mjs"
+      - "functions/social-native-receipt-policy.mjs"
+      - "functions/api/crm/social-native-receipts.ts"
+      - "migrations/0036_social_native_schedule_receipts.sql"
+      - ".github/tests/social-native-receipt-reporting.test.mjs"
+      - ".github/tests/social-work-uploaded-receipt-format.test.mjs"
+      - ".github/tests/social-work-actual-socialchamp-receipt.test.mjs"
+      - ".github/workflows/site-incentive-checks.yml"
+      - "workers/energy-with-mark-follow-up/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  calculator-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate Cloudflare Functions imports
+        run: node --test .github/tests/functions-import-resolution.test.mjs
+      - name: Test public discovery metadata and indexing boundaries
+        run: node --test .github/tests/site-discovery.test.mjs .github/tests/prelaunch-legacy-redirects-v25.test.mjs
+      - name: Test public guide content, shared layout and accessibility
+        run: node --test .github/tests/public-seo-guides-batch-01.test.mjs
+      - name: Test all public page readability and original advice
+        run: node --test .github/tests/public-readability-advice.test.mjs
+      - name: Test current Lark privacy disclosure
+        run: node --test .github/tests/privacy-mail-disclosure.test.mjs
+      - name: Test GA4 consent and safe campaign attribution
+        run: node --test .github/tests/ga4-privacy-attribution.test.mjs
+      - name: Test deployed health reporting
+        run: node --test .github/tests/health-route.test.mjs
+      - name: Test incentive guidance and calculator PDF layout
+        run: node --test .github/tests/incentive-guidance.test.mjs .github/tests/calculator-snapshot.test.mjs .github/tests/calculator-pdf-layout.test.mjs .github/tests/detailed-model.test.mjs .github/tests/bill-text-extract.test.mjs .github/tests/bill-review.test.mjs
+      - name: Test calculator analytics event flow
+        run: node --test .github/tests/calculator-analytics-event-flow.test.mjs
+      - name: Test detailed calculator carry-forward
+        run: node --test .github/tests/detailed-calculator-carry-forward.test.mjs
+      - name: Test detailed calculator input validation
+        run: node --test .github/tests/detailed-calculator-state.test.mjs
+      - name: Test detailed existing-PV API route
+        run: node --experimental-strip-types --experimental-loader ./.github/tests/detailed-estimate-loader.mjs --test ./.github/tests/detailed-estimate-existing-pv.test.mjs
+      - name: Test quick solar estimate ranges and existing-system guard
+        run: node --experimental-strip-types --test .github/tests/solar-model.test.mjs
+      - name: Test public enquiry type consistency
+        run: node --test .github/tests/enquiry-intake-type.test.mjs
+      - name: Test owner CRM identity display
+        run: node --test .github/tests/operational-assurance-hourly-outcomes.test.mjs .github/tests/operational-assurance-browser-readback.test.mjs .github/tests/operational-assurance-owner-ui.test.mjs .github/tests/social-work-empty-queue.test.mjs .github/tests/social-work-uploaded-receipt-format.test.mjs .github/tests/social-work-actual-socialchamp-receipt.test.mjs .github/tests/social-work-one-zip-receipts.test.mjs .github/tests/social-historical-not-ready-labels.test.mjs .github/tests/social-one-click-visible-in-simple-view.test.mjs .github/tests/acquisition-browse-next-action.test.mjs .github/tests/crm-owner-identity.test.mjs .github/tests/guided-assessment-job.test.mjs .github/tests/guided-work-all-sections.test.mjs .github/tests/guided-specialist-work.test.mjs .github/tests/assessment-stored-pdf-integrity.test.mjs .github/tests/assessment-followup-evidence.test.mjs .github/tests/assessment-delivery-commit-and-status.test.mjs .github/tests/today-email-no-review-needed.test.mjs
+      - name: Test owner Calendar connection security
+        run: node --test .github/tests/calendar-oauth.test.mjs
+      - name: Test consultation bookings never invite customers from the internal Calendar
+        run: node --test .github/tests/consultation-calendar.test.mjs .github/tests/calendar-owner-block-readback.test.mjs .github/tests/consultation-crm-booking.test.mjs
+      - name: Test Lark mailbox identity is verified before connection
+        run: node --test .github/tests/lark-mailbox-identity.test.mjs
+      - name: Test one-approval campaign and address-wide unsubscribe
+        run: node --test .github/tests/campaign-one-approval-and-unsubscribe.test.mjs
+      - name: Test live campaign status readback without changing sending permissions
+        run: node --test .github/tests/campaign-status-readback.test.mjs
+      - name: Test native social receipt reporting without CRM approval
+        run: node --test .github/tests/social-native-receipt-reporting.test.mjs
+      - name: Test follow-up Worker
+        run: node --test workers/energy-with-mark-follow-up/test/*.test.js
+      - name: Check application syntax
+        run: |
+          node --check calculator.js
+          node --check crm.js
+          node --check crm/job/job.mjs
+          node --check crm/job/pdf-check.mjs
+          node --check crm/job/delivery-evidence.mjs
+          node --check crm/work/work.mjs
+          node --check crm/work/consultation.mjs
+          node --check crm/work/specialist-work.mjs
+          node --check crm/today/native-agent-today.mjs
+          node --check crm/today/whole-day-view.mjs
+          node --check functions/api/crm/_bill-review.js
+          node --check functions/api/crm/calendar/_oauth.js
+          node --check functions/calculator-snapshot.js
+          node --check functions/incentives.js
+
+
+      - name: Bundle and syntax-check all Cloudflare Pages Functions (including TypeScript), without deploying
+        run: npx --yes wrangler@4.152.0 pages functions build functions --outfile /tmp/ewm-pages-functions-calculator-check.mjs

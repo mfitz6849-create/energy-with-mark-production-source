@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proposals, Installation & Aftercare | Energy With Mark</title>
+  <link rel="icon" href="/assets/brand/favicon.ico">
+  <link rel="stylesheet" href="/brand.css?v=20261024-owner-theme1">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/crm.css?v=20261025-growth-overview1">
+  <link rel="stylesheet" href="/crm/proposals/proposals.css">
+  <link rel="stylesheet" href="/crm/proposals/owner-project-guide.css?v=20261031-one-action1">
+  <script type="module" src="/crm/proposals/owner-project-guide.mjs?v=20261031-one-action1"></script>
+  <script type="module" src="/crm/proposals/proposals.js?v=20261031-one-action1"></script>
+  <script type="module" src="/crm/proposals/proposal-sales.mjs?v=20261109-sales1"></script>
+  <link rel="stylesheet" href="/crm/proposals/proposal-sales.css?v=20261109-sales1">
+<link rel="stylesheet" href="/crm/owner-simple.css?v=20261109-today1">
+<link rel="stylesheet" href="/crm/shared/owner-ui.css?v=20261109-unified2">
+<script defer src="/crm/shared/owner-ui.js?v=20261109-unified1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="/" aria-label="Energy With Mark home"><img src="/assets/brand/ewm-lockup-horizontal.svg" alt="Energy With Mark" width="288" height="59"></a><nav aria-label="Business navigation"><a href="/crm/">My Business Today</a><a href="/crm/customers/">Customers</a><a href="/crm/acquisition/">Find Customers</a><a href="/crm/social/">Marketing</a><a href="/crm/performance/">Business Performance</a></nav></header>
+  <main id="main" class="crm-main proposals-main">
+    <p class="eyebrow">OWNER ONLY · INTERNAL CHECK</p>
+    <h1>Proposals</h1>
+    <p class="crm-intro">Choose the customer. Upload the completed OpenSolar proposal, review the email and approve once. Then manage the discussion and signed agreement.</p>
+    <div id="proposal-status" class="crm-status" role="status" aria-live="polite">Loading active enquiries…</div>
+    <p id="proposal-preview-banner" class="crm-status proposal-preview-banner" role="status" hidden>ISOLATED PREVIEW · Read-only testing. Customer data remains protected by owner sign-in and the Preview API policy. All update, approval and delivery buttons are disabled here. Do not use this environment for real proposals.</p>
+    <section class="today-panel" aria-labelledby="proposal-select-title">
+      <h2 id="proposal-select-title">Choose a customer</h2>
+      <label class="proposal-field">Enquiry
+        <select id="proposal-enquiry" required><option value="">Loading…</option></select>
+      </label>
+      <details id="proposal-source-details" class="proposal-source-details">
+        <summary>See detailed readiness checks or refresh source records</summary>
+        <button id="proposal-check" type="button" disabled>Refresh detailed readiness</button>
+        <div id="proposal-result" class="proposal-result" aria-live="polite"></div>
+      </details>
+    </section>
+    <section id="proposal-sales-job" class="ewm-proposal-job" aria-labelledby="proposal-job-heading">
+ <p class="eyebrow">ONE CUSTOMER · ONE NEXT ACTION</p>
+ <h2 id="proposal-job-heading">Prepare and present the proposal</h2>
+ <p class="proposal-job-intro">You prepare the OpenSolar proposal. The CRM saves it, AI prepares the customer email, and you approve one complete package before anything is sent.</p>
+ <p id="proposal-job-status" role="status" aria-live="polite">Choose the customer above to continue.</p>
+ <div id="proposal-job-content" hidden>
+  <section id="proposal-upload-stage" class="proposal-job-stage" hidden>
+   <h3>1. Save the completed OpenSolar proposal</h3>
+   <p>Upload the PDF and paste the link the customer will use. We'll attach the document to this customer and prepare the email.</p>
+   <form id="proposal-simple-upload">
+    <label>OpenSolar proposal PDF <input name="pdf" type="file" accept="application/pdf,.pdf" required></label>
+    <label>Link the customer can use to view and accept the proposal <input name="customer_proposal_url" type="url" required placeholder="https://...opensolar.com/..."></label>
+    <label>Internal OpenSolar project link (optional) <input name="internal_project_url" type="url" placeholder="Only if different"></label>
+    <button type="submit" class="proposal-job-primary">Save PDF &amp; prepare email</button>
+   </form>
+  </section>
+  <section id="proposal-prepare-stage" class="proposal-job-stage" hidden>
+   <h3>Preparing the email</h3>
+   <p>Your PDF is saved. The system will extract readable information and ask AI to write an introduction without inventing prices, equipment or savings.</p>
+   <button id="proposal-prepare-retry" class="proposal-job-primary" type="button">Prepare customer email</button>
+  </section>
+  <section id="proposal-email-stage" class="proposal-job-stage" hidden>
+   <h3>2. Review the customer email</h3>
+   <p class="proposal-job-muted" id="proposal-email-source"></p>
+   <div class="proposal-job-file"><strong id="proposal-saved-filename"></strong> · <a id="proposal-pdf-download" href="#">View saved PDF</a></div>
+   <p class="proposal-job-muted">The email below introduces the proposal, its online viewing link, acceptance steps and any deposit instructions configured by OpenSolar. Review the PDF and every factual statement before sending.</p>
+   <form id="proposal-simple-email">
+    <label>Customer email subject <input name="subject" id="proposal-ai-subject" maxlength="180" required></label>
+    <label>Complete customer email <textarea name="body" id="proposal-ai-body" rows="16" maxlength="6000" required></textarea></label>
+    <button type="submit" class="proposal-job-primary" id="proposal-approve-send">Approve &amp; send email and PDF</button>
+   </form>
+   <p class="proposal-job-muted">This one action approves the exact message and attached PDF. The CRM sends only once; an uncertain Lark result requires manual checking, not a retry.</p>
+  </section>
+  <section id="proposal-sent-stage" class="proposal-job-stage" hidden>
+   <h3>3. Discuss the proposal with your customer</h3>
+   <p>The approved proposal was accepted by Lark for sending. The customer can review it in OpenSolar; inbox delivery and their decision are not assumed.</p>
+   <div class="proposal-job-file"><span id="proposal-sent-receipt"></span></div>
+   <p>Arrange a conversation, explain the solution and options, and answer questions. The customer should sign only when ready.</p>
+   <details><summary>Customer has actually signed in OpenSolar — record acceptance</summary>
+    <form id="proposal-simple-accept">
+      <label>Signed OpenSolar contract / acceptance reference <input name="acceptance_reference" maxlength="160" required placeholder="Copy the actual reference from OpenSolar"></label>
+      <label>Acceptance date <input name="acceptance_date" type="date" required></label>
+      <label>Selected option (optional) <input name="accepted_option" maxlength="120" placeholder="As shown in OpenSolar"></label>
+      <button type="submit" class="proposal-job-primary">Record signed customer acceptance</button>
+    </form>
+   </details>
+  </section>
+  <section id="proposal-classa-stage" class="proposal-job-stage" hidden>
+   <h3>4. Class A post-contract check</h3>
+   <p>After the signed agreement, Class A's engineering and relevant teams conduct their standard review before installation is booked. You are generally told only when there is an issue. No separate reviewer sign-off is required here.</p>
+   <button type="button" id="proposal-classa-no-issue" class="proposal-job-primary">Record: No Class A issue reported to me</button>
+   <details><summary>Class A has raised an issue</summary>
+    <form id="proposal-classa-issue-form">
+     <label>What issue did Class A tell you about? <textarea name="note" minlength="8" maxlength="700" rows="3" required></textarea></label>
+     <button type="submit">Record issue and hold progression</button>
+    </form>
+   </details>
+   <p class="proposal-job-muted">Recording “no issue reported” documents only what you know. It does not independently certify engineering approval or confirm an installation booking.</p>
+  </section>
+  <section id="proposal-finished-stage" class="proposal-job-stage" hidden>
+   <h3 id="proposal-finished-title">Project follow-up</h3>
+   <p id="proposal-finished-message"></p>
+   <a class="proposal-job-primary proposal-job-link" href="/crm/today/">See next job in Today</a>
+  </section>
+  <section id="proposal-uncertain-stage" class="proposal-job-stage" hidden>
+   <h3>Check the delivery before continuing</h3>
+   <p>A send attempt may have reached Lark. To avoid emailing the same proposal twice, automated retries are disabled. Check the Sent folder and the customer record.</p>
+   <a href="/crm/communications/">Open Communications</a>
+  </section>
+  <details class="proposal-history"><summary>Saved proposal history and revised versions</summary>
+   <div id="proposal-saved-history"></div>
+   <button id="proposal-upload-revision" type="button">Upload a revised OpenSolar proposal</button>
+  </details>
+ </div>
+</section>
+    <details id="proposal-specialist-tools" class="proposal-specialist-tools"><summary>Specialist project records and historical forms</summary><p class="crm-meta">Technical records remain available for exceptional cases. Ordinary proposal delivery uses the guided steps above.</p>
+    <section id="owner-project-guide" class="project-guide" aria-labelledby="owner-project-guide-title">
+      <h2 id="owner-project-guide-title">What happens next?</h2>
+      <p class="project-guide-intro">See the most useful next step for this customer. The system checks the saved records; approvals, actual messages and payments still require real evidence.</p>
+      <details id="project-guide-options" class="project-guide-optional">
+        <summary>Review another proposal version or refresh the checks</summary>
+        <div class="project-guide-options">
+          <label>Exact proposal version
+            <select id="project-guide-version"><option value="">Choose a customer first</option></select>
+          </label>
+          <button id="project-guide-refresh" class="project-guide-button" type="button">Refresh source checks</button>
+        </div>
+      </details>
+      <p id="project-guide-message" class="project-guide-message" role="status" aria-live="polite">Choose a customer to read the available project evidence.</p>
+      <div id="project-guide-content" hidden></div>
+    </section>
+    <details id="proposal-workspace-tools" class="proposal-detailed-tools">
+      <summary>Open the detailed proposal, installation and aftercare forms</summary>
+      <p class="crm-meta">Only use these original guarded forms after following the relevant advice above. The forms preserve existing consent, customer confirmation, Class A and provider evidence checks.</p>
+    <section class="today-panel" aria-labelledby="owner-prep-title">
+      <h2 id="owner-prep-title">Prepare an internal evidence and proposal planning note</h2>
+      <p class="crm-meta">Works without ChatGPT Work or OpenSolar. Rechecks current CRM readiness, lists missing evidence and safe next actions. This is not a proposal, estimate, customer message or design approval. No information is sent or saved.</p>
+      <button id="owner-prep-generate" type="button" disabled>Create internal preparation note</button>
+      <div id="owner-prep-status" class="crm-status" role="status" aria-live="polite">Select an enquiry and check readiness.</div>
+      <label class="proposal-field">Owner-only preparation note
+        <textarea id="owner-prep-note" rows="13" readonly placeholder="Your internal preparation note will appear here."></textarea>
+      </label>
+      <button id="owner-prep-copy" type="button" disabled>Copy preparation note</button>
+    </section>
+    <section class="today-panel" aria-labelledby="work-handoff-title">
+      <h2 id="work-handoff-title">Prepare OpenSolar draft inputs</h2>
+      <p class="crm-meta">Create an owner-only source-linked OpenSolar input worksheet without using ChatGPT Work. An optional ChatGPT Work instruction is also generated. This does not create the Work task, open or change an OpenSolar project, approve technical design or price, or contact the customer. A current eligible readiness status is required.</p>
+      <div id="work-handoff-status" class="crm-status" role="status" aria-live="polite">Select an enquiry to check whether a handoff is appropriate.</div>
+      <button id="work-handoff-prepare" type="button" disabled>Prepare OpenSolar input worksheet and case pack</button>
+      <label class="proposal-field">Optional ChatGPT Work instruction (only if needed)
+        <textarea id="work-handoff-instruction" rows="6" readonly placeholder="The instruction will appear here after the current readiness check passes."></textarea>
+      </label>
+      <button id="work-handoff-copy" type="button" disabled>Copy Work instruction</button>
+      <h3>OpenSolar field-by-field worksheet — no ChatGPT Work required</h3>
+      <p class="crm-meta">The same private case pack also produces an owner-only, source-labelled input worksheet you can use when preparing an OpenSolar draft manually or discussing technical questions with Class A. Electricity tariffs, supply phase, system design, prices, rebates and finance are explicitly UNKNOWN until checked from reliable sources. Do not forward this worksheet to a customer.</p>
+      <label class="proposal-field">Internal OpenSolar input worksheet
+        <textarea id="manual-opensolar-worksheet" rows="15" readonly placeholder="Prepare the case pack above to generate this private worksheet."></textarea>
+      </label>
+      <button id="manual-opensolar-worksheet-copy" type="button" disabled>Copy internal input worksheet</button>
+      <h3>Record a saved OpenSolar draft — internal only</h3>
+      <p class="crm-meta">Use only after you have personally opened and confirmed an actual saved draft in your authorised OpenSolar account. First generate the current CRM worksheet above. This records your observation, not independent OpenSolar API verification. It does not approve a design, quote or price, send a proposal, or grant customer acceptance. This action is disabled in isolated Preview.</p>
+      <form id="opensolar-draft-form" class="proposal-form">
+        <label>Actual OpenSolar project ID<input name="opensolar_project_id" maxlength="120" required placeholder="Read from your saved OpenSolar project"></label>
+        <label>Exact saved draft/version label<input name="proposal_version" maxlength="80" required placeholder="As shown in OpenSolar"></label>
+        <label>Saved OpenSolar project URL<input name="proposal_url" type="url" maxlength="500" required placeholder="https://app.opensolar.com/…"></label>
+        <label>Date and time you personally observed the saved draft (your local time)<input name="saved_local_at" type="datetime-local" required></label>
+        <label>Where you checked the saved draft<input name="source_reference" minlength="8" maxlength="200" required placeholder="For example, OpenSolar saved project screen"></label>
+        <label>Unresolved design, pricing and installer checks<textarea name="exceptions" rows="3" maxlength="1500" placeholder="List the gaps. Do not infer technical approval."></textarea></label>
+        <label class="proposal-check-field"><input name="owner_verified_draft" type="checkbox" required> I personally checked this saved draft in OpenSolar; this is NOT customer or installer approval</label>
+        <button type="submit" disabled>Record existing draft in CRM (no send)</button>
+      </form>
+      <h3>Record qualified Class A design and quote review</h3>
+      <p class="crm-meta">After the exact OpenSolar draft has been saved, obtain actual review evidence from a qualified Class A designer or installer. Record the named reviewer and how you confirmed their checks. This form cannot contact Class A, verify their systems independently, approve customer delivery, or replace a signed technical/price quote. Do not tick items that have not genuinely been checked. Isolated Preview writes remain disabled.</p>
+      <form id="class-a-review-form" class="proposal-form">
+        <label>Exact saved OpenSolar project ID<input name="opensolar_project_id" maxlength="120" required placeholder="Must match the recorded saved draft"></label>
+        <label>Exact proposal version<input name="proposal_version" maxlength="80" required placeholder="Must match the recorded draft version"></label>
+        <label>Named qualified Class A reviewer<input name="qualified_reviewer_name" minlength="5" maxlength="150" required></label>
+        <label>Reviewer role or qualification<input name="qualified_reviewer_role" minlength="5" maxlength="150" required placeholder="For example, authorised system designer"></label>
+        <label>When Class A completed this review (your local time)<input name="reviewed_local_at" type="datetime-local" required></label>
+        <label>Review source reference<input name="review_source_reference" minlength="12" maxlength="250" required placeholder="Actual Class A email ID, documented approval or recorded call reference"></label>
+        <label>Actual review outcome and conditions<textarea name="review_summary" rows="3" minlength="20" maxlength="1200" required placeholder="Record what the qualified reviewer confirmed and any outstanding conditions. Do not invent pricing or compliance."></textarea></label>
+        <label class="proposal-check-field"><input name="technical_design_checked" type="checkbox" required> Qualified reviewer checked the exact solar/battery design</label>
+        <label class="proposal-check-field"><input name="electrical_and_network_checked" type="checkbox" required> Qualified reviewer checked electrical, supply-phase and network/export requirements</label>
+        <label class="proposal-check-field"><input name="equipment_and_availability_checked" type="checkbox" required> Qualified reviewer checked component choice, compatibility and current availability</label>
+        <label class="proposal-check-field"><input name="price_and_rebates_checked" type="checkbox" required> Qualified reviewer checked the specific quoted price, current applicable rebates and assumptions</label>
+        <label class="proposal-check-field"><input name="owner_attested_review" type="checkbox" required> I have genuine supporting evidence from Class A for every item above; this is an owner record, not independent provider verification</label>
+        <button type="submit" disabled>Record qualified review in CRM (no send)</button>
+      </form>
+    </section>
+    <section class="today-panel" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Evidence checklist</h2>
+      <p class="crm-meta">Record only evidence already available. Safe ground-level photos only. Never ask anyone to climb a roof or open electrical covers.</p>
+      <ul id="proposal-evidence-list" class="proposal-evidence-list"><li>Select an enquiry to load its checklist.</li></ul>
+      <form id="proposal-evidence-form" class="proposal-form">
+        <label>Evidence item<select name="evidence_key" required><option value="">Choose an item</option></select></label>
+        <label>Status<select name="status" required><option value="">Choose a status</option></select></label>
+        <label>Source reference<input name="source_reference" maxlength="200" placeholder="Internal file ID or linked message reference"></label>
+        <label>Internal verification note<textarea name="owner_note" maxlength="800" rows="3" placeholder="Why the status is correct for this scope"></textarea></label>
+        <button type="submit" disabled>Save evidence status</button>
+      </form>
+      <section class="handover-package" aria-labelledby="handover-package-title">
+        <h3 id="handover-package-title">Prepare supplementary handover files</h3>
+        <p class="crm-meta">This creates a private download for Mark to review and file manually. It does not send files to Class A or upload them to Drive. Select only files the customer specifically authorized for sharing. Current bill-storage consent and a current written sharing permission are both required. OpenSolar online agreements are never included.</p>
+        <div id="handover-package-status" class="crm-status" role="status" aria-live="polite">Select an enquiry and accepted project version.</div>
+        <form id="handover-package-form" class="proposal-form">
+          <label>Accepted project and proposal version<select name="proposal_package" required><option value="">Choose a sent OpenSolar version</option></select></label>
+          <fieldset><legend>Customer files authorized for Class A</legend><div id="handover-document-list">No eligible documents loaded.</div></fieldset>
+          <button type="submit" disabled>Prepare private handover download</button>
+        </form>
+      </section>
+    </section>
+    <section class="today-panel" aria-labelledby="direction-title">
+      <h2 id="direction-title">Customer direction and agreed reminder</h2>
+      <form id="proposal-direction-form" class="proposal-form">
+        <label>Customer direction<select name="direction" required>
+          <option value="">Choose a direction</option>
+          <option value="formal_proposal">Customer explicitly asked for a formal proposal</option>
+          <option value="conditional_design">Customer asked for an indicative, conditional design</option>
+          <option value="wait">Customer wants to wait</option>
+          <option value="different_solution">Customer asked to consider a different solution</option>
+          <option value="declined">Customer declined or chose no change</option>
+        </select></label>
+        <label>Recorded from<select name="channel" required><option value="call">Call</option><option value="email">Email</option></select></label>
+        <label class="direction-call-source">Call date/time or source reference<input name="call_source" maxlength="200" placeholder="For example, 25 October 2026, 10:30 am"></label>
+        <label class="direction-email-source" hidden>Linked customer email<select name="email_source"><option value="">Choose a synced email</option></select></label>
+        <label>Customer’s actual words<textarea name="customer_words" maxlength="600" minlength="8" required rows="3"></textarea></label>
+        <label>Internal scope note<textarea name="owner_note" maxlength="600" minlength="8" required rows="3" placeholder="Record the decision context and scope"></textarea></label>
+        <label class="proposal-check-field"><input name="reminder_agreed" type="checkbox"> Customer expressly agreed to a future reminder</label>
+        <label>Agreed reminder trigger<input name="reminder_trigger" maxlength="240" placeholder="Only if the customer agreed"></label>
+        <label>Reminder date and time (customer’s local time)<input name="reminder_local_at" type="datetime-local"></label>
+        <label>Customer’s Australian time zone<select name="reminder_time_zone">
+          <option value="">Not set</option><option value="Australia/Perth">Perth</option><option value="Australia/Darwin">Darwin</option><option value="Australia/Brisbane">Brisbane</option><option value="Australia/Adelaide">Adelaide</option><option value="Australia/Sydney">Sydney / Canberra</option><option value="Australia/Melbourne">Melbourne</option><option value="Australia/Hobart">Hobart</option><option value="Australia/Lord_Howe">Lord Howe Island</option>
+        </select></label>
+        <button type="submit" disabled>Save customer direction</button>
+      </form>
+    </section>
+    <section class="today-panel" aria-labelledby="lifecycle-title">
+      <h2 id="lifecycle-title">OpenSolar proposal version and delivery record</h2>
+      <p class="crm-meta">Record the exact manually prepared OpenSolar project, version, PDF filename and SHA-256, link, validity date and owner-reviewed email. The exact “Mark ready” action below is your one owner authorization for the displayed recipient, proposal version, PDF and cover message; the workspace will not ask you to approve it a second time. This release prepares the exact package for manual delivery in Lark Mail and does not invoke Lark’s send API or schedule customer messages. After you send it in Lark, link the Sent-folder item here. Confirmation requires the authorized business sender and an exact match for the recipient, subject and complete reviewed body (line-ending differences are normalized); include any signature or footer in the reviewed text. Extra provider-inserted text blocks confirmation. The mailbox sync also checks the proposal link and PDF filename, but it cannot read attachment bytes to re-check the hash, so verify the attached PDF yourself.</p>
+      <div id="proposal-lifecycle-status" class="crm-status" role="status" aria-live="polite">Select an enquiry to load its proposal delivery record.</div>
+      <ul id="proposal-lifecycle-list" class="proposal-lifecycle-list"><li>Select an enquiry to load proposal versions.</li></ul>      <h3>Customer replies on proposal email threads</h3>
+      <p class="crm-meta">An incoming message is associated with a proposal only when its exact Lark email thread matches one sent, confirmed proposal version. If more than one version shares a thread, the link is marked ambiguous. Review the message in Communications Centre. This view does not infer acceptance, create a revision or send a reply.</p>
+      <ul id="proposal-thread-replies" class="proposal-lifecycle-list" aria-live="polite"><li>Select an enquiry to load proposal replies.</li></ul>
+      <form id="proposal-version-form" class="proposal-form">
+        <label>OpenSolar project ID<input name="opensolar_project_id" maxlength="120" required></label>
+        <label>Exact proposal version<input name="proposal_version" maxlength="80" required placeholder="For example, v3"></label>
+        <label>OpenSolar proposal link<input name="proposal_url" type="url" maxlength="500" required placeholder="https://app.opensolar.com/…"></label>
+        <label>Exact PDF filename<input name="pdf_filename" maxlength="180" required placeholder="Proposal-version.pdf"></label>
+        <label>Exact OpenSolar proposal PDF<input name="proposal_pdf" type="file" accept="application/pdf,.pdf" required></label><p class="crm-meta">The selected PDF is checked against the SHA-256 you provide and stored in the owner-only CRM for exact manual delivery. Maximum 1.8 MB.</p><label>PDF SHA-256 checksum<input name="pdf_sha256" pattern="[A-Fa-f0-9]{64}" minlength="64" maxlength="64" required></label>
+        <label>Proposal valid until<input name="valid_until" type="date" required></label>
+        <label>Exact covering email subject<input name="covering_subject" maxlength="240" required></label>
+        <label>Owner-reviewed covering email<textarea name="covering_message" maxlength="3000" minlength="20" required rows="4"></textarea></label>
+        <label>Customer recipient<input id="proposal-recipient" name="recipient_email" type="email" maxlength="254" required readonly></label>
+        <label class="proposal-check-field"><input name="owner_authorized_delivery" type="checkbox" required> I have reviewed this exact OpenSolar version, PDF and covering email, and authorize owner delivery</label>
+        <button type="submit" disabled>Mark exact version ready for owner delivery</button>
+      </form>
+      <form id="proposal-delivery-form" class="proposal-form">
+        <p class="crm-meta">After sending the exact approved PDF and covering email manually in Lark, sync the Sent folder. Choose the owner-authorised, not-yet-confirmed version below rather than typing a project ID or version. No sending or provider action happens on this page.</p>
+        <label>Authorised proposal version awaiting Sent confirmation<select id="proposal-delivery-version" required disabled><option value="">Choose an authorised unsent version</option></select></label>
+        <label>OpenSolar project ID<input name="opensolar_project_id" maxlength="120" required readonly></label>
+        <label>Exact proposal version<input name="proposal_version" maxlength="80" required readonly></label>
+        <label>Matching Lark Sent-folder email<select name="sent_message_id" required><option value="">Choose a synced Sent email</option></select></label>
+        <label class="proposal-check-field"><input name="owner_verified_pdf_match" type="checkbox" required> I verified the attached PDF is the exact recorded proposal file and version</label>
+        <button type="submit" disabled>Confirm matching Sent-folder delivery</button>
+      </form>
+    </section>
+      <section class="today-panel project-milestone-panel" aria-labelledby="project-milestone-title">
+      <h2 id="project-milestone-title">Accepted project, handover and aftercare record</h2>
+      <p class="crm-meta">Record source-verified milestones for the exact proposal version. Acceptance means a real customer acceptance record has been checked; it does not create or vary a contract. Installer design, installation work and customer payments remain with Class A. Drive handover is a manual filing task. This panel records evidence references only; never paste customer correspondence, payment details or document contents.</p>
+      <div id="project-milestone-status" class="crm-status" role="status" aria-live="polite">Select an enquiry to load its project history.</div>
+      <ol id="project-milestone-list" class="project-milestone-list"><li>Select an enquiry to load project milestones.</li></ol>
+      <form id="project-milestone-form" class="proposal-form">
+        <label>OpenSolar project and proposal version<select name="proposal_package" required><option value="">Choose a sent OpenSolar version</option></select></label>
+        <label>Verified milestone<select name="action" required>
+          <option value="">Choose a milestone</option>
+          <option value="customer_acceptance_recorded">Customer acceptance evidence checked</option>
+          <option value="class_a_project_confirmed">Class A project confirmation</option>
+          <option value="installer_handover_filed">Manual Drive handover filing completed</option>
+          <option value="installation_date_recorded">Expected installation date entered</option>
+          <option value="installation_outcome_confirmed">Installation outcome checked with Mark</option>
+          <option value="final_payment_request_recorded">Record Class A final payment-request status</option>
+          <option value="final_customer_payment_reconciled">Final payment evidence reconciled</option>
+          <option value="commission_payment_reconciled">Record Mark’s commission eligibility and status</option>
+          <option value="aftercare_owner_review_task_recorded">Aftercare owner review task created</option>
+          <option value="project_cancellation_recorded">Customer/Class A cancellation verified</option>
+          <option value="project_dispute_recorded">Project dispute or serious complaint referred</option>
+          <option value="project_variation_referred">Post-acceptance change referred to Class A</option>
+          <option value="installer_issue_referred">Installation, commissioning or warranty issue referred</option>
+          <option value="project_exception_resolved">Record evidence that a project issue is resolved</option>
+          <option value="long_term_care_follow_up_recorded">Schedule justified long-term customer care</option>
+          <option value="customer_review_request_ready_recorded">Prepare an honest public review invitation</option>
+          <option value="customer_handover_share_authorized_recorded">Record customer's permission to share selected files with Class A</option>
+          <option value="customer_handover_share_withdrawn_recorded">Record withdrawal of file-sharing permission</option>
+        </select></label>
+        <label class="exception-resolution-field" hidden>Open project issue to resolve<select name="resolves_event_id"><option value="">Choose an open issue</option></select></label>
+        <label class="long-term-care-field" hidden>Care interval<select name="care_horizon"><option value="">Choose interval</option><option value="180_days">About six months after installation</option><option value="365_days">About twelve months after installation</option></select></label>
+        <label class="long-term-care-field" hidden>Specific reason<select name="care_reason"><option value="">Choose customer need</option><option value="system_use">Help using the system</option><option value="bill_review">Customer requested bill review</option><option value="warranty_reminder">Verified warranty or service reminder</option><option value="changed_load">Customer reported changed energy needs</option><option value="ev_battery_interest">Customer asked about EV or battery options</option><option value="property_expansion">Customer asked about property expansion</option></select></label>
+        <label class="acceptance-field" hidden>Customer-selected OpenSolar option<input name="accepted_option" maxlength="120" placeholder="Exact option/version as shown to the customer"></label>
+        <label class="acceptance-field" hidden>Verified acceptance route<select name="acceptance_method"><option value="">Choose route</option><option value="opensolar_online">Customer accepted in OpenSolar online</option><option value="offline_signed">Customer returned a physically signed agreement</option><option value="class_a_confirmation">Class A confirmed acceptance from its record</option></select></label>
+        <p class="drive-filing-guidance">Drive filing is manual. The saved link records Mark's report only; it does not verify upload or Class A access.</p>
+        <label class="drive-folder-field" hidden>Customer/project Google Drive folder link<input name="drive_folder_url" type="url" maxlength="500" placeholder="https://drive.google.com/drive/folders/…"></label>
+        <label class="review-destination-field" hidden>Verified public review destination URL<input name="review_destination_url" type="url" maxlength="500" placeholder="https://…"></label>
+        <label>Source record ID<input name="evidence_reference" maxlength="200" required placeholder="OpenSolar:ID, ClassA:ID, Bank:ID, Drive:ID or Lark:ID"></label>
+        <label><span class="project-date-label">Relevant date</span><input name="event_date" type="date"></label>
+        <label class="project-outcome-field" hidden>Installation outcome<select name="outcome">
+          <option value="">Choose outcome</option><option value="completed">Installed and completed</option><option value="completed_with_issues">Installed; issues or commissioning unresolved</option><option value="rescheduled">Rescheduled / not installed</option><option value="not_installed">Not installed</option><option value="uncertain">Uncertain / need to check</option>
+        </select></label>
+        <label class="final-payment-status-field" hidden>Class A final payment request status<select name="payment_request_status"><option value="">Choose status</option><option value="issued">Yes — issued through OpenSolar</option><option value="not_issued">No</option><option value="unsure">Unsure</option><option value="not_applicable">Not applicable</option></select></label>
+        <label class="commission-eligibility-field" hidden>Mark’s commission eligibility<select name="commission_eligibility"><option value="">Choose status</option><option value="eligible">Eligible after confirmed final payment</option><option value="not_eligible">Not eligible</option><option value="unconfirmed">Unconfirmed</option></select></label>
+        <label class="commission-status-field" hidden>Commission status<select name="commission_status"><option value="">Choose status</option><option value="expected">Expected</option><option value="invoice_issued">Invoice issued</option><option value="received">Payment received by Mark</option><option value="not_yet_due">Not yet due</option><option value="not_applicable">Not applicable</option><option value="unknown">Unknown</option></select></label>
+        <label class="commission-amount-field" hidden>Commission amount (AUD), if known<input name="commission_amount_aud" type="number" min="0.01" max="9999999.99" step="0.01"></label>
+        <label class="proposal-check-field"><input name="owner_confirmed" type="checkbox" required> I checked this milestone against the source record</label>
+        <button type="submit" disabled>Record verified project milestone</button>
+      </form>
+    </section>
+    </details>
+    </details>
+  </main>
+  <footer class="footer"><a href="/privacy">Privacy</a><span>Customer information is visible to the authorised owner only.</span></footer>
+</body>
+</html>

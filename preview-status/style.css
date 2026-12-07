@@ -1,0 +1,20 @@
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172639;background:#f5f7f8}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:760px;margin:4rem auto;padding:0 1.2rem}
+.eyebrow{font-size:.83rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#3c7652}
+h1{font-size:clamp(1.9rem,4vw,2.7rem);margin:.25rem 0 1rem}
+h2{margin-top:0;font-size:1.3rem}
+p{line-height:1.55}
+section{background:#fff;border:1px solid #c7cfd6;padding:1.5rem;border-radius:14px;margin:2rem 0}
+#readiness-status{font-size:1.14rem;font-weight:700}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin:1.5rem 0}
+dl>div{padding:.8rem;border:1px solid #d8dfe5;border-radius:8px}
+dt{font-size:.8rem;color:#526273}
+dd{margin:.4rem 0 0;font-weight:700}
+button{border:0;border-radius:8px;background:#1f4b37;color:#fff;padding:.7rem 1.15rem;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+a{color:#1d5942}
+.small{font-size:.9rem}
+.footnote{font-size:.9rem;color:#526273}
+@media(max-width:640px){main{margin:2rem auto}section{padding:1rem}}

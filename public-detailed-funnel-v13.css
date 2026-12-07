@@ -1,0 +1,18 @@
+/* Dedicated advanced calculator: keep it optional, make personal advice the main route. */
+.ewm-public .ewm-detail-intro-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:22px 0}
+.ewm-public .ewm-detail-intro-actions .button,.ewm-public .ewm-detail-next-primary .button{display:inline-flex;justify-content:center;align-items:center;min-height:52px;padding:13px 20px;border-radius:10px;background:#f5c76c;color:#142f43;font-size:16px;font-weight:850;text-decoration:none}
+.ewm-public .ewm-detail-quiet-link{color:#d6edf1;text-underline-offset:4px;font-size:15px;font-weight:700}
+.ewm-public #solar-next-step[hidden]{display:none!important}
+.ewm-public .ewm-detail-next{display:grid;gap:14px;margin:26px auto 35px}
+.ewm-public .ewm-detail-next-primary{background:linear-gradient(110deg,#113e4e,#17524d);border:1px solid #79aca1;border-radius:19px;padding:clamp(23px,3vw,38px);color:#e8f4f3}
+.ewm-public .ewm-detail-next-primary .eyebrow{font-size:12px;letter-spacing:.12em;color:#f7cf79;font-weight:800}
+.ewm-public .ewm-detail-next-primary h2{color:white;font:850 clamp(26px,3vw,40px)/1.13 system-ui,-apple-system,"Segoe UI",sans-serif;margin:11px 0;letter-spacing:-.035em}
+.ewm-public .ewm-detail-next-primary>p{font-size:16px;line-height:1.63;color:#e0eef1;max-width:840px}
+.ewm-public .ewm-detail-next-primary .micro{font-size:13px;color:#cde4e6}
+.ewm-public .ewm-detail-next-question{display:block;color:#ffe4b5;margin:14px 0;font-size:15px;font-weight:750;text-underline-offset:4px}
+.ewm-public .ewm-detail-independent{background:#edf5f8;color:#17384b;border:1px solid #b4ccd5;border-radius:14px;padding:0 19px}
+.ewm-public .ewm-detail-independent summary{font-weight:800;font-size:16px;cursor:pointer;padding:17px 0}
+.ewm-public .ewm-detail-independent p{color:#3b5c70;font-size:15px;line-height:1.57}
+.ewm-public .ewm-detail-independent .button{margin:0 0 18px;display:inline-block;min-height:44px;padding:12px 17px;color:#fff;background:#133c53;border-radius:8px}
+.ewm-public .ewm-detail-next a:focus-visible,.ewm-public .ewm-detail-intro-actions a:focus-visible,.ewm-public .ewm-detail-independent summary:focus-visible{outline:3px solid #efc16b;outline-offset:4px}
+@media(max-width:640px){.ewm-public .ewm-detail-intro-actions{flex-direction:column;align-items:stretch}.ewm-public .ewm-detail-intro-actions .button,.ewm-public .ewm-detail-next-primary .button{width:100%;font-size:15px;text-align:center}.ewm-public .ewm-detail-next-primary{padding:22px 18px}.ewm-public .ewm-detail-independent{padding:0 15px}}

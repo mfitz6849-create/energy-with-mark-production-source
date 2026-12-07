@@ -1,0 +1,50 @@
+/* Premium business-energy presentation, scoped to public page. No CRM impact. */
+.ewm-public .topbar nav>a:not(.button){color:#edf5fc}
+.ewm-public .topbar nav>a[aria-current="page"]{color:#f4c76e!important;text-decoration:underline;text-underline-offset:7px}
+.ewm-public .business-learning.ewm-biz-v8{max-width:1460px;margin:auto;padding:24px 26px 70px;line-height:1.65;color:#ecf4fa}
+.ewm-public .ewm-biz-v8 .eyebrow{color:#f4c76e}
+.ewm-public .ewm-biz-v8 h2{font:800 clamp(29px,3.2vw,44px)/1.14 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#fff;letter-spacing:-.035em;margin:9px 0 18px}
+.ewm-public .ewm-biz-hero{display:grid;grid-template-columns:1.12fr .88fr;min-height:470px;background:linear-gradient(120deg,#09263a,#114650);border:1px solid #47858d;border-radius:22px;box-shadow:0 24px 62px #0007;overflow:hidden}
+.ewm-public .ewm-biz-hero-copy{padding:clamp(28px,4vw,60px);display:flex;flex-direction:column;align-items:start;justify-content:center}
+.ewm-public .ewm-biz-hero h1{max-width:720px;font:850 clamp(40px,4.7vw,67px)/1.08 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.047em;color:#fff;margin:9px 0 21px}
+.ewm-public .ewm-biz-hero h1 em{color:#abe77d;font-style:normal}
+.ewm-public .ewm-biz-hero-copy>p:not(.eyebrow){color:#e4eff3;font-size:clamp(17px,1.55vw,20px);line-height:1.58;margin:0 0 14px}
+.ewm-public .ewm-biz-hero .learning-actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.ewm-public .ewm-biz-v8 .learning-actions .button{min-height:51px;font-size:15px;border-radius:11px;background:#f4c76e;color:#142a3c;font-weight:850;text-align:center}
+.ewm-public .ewm-biz-v8 .learning-actions .button.secondary{background:#123044;color:#fff;border:2px solid #f4c76e}
+.ewm-public .ewm-biz-hero .learning-note{background:#16484d;color:#edf5f5;border:1px solid #75a4a0;border-radius:10px;font-size:14px;line-height:1.6;padding:13px 15px}
+.ewm-public .ewm-biz-hero .learning-note strong{color:#f6d088}
+.ewm-public .ewm-biz-art{margin:0;position:relative;min-height:450px;background:#0b3042;overflow:hidden}
+.ewm-public .ewm-biz-art-image{position:absolute;inset:0;background-image:linear-gradient(0deg,#051a2b9c,transparent 45%),url("/assets/visuals/ai-property-gallery-v2.webp");background-repeat:no-repeat;background-size:100% 100%,400% 100%;background-position:center,33.333333% center;filter:saturate(1.1)}
+.ewm-public .ewm-biz-art figcaption{position:absolute;bottom:12px;right:13px;background:#0a263cda;border-radius:6px;color:#ecf2f6;font-size:12px;line-height:1.4;padding:7px 11px}
+.ewm-public .ewm-biz-questions,.ewm-public .ewm-biz-industries,.ewm-public .ewm-biz-answers{padding:45px 0 20px}
+.ewm-public .ewm-biz-question-list{list-style:none;padding:0;counter-reset:biz;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.ewm-public .ewm-biz-question-list li{counter-increment:biz;border:1px solid #bfdae2;background:#f1f7fa;border-radius:17px;padding:24px 21px;color:#466073;font-size:16px;line-height:1.6}
+.ewm-public .ewm-biz-question-list li:before{content:"0" counter(biz);display:block;color:#0b795e;font-size:24px;font-weight:850;margin-bottom:10px}
+.ewm-public .ewm-biz-question-list strong{font-size:18px;color:#15364a}
+.ewm-public .ewm-biz-operating{display:grid;grid-template-columns:.72fr 1.28fr;gap:26px;padding:32px;background:linear-gradient(125deg,#123b4b,#175251);border:1px solid #569b96;border-radius:20px;align-items:center;margin:22px 0}
+.ewm-public .ewm-biz-operating p:not(.eyebrow){font-size:17px;color:#d6e8ec}
+.ewm-public .ewm-biz-operating .ewm-biz-visual-note{font-size:13px!important;color:#b9d2db!important}
+.ewm-public .ewm-biz-dayparts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.ewm-public .ewm-biz-dayparts>div{display:grid;gap:11px;padding:23px 17px;background:#f1f8fa;border:1px solid #d3e3e8;border-radius:14px}
+.ewm-public .ewm-biz-dayparts>div:before{content:"";display:block;width:35px;height:35px;border:3px solid #15856b;border-radius:50%;box-shadow:inset 0 0 0 6px #e2f4e9}
+.ewm-public .ewm-biz-dayparts strong{color:#183b50;font-size:17px;line-height:1.2}
+.ewm-public .ewm-biz-dayparts span{color:#4e6979;font-size:14px;line-height:1.5}
+.ewm-public .ewm-biz-industries .learning-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ewm-public .ewm-biz-industries .learning-box{padding:24px;background:linear-gradient(140deg,#fff,#e8f2f7);border:1px solid #bed1de;border-radius:16px;box-shadow:0 12px 29px #0003}
+.ewm-public .ewm-biz-industries .learning-box:before{content:"";display:block;width:52px;height:5px;border-radius:7px;background:linear-gradient(90deg,#f0bd5e,#a0da7d);margin-bottom:16px}
+.ewm-public .ewm-biz-industries .learning-box h3{font:800 22px/1.22 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#13354b;margin:0 0 12px}
+.ewm-public .ewm-biz-industries .learning-box p{color:#435c70;font-size:16px;line-height:1.58;margin:0}
+.ewm-public .ewm-biz-answers{max-width:1100px}
+.ewm-public .ewm-biz-answers h2{font-size:clamp(26px,3vw,36px);margin:24px 0 8px}
+.ewm-public .ewm-biz-answers p{color:#d2e4ee;font-size:17px;line-height:1.68;margin:0 0 19px}
+.ewm-public .ewm-biz-last{padding:32px 34px;background:linear-gradient(135deg,#114057,#195451);border:1px solid #6d9f95;border-radius:20px;margin:15px 0 32px}
+.ewm-public .ewm-biz-last>p:not(.eyebrow){color:#d8e9ee}
+.ewm-public .ewm-biz-last .learning-note{background:#edf6f8;color:#334e63;border-left:4px solid #a9db7a;padding:17px;font-size:15px}
+.ewm-public .ewm-biz-v8 .learning-source{border-color:#507588}
+.ewm-public .ewm-biz-v8 .learning-source h2{font-size:26px;color:#fff}
+.ewm-public .ewm-biz-v8 .learning-source p{color:#c3d5df;font-size:15px}
+.ewm-public .ewm-biz-v8 .learning-source a,.ewm-public .ewm-biz-v8>p>a{color:#b9ecd5}
+@media(max-width:1150px){.ewm-public .ewm-biz-question-list,.ewm-public .ewm-biz-industries .learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ewm-public .ewm-biz-operating{grid-template-columns:1fr}}
+@media(max-width:820px){.ewm-public .business-learning.ewm-biz-v8{padding:18px 15px 52px}.ewm-public .ewm-biz-hero{grid-template-columns:1fr}.ewm-public .ewm-biz-hero-copy{padding:28px 23px}.ewm-public .ewm-biz-art{min-height:270px}}
+@media(max-width:590px){.ewm-public .ewm-biz-question-list,.ewm-public .ewm-biz-industries .learning-grid,.ewm-public .ewm-biz-dayparts{grid-template-columns:1fr}.ewm-public .ewm-biz-hero h1{font-size:39px}.ewm-public .ewm-biz-hero .learning-actions{display:grid;width:100%}.ewm-public .ewm-biz-hero .learning-actions .button{width:100%}.ewm-public .ewm-biz-operating,.ewm-public .ewm-biz-last{padding:24px}.ewm-public .ewm-biz-art{min-height:220px}}

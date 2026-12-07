@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="same-origin">
+  <title>Customers | Energy With Mark</title>
+  <link rel="icon" href="/assets/brand/favicon.ico">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/crm.css">
+  <link rel="stylesheet" href="/crm/customers/customer-guide.css?v=20261031-customer-quick1">
+  <script type="module" src="/crm/customers/customer-guide.mjs?v=20261106-guided-work3"></script>
+<link rel="stylesheet" href="/crm/owner-simple.css?v=20261109-today1">
+<link rel="stylesheet" href="/crm/shared/owner-ui.css?v=20261109-unified2">
+<script defer src="/crm/shared/owner-ui.js?v=20261109-unified1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to customer work</a>
+  <header class="topbar">
+    <a class="brand" href="/crm/" aria-label="Energy With Mark My Business Today"><img src="/assets/brand/ewm-lockup-horizontal.svg" width="288" height="59" alt="Energy With Mark"></a>
+    <nav aria-label="Business navigation">
+      <a href="/crm/">My Business Today</a>
+      <a href="/crm/customers/" aria-current="page">Customers</a>
+      <a href="/crm/acquisition/">Find Customers</a>
+      <a href="/crm/social/">Marketing</a>
+      <a href="/crm/performance/">Business Performance</a>
+    </nav>
+  </header>
+  <main id="main" class="crm-main customer-guide-main">
+    <p class="eyebrow">YOUR CUSTOMER WORK · OWNER ONLY</p>
+    <div class="customer-title">
+      <div>
+        <h1>Customers</h1>
+        <p class="crm-intro">Choose a customer, see the next action, then open the right work. Extra details are available when you need them. Nothing is sent or changed just by viewing this page.</p>
+      </div>
+      <button id="customer-refresh" type="button" class="customer-button">Refresh records</button>
+    </div>
+    <p id="customer-guide-status" role="status" aria-live="polite">Checking your saved customer records…</p>
+    <div id="customer-source-warning" aria-live="polite"></div>
+    <section class="customer-panel" aria-labelledby="customer-search-title">
+      <h2 id="customer-search-title">Find a customer</h2>
+      <div class="customer-search-row">
+        <label>Customer name, enquiry or property
+          <input id="customer-find" type="search" autocomplete="off" placeholder="Search customer or property">
+        </label>
+        <label>Which customers to show
+          <select id="customer-filter">
+            <option value="attention">Need my attention</option>
+            <option value="open">All current customers</option>
+            <option value="closed">Closed records</option>
+            <option value="all">All listed records</option>
+          </select>
+        </label>
+      </div>
+      <p id="customer-list-status" class="crm-meta" aria-live="polite">Reading saved enquiries…</p>
+      <div id="customer-list" class="customer-list"></div>
+    </section>
+    <section id="customer-detail" class="customer-panel customer-detail" aria-labelledby="customer-detail-title" hidden>
+      <div class="customer-detail-head">
+        <div>
+          <p id="customer-reference" class="eyebrow"></p>
+          <h2 id="customer-detail-title">Customer guide</h2>
+          <p id="customer-summary" class="customer-secondary"></p>
+        </div>
+        <div id="customer-status-label" class="customer-status"></div>
+      </div>
+      <section id="customer-quick-action" class="customer-quick-action" aria-labelledby="customer-quick-heading">
+        <p class="eyebrow">YOUR NEXT CUSTOMER ACTION</p>
+        <h3 id="customer-quick-heading">What needs to happen next?</h3>
+        <p id="customer-quick-text" class="customer-quick-text"></p>
+        <p id="customer-quick-why" class="customer-quick-why"></p>
+        <p id="customer-quick-time" class="customer-quick-time"></p>
+        <p id="customer-quick-stage" class="customer-quick-stage"></p>
+        <p id="customer-quick-contact" class="customer-quick-contact"></p>
+        <div class="customer-quick-actions">
+          <a id="customer-quick-open" class="customer-button customer-primary" href="/crm/">Open customer work</a>
+        </div>
+        <p class="customer-secondary">Opening the customer record does not send messages or approve reports. Only confirmed actions count as completed.</p>
+      </section>
+      <details id="customer-more-details" class="customer-more-details">
+        <summary>See customer details, electricity bills and assessment tools</summary>
+        <div class="customer-more-body">
+      <div class="customer-detail-grid">
+        <div class="customer-mini">
+          <h3>What we know</h3>
+          <dl id="customer-facts" class="customer-facts"></dl>
+        </div>
+        <div class="customer-mini">
+          <h3>Assessment progress</h3>
+          <p id="customer-assessment-stage" class="customer-stage"></p>
+          <p id="customer-assessment-next" class="customer-secondary"></p>
+          <div id="customer-journey" class="customer-journey"></div>
+        </div>
+      </div>
+<section id="customer-energy-review" class="customer-energy-review" aria-labelledby="customer-energy-title">
+  <div class="customer-energy-heading"><div><p class="eyebrow">OWNER-ONLY · CUSTOMER ASSESSMENT PREPARATION</p>
+    <h3 id="customer-energy-title">Review this customer's energy details</h3>
+    <p class="customer-secondary">See what the customer entered, which bill evidence is recorded and what still needs checking. The figures are not automatically verified or sent anywhere.</p></div>
+    <button id="customer-energy-load" type="button" class="customer-button customer-primary">Review saved energy details</button>
+  </div>
+  <p id="customer-energy-status" class="customer-secondary" role="status" aria-live="polite">Choose Review saved energy details to load this exact customer's private assessment evidence.</p>
+  <div id="customer-energy-results" hidden>
+    <div class="customer-energy-evidence">
+      <div><strong>Evidence status</strong><p id="customer-energy-evidence"></p></div>
+      <div><strong>What this means</strong><p id="customer-energy-caution"></p></div>
+    </div>
+    <div class="customer-energy-two-cols">
+      <div><h4>Customer-entered details · not verified</h4><dl id="customer-energy-inputs" class="customer-facts"></dl></div>
+      <div><h4>Checks needed before giving advice</h4><ol id="customer-energy-questions" class="customer-steps"></ol></div>
+    </div>
+    <div id="customer-energy-indicators" class="customer-energy-indicators" aria-label="Recorded assessment evidence">
+      <div><strong>Bill recorded</strong><span id="customer-energy-indicator-bill">Not checked</span></div>
+      <div><strong>Owner review</strong><span id="customer-energy-indicator-review">Not checked</span></div>
+      <div><strong>Customer answers</strong><span id="customer-energy-indicator-input">Not checked</span></div>
+    </div>
+    <section class="customer-checked-bills" aria-labelledby="customer-checked-bills-heading">
+      <h4 id="customer-checked-bills-heading">Figures checked against source bills</h4>
+      <p class="customer-secondary">These are individual values compared with the stored source bill—not a verified annual electricity model.</p>
+      <div id="customer-checked-bills-content"></div>
+      <p id="customer-checked-bills-note" class="customer-secondary"></p>
+    </section>
+    <div id="customer-annual-transfer" class="customer-annual-transfer" hidden>
+      <p><strong>Use a checked 12-month bill amount in the draft?</strong> Check that it covers this one property and that the amount includes the right electricity costs, not old balances or unrelated credits.</p>
+      <label><input id="customer-annual-confirm" type="checkbox"> I have checked the complete bill and confirmed this is a suitable annual cost and usage figure for this property.</label>
+      <button id="customer-annual-use" type="button" class="customer-button">Copy checked annual figures into the draft</button>
+      <p id="customer-annual-status" class="customer-secondary" role="status" aria-live="polite">Nothing copied. The draft still needs your assumptions and approval.</p>
+    </div>
+    <details id="customer-draft-panel" class="customer-draft-panel" hidden>
+      <summary>Prepare a private assessment draft with figures I've checked</summary>
+      <p>This uses the existing internal report template. Enter your own checked figures and assumptions. The source bill fields below do not automatically prove any savings or system size.</p>
+      <form id="customer-draft-form">
+        <div class="customer-draft-fields">
+          <label>Checked annual electricity cost (A$)<input name="annual_bill_aud" inputmode="decimal" type="number" min="1" step="any" required></label>
+          <label>Checked yearly electricity use (kWh, optional)<input name="annual_usage_kwh" inputmode="decimal" type="number" min="0" step="any"></label>
+          <label>Solar size you want to assess (kW)<input name="solar_kw" inputmode="decimal" type="number" min="0.1" max="1000" step="any" required></label>
+          <label>Usable battery size (kWh, enter 0 if none)<input name="battery_kwh" inputmode="decimal" type="number" min="0" max="10000" step="any" value="0" required></label>
+          <label>Estimated annual savings — low (A$)<input name="savings_low_aud" inputmode="decimal" type="number" min="1" step="any" required></label>
+          <label>Estimated annual savings — high (A$)<input name="savings_high_aud" inputmode="decimal" type="number" min="1" step="any" required></label>
+          <label>Estimated installed price — low (A$)<input name="cost_low_aud" inputmode="decimal" type="number" min="1" step="any" required></label>
+          <label>Estimated installed price — high (A$)<input name="cost_high_aud" inputmode="decimal" type="number" min="1" step="any" required></label>
+        </div>
+        <div class="customer-draft-helper">
+          <button id="customer-draft-use-source" type="button" class="customer-button">Use checked bill details in my notes</button>
+          <span>Only fields checked against the original bill. Read and edit the note before confirming your figures.</span>
+        </div>
+        <label>Where the figures came from<textarea name="evidence_note" rows="3" minlength="12" required placeholder="Which bill, dates, tariffs, installer information and calculations did you check?"></textarea></label>
+        <div class="customer-draft-helper">
+          <button id="customer-draft-use-questions" type="button" class="customer-button">Add checks still to do</button>
+          <span>Starts an editable checklist of facts to confirm. It is not a completed assessment.</span>
+        </div>
+        <label>Key assumptions and missing checks<textarea name="assumptions" rows="3" minlength="20" required placeholder="For example, timing of use, site conditions, equipment compatibility and tariffs still to confirm"></textarea></label>
+        <p id="customer-draft-helper-status" class="customer-secondary" role="status" aria-live="polite">The notes are optional. You must still enter and confirm your own assessment figures.</p>
+        <label>Your initial qualified recommendation<textarea name="recommendation" rows="3" minlength="20" required placeholder="Explain the possible next step and what needs confirmation before any decision"></textarea></label>
+        <label class="customer-draft-confirm"><input name="owner_checked" type="checkbox" required><span>I checked these figures and source evidence myself. I understand this makes only an internal draft, not an approved report or customer quote.</span></label>
+        <button type="submit" class="customer-button customer-primary">Create internal 3-page draft</button>
+        <p id="customer-draft-status" class="customer-secondary" role="status" aria-live="polite">Nothing is saved or sent. A new draft tab opens only after you press Create.</p>
+      </form>
+    </details>
+    <section id="customer-formal-report" class="customer-formal-report" aria-labelledby="customer-formal-heading">
+      <div class="customer-formal-heading">
+        <div><h4 id="customer-formal-heading">Formal report and delivery</h4>
+          <p class="customer-secondary">This is separate from your private printable worksheet. Only reports returned through the formal CRM workflow can be approved and delivered.</p></div>
+        <button type="button" id="customer-formal-refresh" class="customer-button">Refresh status</button>
+      </div>
+      <p id="customer-formal-status" class="customer-formal-status" role="status" aria-live="polite">Checking formal report status…</p>
+      <p id="customer-formal-explanation" class="customer-secondary"></p>
+      <ol id="customer-formal-steps" class="customer-steps"></ol>
+      <a id="customer-formal-open" class="customer-button customer-primary" href="/crm/">Open this customer's formal assessment workflow</a>
+    </section>
+    <p id="customer-draft-gate" class="customer-secondary">A numerical draft can be prepared after an original bill is recorded and selected source fields have been reviewed.</p>
+    <p class="customer-secondary">This is preparation only. Check the original bill and the customer's requirements in the existing CRM workflow before preparing figures or a report. Final design and costs require installer confirmation.</p>
+  </div>
+</section>
+      <section id="customer-recommendation" class="customer-guidance" aria-labelledby="customer-recommendation-title">
+        <h3 id="customer-recommendation-title">My recommended next action</h3>
+        <div id="customer-who-what" class="customer-facts"></div>
+        <h4>Exactly what to do</h4>
+        <ol id="customer-steps" class="customer-steps"></ol>
+        <h4>Questions to ask or verify</h4>
+        <ul id="customer-questions" class="customer-steps"></ul>
+        <div class="customer-finish">
+          <strong>How you will know the job is finished</strong>
+          <p id="customer-finished"></p>
+        </div>
+      </section>
+      <section class="customer-mini" aria-labelledby="customer-history-title">
+        <h3 id="customer-history-title">Recently recorded activity</h3>
+        <p class="customer-secondary">Saved CRM history only. A recorded note is not independent proof that a provider completed an action.</p>
+        <ul id="customer-activity" class="customer-steps"></ul>
+      </section>
+      <div class="customer-action-buttons">
+        <a id="customer-original" class="customer-button customer-primary" href="/crm/">Open the customer's actual work and forms</a>
+        <a id="customer-communications" href="/crm/communications/" class="customer-button">Review this customer's messages &amp; follow-ups</a>
+        <a id="customer-proposal" href="/crm/proposals/" class="customer-button">Review proposal, installation &amp; aftercare</a>
+        <button id="customer-copy" type="button" class="customer-button">Copy my customer briefing</button>
+      </div>
+      <p class="customer-secondary">All actual changes, contact permissions, bill reviews, proposal decisions and delivery approvals happen in the existing original CRM workflows.</p>
+        </div>
+      </details>
+    </section>
+    <section class="customer-panel" aria-labelledby="customer-help-title">
+      <h2 id="customer-help-title">What if something is missing?</h2>
+      <p>Missing electricity bills, an unknown contact permission or an unverified appointment are not automatically treated as completed work. The guide tells you what must be checked and leaves the original record unchanged.</p>
+      <p class="customer-secondary">Historical records retain their original contact holds. For older records not shown in this recent-enquiry view, use the existing detailed CRM and retained archive.</p>
+      <a href="/crm/" class="customer-button">Back to My Business Today</a>
+    </section>
+  </main>
+  <footer class="footer"><a href="/privacy">Privacy</a><span>Customer details require your authorised owner session.</span></footer>
+</body>
+</html>

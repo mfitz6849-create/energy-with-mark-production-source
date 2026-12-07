@@ -1,0 +1,168 @@
+.crm-main{width:min(1080px,calc(100% - 40px));margin:70px auto 90px}.crm-main h1{font:clamp(38px,5vw,58px)/1.05 Georgia,serif;letter-spacing:-.035em;color:var(--ink);margin:12px 0}.crm-intro{max-width:680px;color:var(--muted);line-height:1.7}.crm-status{margin:24px 0 15px;padding:13px 15px;background:#f4f6f0;border-left:3px solid var(--green);font-size:13px}.crm-status.error{background:#fff1ef;border-color:#b54a3b;color:#763428}.crm-toolbar{display:grid;gap:7px;margin:18px 0 22px;max-width:480px}.crm-toolbar label,.crm-card label{font-size:11px;color:var(--muted)}.crm-toolbar input,.crm-card input,.crm-card select,.crm-card textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink);font:13px Arial,sans-serif}.crm-list{display:grid;gap:14px}.crm-card{padding:20px 22px;background:#fff;border:1px solid var(--line);box-shadow:0 5px 18px #18241d0b}.crm-card-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.crm-card h2{font:22px Georgia,serif;margin:0 0 6px;color:var(--ink)}.crm-ref,.crm-date,.crm-meta{font-size:11px;color:var(--muted)}.crm-meta{line-height:1.7}.crm-flags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.crm-flag{display:inline-block;padding:5px 8px;border-radius:999px;background:#edf2e7;color:#3d592f;font-size:10px;font-weight:700}.crm-flag.warn{background:#fff0e5;color:#8b451c}.crm-message{margin:14px 0;padding:12px 14px;background:#f7f8f5;color:#3b4b42;font:13px/1.6 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}.crm-card form{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,260px);gap:12px 14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.crm-card form label{display:grid;gap:6px}.crm-card .note-field{grid-column:1/-1}.crm-card textarea{min-height:76px;resize:vertical}.crm-card form button{justify-self:start;padding:10px 13px;border:0;border-radius:3px;background:var(--green);color:#fff;font:700 12px Arial,sans-serif;cursor:pointer}.crm-card form button:disabled{opacity:.55;cursor:wait}.crm-empty{padding:30px;background:#fff;border:1px solid var(--line);color:var(--muted)}.footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}@media(max-width:620px){.crm-main{width:min(100% - 28px,1080px);margin-top:42px}.crm-card{padding:16px}.crm-card-head{display:grid}.crm-card form{grid-template-columns:1fr}.crm-card .note-field{grid-column:auto}}
+.crm-card .contact-preference-field{display:grid;gap:6px}.crm-card .contact-preference-choice{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13px}.crm-card .contact-preference-choice input{width:auto;accent-color:#a8322d}
+.crm-bill-documents{margin:16px 0;padding:14px 16px;background:#f3f8fb;border:1px solid var(--ewm-line);border-radius:10px}.crm-bill-documents h3{margin:0 0 8px;font-size:16px}.crm-bill-documents ul{margin:0;padding-left:20px}.crm-bill-documents li{margin:5px 0;overflow-wrap:anywhere}
+.crm-brief-link{display:inline-flex;align-items:center;margin:0 0 18px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:700;text-decoration:none}.crm-brief-link:hover{text-decoration:underline}
+.today-panel{margin:24px 0 28px;padding:22px;background:#f4f6f0;border:1px solid var(--line);border-radius:10px}.today-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}.today-panel h2{margin:0;font:30px Georgia,serif;color:var(--ink)}.today-panel .eyebrow{margin:0 0 7px}.today-next{max-width:500px;margin:14px 0 0;padding:12px 14px;background:#fff;border-left:3px solid var(--green);font-size:13px;line-height:1.6}.today-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}.today-metric{display:grid;gap:5px;padding:12px 14px;background:#fff;border:1px solid var(--line)}.today-metric strong{font:26px Georgia,serif;color:var(--green)}.today-metric span,.today-limit{font-size:11px;color:var(--muted)}.today-limit{line-height:1.6}.today-list{display:grid;gap:8px}.today-task{display:grid;grid-template-columns:auto minmax(120px,170px) minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;background:#fff;border:1px solid var(--line);font-size:12px}.today-task-state{font-size:10px;font-weight:700;color:#3d592f}.today-task-state.overdue{color:#9a362c}.today-task-detail{color:var(--muted);line-height:1.5}.today-task button{padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);font:700 11px Arial,sans-serif;cursor:pointer}.today-task button:hover{background:#f3f6ee}@media(max-width:700px){.today-panel{padding:16px}.today-panel-head{display:block}.today-next{margin-top:14px}.today-task{grid-template-columns:auto minmax(0,1fr);align-items:start}.today-task-detail{grid-column:1/-1}.today-task button{grid-column:1/-1;justify-self:start}}
+
+.crm-file-safety{padding:9px 11px;background:#fff8e9;border-left:3px solid #c88521;color:#5c4727}.crm-bill-file-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.crm-bill-remove summary{cursor:pointer;color:#8b3029;font-size:12px}.crm-bill-remove-form{display:grid!important;grid-template-columns:minmax(180px,1fr) auto!important;align-items:end;gap:10px!important;margin:8px 0 4px!important}.crm-bill-remove-form label{display:grid;gap:5px}.crm-bill-remove-button{background:#8b3029!important;color:#fff!important}@media(max-width:620px){.crm-bill-remove-form{grid-template-columns:1fr!important}.crm-bill-remove-button{width:100%}}
+.crm-site-list{display:grid;gap:6px;margin:-4px 0 18px;padding-left:22px;color:var(--muted);font-size:13px;line-height:1.6}.crm-site-list li{overflow-wrap:anywhere}
+.legacy-archive{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line,#d8e0df)}.legacy-archive-heading{display:flex;align-items:start;justify-content:space-between;gap:2rem;margin-bottom:1rem}.legacy-archive-heading h2{margin:.2rem 0}.legacy-archive-heading>p{max-width:36rem;color:var(--muted,#53615e);font-size:.95rem}.legacy-list{display:grid;gap:1rem}.legacy-card{border:1px solid var(--line,#d8e0df);border-radius:1rem;background:#fff;padding:1.25rem}.legacy-card h3{margin:0}.legacy-contact-warning{margin:.6rem 0;color:#8d2b15;font-weight:700}.legacy-history{margin:.75rem 0}.legacy-history summary{cursor:pointer;font-weight:700}.legacy-spacer{display:none}@media(max-width:700px){.legacy-archive-heading{display:block}}
+
+.crm-interaction{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.crm-interaction>summary{cursor:pointer;color:var(--green);font-size:12px;font-weight:700}.crm-interaction-form .crm-interaction-note{grid-column:1/-1}.crm-note-entry{padding:9px 11px;background:#f7f8f5;border-left:2px solid var(--line);color:var(--ink);font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:620px){.crm-interaction-form .crm-interaction-note{grid-column:auto}}
+
+.crm-call-prep{margin:16px 0;padding:13px 15px;background:#f3f8fb;border:1px solid var(--line);border-radius:8px}.crm-call-prep>summary{cursor:pointer;color:var(--ink);font-weight:700}.crm-call-prep-content{display:grid;gap:8px;margin-top:12px}.crm-call-prep-content h4{margin:10px 0 0;color:var(--ink);font-size:13px}.crm-call-prep-content ul,.crm-call-prep-content ol{margin:0;padding-left:24px;color:var(--muted);font-size:12px;line-height:1.7}.crm-call-prep-content textarea{min-height:86px}.crm-call-prep-content button{justify-self:start}.crm-call-prep-warning{padding:10px 12px;background:#fff4e8;border-left:3px solid #dca34b;color:#664514;font-size:12px;line-height:1.6}
+
+
+.crm-timeline{margin:14px 0;padding:11px 13px;background:#f7f8f5;border-left:2px solid var(--green)}.crm-timeline summary{cursor:pointer;color:var(--ink);font-size:12px;font-weight:700}.crm-timeline p{margin:9px 0 0}
+
+
+.crm-decision-fields{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:4px 0 0;padding:14px;border:1px solid var(--line);border-radius:6px}.crm-decision-fields legend{padding:0 6px;color:var(--green);font-size:12px;font-weight:700}.crm-decision-fields label{display:grid;gap:6px}.crm-decision-fields textarea{min-height:62px;resize:vertical}.crm-decision-fields label:last-child{grid-column:1/-1}@media(max-width:620px){.crm-decision-fields{grid-template-columns:1fr}.crm-decision-fields label:last-child{grid-column:auto}}
+
+.growth-coverage{display:grid;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.growth-coverage p{margin:0;line-height:1.6}
+
+.crm-follow-up-draft{margin:10px 0 10px 12px;padding:9px 11px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--amber,#c8872b);border-radius:8px}.crm-follow-up-draft>summary{cursor:pointer;color:var(--ink);font-size:12px;font-weight:700}.crm-follow-up-draft .crm-note-entry{margin-top:8px}
+
+.calendar-controls{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}.calendar-controls a,.calendar-controls button{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border:1px solid var(--green);border-radius:5px;background:var(--green);color:#fff;font:700 12px Arial,sans-serif;text-decoration:none;cursor:pointer}.calendar-controls a:hover,.calendar-controls button:hover{filter:brightness(.94)}.calendar-controls button:disabled{opacity:.55;cursor:not-allowed}
+
+
+.crm-bill-review-gaps {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-left: 4px solid #0077a5;
+  background: #f2f8fb;
+}
+
+.crm-bill-review-gaps h3 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.crm-bill-review-gaps li + li {
+  margin-top: 0.65rem;
+}
+.crm-calculator-context{margin:14px 0;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:8px}.crm-calculator-context>summary{cursor:pointer;color:var(--ink);font-size:12px;font-weight:700}.crm-calculator-context dl{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:5px 12px;margin:12px 0;color:var(--muted);font-size:12px;line-height:1.5}.crm-calculator-context dt{font-weight:700}.crm-calculator-context dd{margin:0;overflow-wrap:anywhere}.crm-calculator-context p{margin:8px 0}@media(max-width:620px){.crm-calculator-context dl{grid-template-columns:1fr;gap:1px}.crm-calculator-context dd{margin:0 0 6px}}
+
+.crm-handover-pack{margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:10px;background:#fff}.crm-handover-pack h3{margin-top:0}.crm-handover-files{display:grid;gap:.55rem;margin:1rem 0}.crm-handover-files label{display:flex;gap:.6rem;align-items:flex-start;overflow-wrap:anywhere}.crm-handover-files input{flex:0 0 auto;margin-top:.2rem}.crm-handover-guide{margin-top:1rem;padding:1rem;border-left:4px solid #0077a5;background:#f2f8fb}.crm-handover-guide ol{padding-left:1.3rem}.crm-handover-guide li+li{margin-top:.5rem}
+.integration-row{display:grid;gap:6px;padding:12px;background:#fff;border:1px solid var(--line)}.integration-row strong{font-size:13px;color:var(--ink)}.integration-row .crm-flag{justify-self:start}.integration-row .crm-meta{overflow-wrap:anywhere}
+
+/* Owner-only on-screen assessment drafting (no external sending). */
+.crm-assessment-workbench{margin:18px 0;padding:15px;border:1px solid var(--line);border-left:4px solid #28764f;border-radius:9px;background:#f6faf8}
+.crm-assessment-workbench>summary{cursor:pointer;color:var(--ink);font-weight:700;font-size:16px}
+.crm-assessment-workbench>.crm-meta,.crm-assessment-workbench>.crm-file-safety{margin:13px 0}
+.crm-assessment-draft-fields{margin-top:15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.crm-assessment-draft-fields label{display:flex;flex-direction:column;gap:5px;color:var(--ink);font-size:13px;font-weight:700}
+.crm-assessment-draft-fields input:not([type="checkbox"]),.crm-assessment-draft-fields select,.crm-assessment-draft-fields textarea{max-width:100%;width:100%;border:1px solid #a7b9c8;padding:10px;border-radius:6px;background:white;color:#162b3d;font:inherit;font-weight:400}
+.crm-assessment-draft-fields textarea{resize:vertical;min-height:88px}
+.crm-assessment-draft-fields label:has(textarea),.crm-assessment-draft-fields .crm-assessment-confirm{grid-column:1/-1}
+.crm-assessment-draft-fields .crm-assessment-confirm{display:flex;flex-direction:row;align-items:flex-start;gap:10px;font-size:12px;font-weight:500;line-height:1.5}
+.crm-assessment-draft-fields .crm-assessment-confirm input{flex:none;margin-top:3px}
+.crm-assessment-draft-fields button{grid-column:1/-1;justify-self:start;cursor:pointer}
+.crm-assessment-draft-fields>p{grid-column:1/-1;margin:0}
+@media(max-width:680px){.crm-assessment-draft-fields{grid-template-columns:1fr}}
+
+/* Source-file-linked verified bill field review. Extraction is suggestions only. */
+.crm-bill-review-confirm{margin:12px 0;border:1px solid #b5cddd;border-radius:8px;background:#f7fbfe;padding:12px}
+.crm-bill-review-confirm>summary{cursor:pointer;font-weight:700;color:#143651}
+.crm-bill-reviewed-fields{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.crm-bill-reviewed-fields label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:12px;line-height:1.45}
+.crm-bill-reviewed-fields label:has(textarea),.crm-bill-reviewed-fields .crm-bill-confirm-check{grid-column:1/-1}
+.crm-bill-reviewed-fields input[type=text],.crm-bill-reviewed-fields textarea{font:inherit;font-weight:400;border:1px solid #b7c6d2;border-radius:6px;padding:9px;background:white;width:100%;max-width:100%}
+.crm-bill-reviewed-fields .crm-bill-confirm-check{display:flex;flex-direction:row;align-items:flex-start;font-weight:500;gap:8px}
+.crm-bill-reviewed-fields button,.crm-bill-reviewed-fields>p{grid-column:1/-1}
+.crm-bill-reviewed-fields button{justify-self:start}
+@media(max-width:700px){.crm-bill-reviewed-fields{grid-template-columns:1fr}}
+
+/* Workflow 3.9: human-mediated ChatGPT handoff, never automatic external transfer. */
+.crm-chatgpt-owner-handoff{margin:12px 0 18px;padding:15px;background:#f5f9fc;border:1px solid #b8cddd;border-left:4px solid #246b92;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.crm-chatgpt-owner-handoff>p{flex-basis:100%;margin:0}
+.crm-chatgpt-owner-handoff>a{display:inline-flex;align-items:center;font-weight:700}
+.crm-chatgpt-owner-handoff>textarea{flex-basis:100%;width:100%;min-height:135px;padding:9px;border:1px solid #b8cddd;border-radius:6px;background:#fff;color:#20384d;font:12px/1.5 ui-monospace,Consolas,monospace}
+.crm-chatgpt-owner-handoff>[hidden]{display:none!important}
+@media(max-width:670px){.crm-chatgpt-owner-handoff>button{width:100%}.crm-chatgpt-owner-handoff>a{width:100%}}
+
+/* Owner-recorded, explicit ChatGPT assessment consent for every property class. */
+.crm-assessment-permission{margin:14px 0;padding:14px;border:1px solid #bacbda;border-left:4px solid #b18b31;border-radius:8px;background:#fffdf5}
+.crm-assessment-permission>summary{font-weight:700;color:#173d55;cursor:pointer}
+.crm-assessment-permission>.crm-meta{margin:12px 0}
+.crm-assessment-permission-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}
+.crm-assessment-permission-fields label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#173d55}
+.crm-assessment-permission-fields select,.crm-assessment-permission-fields textarea{font:inherit;font-weight:400;width:100%;padding:10px;border:1px solid #b1c3ce;border-radius:6px;background:#fff;color:#173d55}
+.crm-assessment-permission-fields label:has(textarea),.crm-assessment-permission-fields .crm-assessment-permission-attest{grid-column:1/-1}
+.crm-assessment-permission-fields textarea{min-height:70px}
+.crm-assessment-permission-fields .crm-assessment-permission-attest{display:flex;flex-direction:row;align-items:flex-start;font-weight:500;gap:10px}
+.crm-assessment-permission-fields .crm-assessment-permission-attest input{flex:none;margin-top:3px}
+.crm-assessment-permission-fields button,.crm-assessment-permission-fields>p{grid-column:1/-1}
+.crm-assessment-permission-fields button{justify-self:start}
+@media(max-width:660px){.crm-assessment-permission-fields{grid-template-columns:1fr}.crm-assessment-permission-fields button{width:100%}}
+
+/* A saved assessment adds a JSON <pre> inside a single-column CRM grid.
+   Without minmax(0,1fr) and a bounded <pre>, long manifest lines can force
+   the grid's min-content width beyond the viewport, making owner review unreadable. */
+.crm-list{grid-template-columns:minmax(0,1fr)}
+.crm-list>.crm-card,.crm-assessment-reports,.crm-assessment-reports>ul,
+.crm-assessment-reports li,.crm-assessment-decision-card,
+.crm-assessment-technical-manifest{min-width:0;max-width:100%}
+.crm-assessment-manifest{display:block;box-sizing:border-box;max-width:100%;
+  max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  word-break:break-word;font:12px/1.5 ui-monospace,Consolas,monospace}
+
+/* Section 3.10–3.12 owner PDF approval: explain manifest rather than showing JSON by default. */
+.crm-assessment-owner-summary{margin:14px 0 18px;padding:14px;background:#fbfdfd;border:1px solid #d2e0e2;border-radius:9px;overflow-wrap:anywhere}
+.crm-assessment-owner-summary>h4{font-size:15px;color:#123957;margin:18px 0 8px}
+.crm-assessment-owner-summary>h4:first-of-type{margin-top:12px}
+.crm-assessment-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:11px 0 20px}
+.crm-assessment-review-fact{border:1px solid #d7e2e9;border-radius:8px;background:white;padding:12px;overflow-wrap:anywhere}
+.crm-assessment-review-fact dt{font-size:12px;font-weight:700;color:#35576c}
+.crm-assessment-review-fact dd{font-size:14px;line-height:1.5;color:#183b51;margin:7px 0 0;white-space:pre-line}
+.crm-assessment-review-option{border-left:3px solid #398567;background:#f2f8f5;border-radius:4px;padding:10px 14px;margin:9px 0}
+.crm-assessment-review-option strong{color:#153b31}
+.crm-assessment-review-warning{background:#fff7e7;border:1px solid #e8c58a;padding:13px;border-radius:8px;margin:12px 0}
+.crm-assessment-review-warning h4{margin:0 0 9px;color:#704b10;font-size:14px}
+.crm-assessment-review-warning p{margin:8px 0;color:#704b10}
+.crm-assessment-manifest-review>details{margin-top:14px}
+.crm-assessment-manifest-review>details>summary{cursor:pointer;color:#36576b;font-size:12px}
+@media(max-width:800px){.crm-assessment-review-grid{grid-template-columns:1fr}}
+
+/* Section 3 evidence-based activation view — independent from the delivery queue. */
+.assessment-activation-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0;padding:0}
+.assessment-activation-item{border:1px solid #d6e1e8;border-left:4px solid #398467;background:#fbfdfd;border-radius:8px;padding:13px;min-width:0;overflow-wrap:anywhere}
+.assessment-activation-item>a{display:block;font-weight:750;color:#174b67;margin:0 0 6px;text-decoration:underline}
+.assessment-activation-item>strong{display:block;font-size:14px;color:#173e50}
+.assessment-activation-item>p{margin:7px 0 0;line-height:1.5}
+#assessment-activation-status{margin:12px 0 14px}
+#assessment-activation-refresh{align-self:start}
+@media(max-width:750px){.assessment-activation-list{grid-template-columns:1fr}#assessment-activation-refresh{width:100%}}
+
+/* Owner-first assessment: one visible report decision, technical audit optional. */
+.crm-assessment-decision-card{border:1px solid #bbd8cb;border-left:5px solid #3e8467;border-radius:13px;background:#f7fbf8;padding:20px;margin:18px 0}
+.crm-assessment-decision-card>h3{font:750 clamp(22px,2vw,28px)/1.25 system-ui,Arial,sans-serif;color:#184636;margin:0 0 8px}
+.crm-assessment-decision-card>p{font:400 16px/1.55 system-ui,Arial,sans-serif}
+.crm-assessment-read-pdf,.crm-assessment-approve-one{display:inline-flex;justify-content:center;align-items:center;min-height:52px;font:750 17px/1.3 system-ui,Arial,sans-serif;padding:12px 18px;border-radius:10px;cursor:pointer}
+.crm-assessment-read-pdf{background:#fff;color:#194966;border:2px solid #9fbfca;text-decoration:none;margin:8px 0 13px}
+.crm-assessment-approve-one{background:#174a38;color:#fff;border:2px solid #174a38}
+.crm-assessment-approve-one:disabled{background:#dbe8e1;color:#547166;border-color:#acc3b5;cursor:not-allowed}
+.crm-assessment-one-approval{border-top:1px solid #caddd3;margin-top:18px;padding-top:16px}
+.crm-assessment-one-approval label{display:block;font:700 16px/1.4 system-ui,Arial,sans-serif;margin:12px 0}
+.crm-assessment-one-approval label input,.crm-assessment-one-approval label textarea{display:block;width:100%;font:400 16px/1.5 system-ui,Arial,sans-serif;border:1px solid #b8ced0;border-radius:8px;padding:12px;margin-top:7px}
+.crm-assessment-send-warning{border-left:4px solid #c4a04d;background:#fffaf0;padding:12px 15px;font:600 15px/1.55 system-ui,Arial,sans-serif;color:#664e23}
+.crm-assessment-more-evidence,.crm-assessment-technical-manifest,.crm-assessment-corrections{margin:13px 0;padding:12px 15px;background:#fff;border:1px solid #c9dad0;border-radius:9px}
+.crm-assessment-more-evidence>summary,.crm-assessment-technical-manifest>summary,.crm-assessment-corrections>summary{font:700 16px/1.45 system-ui,Arial,sans-serif;color:#225945;cursor:pointer}
+.crm-assessment-read-pdf:focus-visible,.crm-assessment-approve-one:focus-visible,.crm-assessment-corrections summary:focus-visible{outline:3px solid #c9953b;outline-offset:3px}
+@media(max-width:680px){.crm-assessment-decision-card{padding:15px}.crm-assessment-approve-one,.crm-assessment-read-pdf{width:100%}}
+
+/* Assessment preparation: one owner action for private handoff; one chooser for returned pair. */
+.crm-assessment-preparation{margin:15px 0;padding:18px;border:1px solid #b4d5c5;border-left:5px solid #438568;border-radius:12px;background:#f4faf6;display:grid;gap:12px}
+.crm-assessment-preparation>p{font-size:16px;line-height:1.5;margin:0}
+.crm-assessment-preparation>button,.crm-assessment-preparation>a{display:inline-flex;justify-content:center;align-items:center;min-height:50px;padding:11px 17px;font:750 16px/1.4 system-ui,Arial,sans-serif;border-radius:9px}
+.crm-assessment-preparation textarea{width:100%;font:14px/1.5 ui-monospace,monospace;min-height:130px;overflow-wrap:anywhere}
+.crm-assessment-handoff-details{border:1px solid #d6e3dc;border-radius:9px;background:#fcfdfc;margin:12px 0;padding:11px 15px}
+.crm-assessment-handoff-details>summary{font:700 15px/1.5 system-ui,Arial,sans-serif;cursor:pointer;color:#275c46}
+.crm-report-return{margin:15px 0;padding:18px;border:1px solid #c7dce1;border-radius:12px;background:#f8fbfc}
+.crm-report-return>h3{font-size:21px;color:#163e55}
+.crm-report-return>label{display:block;font:700 16px/1.45 system-ui,Arial,sans-serif;margin:12px 0}
+.crm-report-return>label>input[type=file]{display:block;font:400 16px/1.5 system-ui,Arial,sans-serif;width:100%;margin:8px 0;padding:12px;border:1px solid #b5cbd5;background:#fff;border-radius:8px}
+.crm-report-return>button[type=submit]{min-height:50px;padding:12px 18px;font:750 17px/1.35 system-ui,Arial,sans-serif}
+.crm-guide-review-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 16px;border-radius:9px;background:#146b50;color:#fff;text-decoration:none;font:750 16px/1.4 system-ui,Arial,sans-serif}.crm-guide-review-link:hover{background:#0b503a;color:#fff}
+.crm-assessment-preparation button:focus-visible,.crm-assessment-handoff-details summary:focus-visible,.crm-report-return button:focus-visible{outline:3px solid #d7a44a;outline-offset:3px}
+@media(max-width:650px){.crm-assessment-preparation,.crm-report-return{padding:14px}.crm-assessment-preparation>button,.crm-assessment-preparation>a,.crm-report-return>button[type=submit]{width:100%}}

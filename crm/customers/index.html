@@ -1,0 +1,42 @@
+<!doctype html><html lang="en-AU">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#092b3d"><title>Customers | Energy With Mark</title>
+<link rel="stylesheet" href="/crm/owner-simple.css?v=20261109-today1">
+<link rel="stylesheet" href="/crm/customers/simple-customers.css?v=20261109-owner1">
+<script type="module" src="/crm/customers/simple-customers.mjs?v=20261109-lifecycle1"></script><link rel="stylesheet" href="/crm/shared/owner-ui.css?v=20261109-unified2">
+<script defer src="/crm/shared/owner-ui.js?v=20261109-unified1"></script>
+</head>
+<body><a class="skip" href="#main">Skip to Customers</a>
+<header class="top"><strong>Energy With Mark</strong><nav class="main-links" aria-label="Main sections">
+<a href="/crm/today/">Today</a><a href="/crm/customers/" aria-current="page">Customers</a>
+<a href="/crm/content-plan/">Content</a><a href="/crm/business/">My Business</a>
+<details class="nav-more"><summary>More</summary><div>
+<a href="/crm/communications/">Business email</a><a href="/crm/customers/guide/">Detailed assessment guide</a>
+<a href="/crm/system-health/">System health</a></div></details></nav></header>
+<main id="main" class="ewm-customers">
+ <div class="customer-head"><div>
+  <p class="eyebrow">Your customer records</p><h1>Customers</h1>
+  <p class="lead">Find someone, open their record or add a new customer.</p></div>
+  <a class="btn primary" href="/crm/customer/?new=1" id="add-customer"><span aria-hidden="true">＋</span> Add customer</a>
+ </div>
+ <section class="card">
+  <h2>Find a customer</h2>
+  <label class="customer-label" for="customer-search">Search by name, business, email, phone or property</label>
+  <input id="customer-search" type="search" autocomplete="off" placeholder="Start typing a customer name or phone number">
+  <div class="customer-filters">
+   <label for="customer-view">Show</label>
+   <select id="customer-view">
+    <option value="priority">Needs attention or recently active</option>
+    <option value="active">Active customers</option>
+    <option value="follow_up_later">Follow up later</option>
+    <option value="closed">Closed / Do not contact</option>
+    <option value="all">All customers</option>
+   </select>
+   <button type="button" id="customer-refresh">Refresh</button>
+  </div>
+  <p role="status" id="customer-list-status" class="muted" aria-live="polite">Checking the customer register…</p>
+  <div id="customer-results" class="customer-results"></div>
+ </section>
+ <p class="muted ewm-footnote">Older records remain available through search. Customer records are private and nothing is sent by opening them.</p>
+</main></body></html>

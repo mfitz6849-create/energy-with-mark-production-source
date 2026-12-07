@@ -1,0 +1,23 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/run-test-groups.mjs",
+    "verify": "npm test && node --test ../../.github/tests/follow-up-review.test.mjs ../../.github/tests/preview-d1-isolation.test.mjs && node --experimental-strip-types --test ../../.github/tests/public-enquiry-intake.integration.test.mjs ../../.github/tests/bill-documents-upload.integration.test.mjs ../../.github/tests/enquiry-status.integration.test.mjs ../../.github/tests/solar-model.test.mjs ../../.github/tests/solar-estimate-route.test.mjs && node --check ../../functions/follow-up-review.js && node --check ../../crm.js && wrangler pages functions build ../../functions --outfile /tmp/ewm-pages-functions-check.mjs && wrangler deploy --dry-run",
+    "preview": "node scripts/verify-preview-binding.mjs && wrangler preview --ignore-base-config",
+    "build": "node --check src/index.js && wrangler deploy --dry-run --outdir /tmp/ewm-worker-build-check",
+    "test:proposal-handoff": "node --test ../../.github/tests/proposal-work-handoff.test.mjs",
+    "test:preservation": "node --test ../../.github/tests/d1-original-row-audit.test.mjs",
+    "test:proposal-readiness": "node --test ../../test/proposal-readiness-policy.test.mjs",
+    "test:proposal-package": "node --test ../../.github/tests/proposal-package-commit.integration.test.mjs",
+    "test:proposal-enquiry-switch": "node --test ../../.github/tests/proposal-enquiry-switch.integration.test.mjs",
+    "test:lark-mail-time": "node --test ../../.github/tests/lark-message-time.integration.test.mjs",
+    "test:proposal-draft-lineage": "node --test ../../.github/tests/proposal-draft-prerequisite.test.mjs",
+    "test:class-a-proposal-review": "node --test ../../.github/tests/proposal-class-a-review.test.mjs",
+    "test:release-contracts": "node --experimental-strip-types --test $(find ../../.github/tests -maxdepth 1 -name '*.test.mjs' ! -name 'detailed-estimate-existing-pv.test.mjs' -print) && node --check ../../site.js && node --check ../../calculator.js && node --check ../../crm.js && node --check ../../communications.js && node --check ../../functions/api/crm/_bill-review.js && node --check ../../functions/api/crm/calendar/_oauth.js && node --check ../../functions/calculator-snapshot.js && node --check ../../functions/incentives.js",
+    "test:release-worker-special": "node --experimental-strip-types --test && node --experimental-strip-types --experimental-loader ../../.github/tests/detailed-estimate-loader.mjs --test ../../.github/tests/detailed-estimate-existing-pv.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.152.0"
+  }
+}

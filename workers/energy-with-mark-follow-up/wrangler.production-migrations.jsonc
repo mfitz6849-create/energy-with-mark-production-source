@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ewm-business-crm",
+      "database_id": "ea90fda8-560e-470b-bda5-97aabb56af51",
+      "migrations_dir": "../../migrations"
+    }
+  ]
+}

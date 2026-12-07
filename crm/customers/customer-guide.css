@@ -1,0 +1,144 @@
+/* Guided Customers area; does not change existing CRM or customer actions. */
+.customer-guide-main{max-width:1180px}
+.customer-title{display:flex;align-items:start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.customer-panel{background:#fff;border:1px solid #d0ded9;border-radius:14px;padding:23px;margin:20px 0;box-shadow:0 4px 15px #18352f09}
+.customer-panel h2{font:28px/1.2 Georgia,serif;margin:0 0 13px;color:#183f51}
+.customer-panel h3{font:22px/1.3 Georgia,serif;margin:0 0 12px;color:#194053}
+.customer-panel h4{font-size:16px;margin:20px 0 9px;color:#1b4d41}
+.customer-search-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:14px}
+.customer-search-row label{display:flex;flex-direction:column;gap:6px;color:#234c58;font-weight:700;font-size:13px}
+.customer-search-row input,.customer-search-row select{width:100%;padding:11px;border-radius:8px;border:1px solid #aabfbb;background:#fff;font:inherit}
+.customer-list{display:grid;gap:9px;max-height:370px;overflow:auto;margin:12px 0}
+.customer-list-item{display:flex;justify-content:space-between;align-items:center;gap:15px;width:100%;border:1px solid #d0e0da;border-radius:9px;padding:13px 14px;background:#fff;text-align:left;cursor:pointer;color:#153d4c;font:inherit}
+.customer-list-item:hover,.customer-list-item[aria-pressed=true]{background:#edf6ef;border-color:#60977f}
+.customer-list-item strong{display:block;font-size:15px}
+.customer-list-item small{display:block;color:#526b75;font-size:12px;margin-top:4px}
+.customer-status{display:inline-block;border-radius:18px;border:1px solid #b9d4c7;background:#f0f7f3;padding:7px 12px;font-size:12px;color:#285741;font-weight:700}
+.customer-status.hold{background:#fff3e5;color:#774a17;border-color:#e7c79c}
+.customer-detail-head{display:flex;align-items:start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.customer-detail-head h2{margin:2px 0}
+.customer-secondary{font-size:13px;color:#536e77;line-height:1.65}
+.customer-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:15px 0}
+.customer-mini{padding:16px;border-radius:10px;background:#f5f8f7;border:1px solid #dde7e4}
+.customer-facts{margin:0;display:grid;gap:6px}
+.customer-facts div{display:grid;grid-template-columns:125px minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid #e0e9e5}
+.customer-facts dt,.customer-facts strong{font-weight:800;color:#205745}
+.customer-facts dd{margin:0;overflow-wrap:anywhere}
+.customer-stage{font-weight:700;color:#195644}
+.customer-journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+.customer-journey div{border:1px solid #d4e1df;border-radius:7px;background:#fff;text-align:center;padding:9px 6px;color:#536a74;font-size:12px}
+.customer-journey .recorded{border-color:#71ad86;background:#e8f6e8;color:#1a5e35;font-weight:700}
+.customer-journey .unverified{border-style:dashed}
+.customer-guidance{border:1px solid #b1d0bc;border-left:5px solid #398568;padding:20px;border-radius:10px;margin:20px 0;background:#f7fbf8}
+.customer-steps{padding-left:23px}
+.customer-steps li{margin:8px 0;line-height:1.6}
+.customer-finish{background:#e8f4ec;border-radius:8px;padding:14px;margin:18px 0 0}
+.customer-finish p{margin:7px 0 0}
+.customer-button{display:inline-block;padding:10px 14px;border:1px solid #96b9ab;background:#fff;border-radius:8px;text-decoration:none;color:#205844;font:700 13px/1.4 Arial,sans-serif;cursor:pointer}
+.customer-primary{background:#195946;color:#fff;border-color:#195946}
+.customer-action-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.customer-source-warning{margin:10px 0}
+#customer-source-warning:not(:empty){border:1px solid #e5cda5;border-radius:8px;background:#fff8ed;color:#775224;padding:11px 14px}
+#customer-guide-status{font-size:13px;color:#506973}
+.customer-button:focus-visible,.customer-list-item:focus-visible{outline:3px solid #d7b969;outline-offset:2px}
+.customer-warning{font-size:13px;color:#79522a}
+@media(max-width:750px){.customer-panel{padding:15px}.customer-detail-grid,.customer-search-row{grid-template-columns:1fr}.customer-journey{grid-template-columns:repeat(2,minmax(0,1fr))}.customer-facts div{grid-template-columns:1fr;gap:2px}}
+@media(max-width:450px){.customer-action-buttons{flex-direction:column}.customer-button{width:100%;text-align:center}.customer-list-item{align-items:start;flex-direction:column}}
+
+/* Explicit owner-only energy evidence view; no hidden calculations or automatic data transfer. */
+.customer-energy-review{margin:20px 0;padding:20px;border:1px solid #80a99b;border-radius:13px;background:linear-gradient(120deg,#f0f8f4,#f8fbfa)}
+.customer-energy-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.customer-energy-heading>div{flex:1 1 330px}
+.customer-energy-heading .eyebrow{margin:0;color:#2d7162;font-size:11px;font-weight:800;letter-spacing:.08em}
+.customer-energy-heading h3{margin:6px 0 8px;color:#164c3b;font-size:23px;line-height:1.2}
+.customer-energy-heading button{min-height:45px;font-size:14px}
+#customer-energy-status{margin:13px 0}
+.customer-energy-evidence{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.customer-energy-evidence>div{background:#fff;border:1px solid #cadfd5;border-radius:9px;padding:15px}
+.customer-energy-evidence strong{display:block;color:#1c5844;font-size:15px}
+.customer-energy-evidence p{font-size:14px;line-height:1.55;margin:7px 0 0;color:#34596a}
+.customer-energy-two-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0}
+.customer-energy-two-cols>div{background:#fff;border:1px solid #d2e0d9;border-radius:10px;padding:16px;min-width:0}
+.customer-energy-two-cols h4{font-size:16px;color:#1a5342;margin:0 0 13px}
+.customer-energy-review .customer-facts div{grid-template-columns:minmax(120px,.65fr) 1fr}
+.customer-energy-review .customer-facts dd{overflow-wrap:anywhere}
+#customer-energy-results[hidden]{display:none!important}
+@media(max-width:800px){.customer-energy-evidence,.customer-energy-two-cols{grid-template-columns:1fr}}
+@media(max-width:540px){.customer-energy-review{padding:15px}.customer-energy-heading button{width:100%}.customer-energy-review .customer-facts div{grid-template-columns:1fr;gap:2px}}
+
+/* Internal owner-confirmed draft: deliberately hidden until source-linked bill review. */
+.customer-energy-indicators{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:13px 0}
+.customer-energy-indicators>div{border:1px solid #ceded6;border-radius:10px;background:#fff;padding:13px 15px;display:flex;flex-direction:column;gap:8px}
+.customer-energy-indicators strong{color:#1c5342;font-size:14px}
+.customer-energy-indicators span{font-size:13px;border-radius:8px;padding:7px 9px;line-height:1.4}
+.customer-energy-indicators .recorded{background:#e5f5e9;color:#20533d;font-weight:800}
+.customer-energy-indicators .missing{background:#fff6e8;color:#765220}
+.customer-draft-panel{margin:19px 0;background:#fff;border:1px solid #9ebfaf;border-radius:12px;color:#1d4150;padding:0 19px}
+.customer-draft-panel[hidden]{display:none!important}
+.customer-draft-panel>summary{font-size:17px;font-weight:800;color:#225d49;cursor:pointer;padding:19px 0}
+.customer-draft-panel>p{font-size:14px;line-height:1.6}
+.customer-draft-panel form{display:grid;gap:14px;padding:0 0 18px}
+.customer-draft-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.customer-draft-panel form label{display:flex;flex-direction:column;gap:7px;color:#244c55;font-size:14px;font-weight:750}
+.customer-draft-panel form input:not([type=checkbox]),.customer-draft-panel form textarea{font:inherit;color:#173b4d;width:100%;max-width:100%;background:#fff;border:1px solid #a8c4bc;border-radius:8px;min-height:42px;padding:10px 11px}
+.customer-draft-panel form textarea{min-height:78px;resize:vertical}
+.customer-draft-panel form .customer-draft-confirm{display:flex;flex-direction:row;align-items:start;gap:10px;font-size:13px;background:#f9f4e8;padding:13px;border-radius:9px}
+.customer-draft-confirm input{flex:none;width:18px;height:18px;margin:1px 0}
+.customer-draft-panel button[type=submit]{min-height:49px;font-size:15px}
+.customer-draft-panel input:focus-visible,.customer-draft-panel textarea:focus-visible,.customer-draft-panel summary:focus-visible{outline:3px solid #d1a447;outline-offset:2px}
+@media(max-width:750px){.customer-draft-fields{grid-template-columns:1fr}.customer-energy-indicators{grid-template-columns:1fr}}
+
+/* Source-bound bill evidence, distinct from customer-entered calculator figures. */
+.customer-checked-bills{margin:18px 0;border:1px solid #c6ded1;background:#fff;border-radius:12px;padding:17px}
+.customer-checked-bills h4{margin:0 0 7px;color:#1c5843;font-size:17px}
+.customer-checked-bill{margin:13px 0;background:#f5faf7;border-radius:9px;padding:12px;border:1px solid #d7e6dd}
+.customer-checked-name{display:block;color:#255840;font-size:14px;margin-bottom:8px;overflow-wrap:anywhere}
+.customer-annual-transfer{padding:18px;margin:18px 0;border:1px solid #d7b668;border-radius:12px;background:#fff9eb}
+.customer-annual-transfer[hidden]{display:none!important}
+.customer-annual-transfer p{line-height:1.55;font-size:14px;color:#425d66}
+.customer-annual-transfer label{display:flex;align-items:flex-start;gap:11px;font-size:14px;color:#244b50;line-height:1.55;margin:14px 0}
+.customer-annual-transfer input{flex:none;width:19px;height:19px;margin-top:2px}
+.customer-annual-transfer button{min-height:45px}
+.customer-annual-transfer button:focus-visible{outline:3px solid #d1a447;outline-offset:3px}
+
+/* Optional note helpers reuse the current checked-source evidence, not calculator estimates. */
+.customer-draft-helper{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin:-2px 0 1px;padding:10px 12px;background:#edf6f2;border:1px solid #d3e4dc;border-radius:9px}
+.customer-draft-helper button{font-size:13px;min-height:41px}
+.customer-draft-helper span{flex:1 1 210px;font-size:13px;line-height:1.5;color:#365c67}
+#customer-draft-helper-status{margin:0;padding:9px 12px;border-radius:8px;background:#f5f8fa}
+@media(max-width:550px){.customer-draft-helper{flex-direction:column;align-items:stretch}.customer-draft-helper button{width:100%}}
+
+/* Owner-only readback: separate internal worksheet from formal approved/queued/sent evidence. */
+.customer-formal-report{margin:18px 0;background:#f1f6fa;border:1px solid #bfd3e1;border-radius:12px;padding:18px}
+.customer-formal-heading{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.customer-formal-heading>div{flex:1 1 280px}
+.customer-formal-heading h4{margin:0 0 8px;color:#204b64;font-size:19px}
+.customer-formal-heading button{min-height:42px}
+.customer-formal-status{font-size:16px;font-weight:800;color:#2c556a;background:#fff;border-left:4px solid #8ea7b8;border-radius:8px;padding:12px}
+.customer-formal-status.review,.customer-formal-status.pending{color:#74541d;border-left-color:#cfac54}
+.customer-formal-status.hold{color:#783c20;border-left-color:#d27b4f;background:#fff2e8}
+.customer-formal-status.confirmed{color:#1b5e3e;border-left-color:#358c60;background:#f1fbf3}
+.customer-formal-report .customer-steps{font-size:14px;line-height:1.65;color:#385a69}
+.customer-formal-report #customer-formal-open{margin-top:5px}
+.customer-formal-report button:focus-visible,.customer-formal-report a:focus-visible{outline:3px solid #d7b969;outline-offset:3px}
+@media(max-width:540px){.customer-formal-report{padding:14px}.customer-formal-heading button{width:100%}}
+
+/* Owner-first customer guide: only the next decision is prominent, with all evidence retained. */
+.customer-quick-action{margin:14px 0 18px;padding:22px;border:1px solid #a3c6bb;border-left:5px solid #2f8065;border-radius:13px;background:#f4faf7}
+.customer-quick-action .eyebrow{font:800 12px/1.4 system-ui,Arial,sans-serif;letter-spacing:.07em;margin:0 0 8px;color:#245c49}
+.customer-quick-action h3{font:750 clamp(22px,2.2vw,28px)/1.3 system-ui,Arial,sans-serif;color:#153f36;margin:0 0 12px}
+.customer-quick-text{font:750 clamp(19px,2vw,23px)/1.42 system-ui,Arial,sans-serif;color:#123f32;margin:0 0 10px}
+.customer-quick-why,.customer-quick-time,.customer-quick-contact{font:400 16px/1.55 system-ui,Arial,sans-serif;margin:8px 0;color:#284d4f;overflow-wrap:anywhere}
+.customer-quick-time{font-weight:650}
+.customer-quick-contact{background:#eef5f2;border-radius:9px;padding:11px 13px}
+.customer-quick-contact.restricted{background:#fff2e3;border:1px solid #e6bc81;color:#704318;font-weight:700}
+.customer-quick-actions{margin:18px 0 10px}
+.customer-quick-actions .customer-button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;font:750 17px/1.35 system-ui,Arial,sans-serif;padding:12px 20px;border-radius:11px}
+.customer-more-details{margin:14px 0;border:1px solid #cadbd5;border-radius:12px;background:#f9fcfa}
+.customer-more-details>summary{padding:17px 19px;cursor:pointer;font:750 17px/1.5 system-ui,Arial,sans-serif;color:#1e5945}
+.customer-more-details[open]>summary{border-bottom:1px solid #d7e3dd}
+.customer-more-body{padding:14px 16px}
+.customer-more-details>summary:focus-visible,.customer-quick-action a:focus-visible{outline:3px solid #bb8d36;outline-offset:3px}
+@media(max-width:650px){.customer-quick-action{padding:17px}.customer-quick-actions .customer-button{width:100%}.customer-more-body{padding:10px}}
+
+.customer-quick-stage{font:650 15px/1.5 system-ui,Arial,sans-serif;color:#285b55;margin:10px 0;padding:9px 12px;background:#e8f3ee;border-radius:8px}

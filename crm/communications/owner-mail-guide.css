@@ -1,0 +1,62 @@
+/* Customer-friendly, read-only communications and follow-up work surface. */
+#owner-mail-guide{display:grid;gap:18px;margin:20px 0 22px;font:15px/1.55 Arial,sans-serif;color:#1c4050}
+#owner-mail-guide *{box-sizing:border-box}
+.owner-mail-card{background:#fff;border:1px solid #d2e1dd;border-radius:14px;padding:22px;box-shadow:0 5px 15px #173a320c}
+.owner-mail-card h2{font:28px/1.2 Georgia,serif;color:#154355;margin:0 0 9px}
+.owner-mail-card h3{font:23px/1.3 Georgia,serif;color:#154355;margin:0 0 8px}
+.owner-mail-card h4{font-size:16px;color:#205943;margin:16px 0 7px}
+.owner-mail-top{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.owner-mail-intro{color:#425e68;line-height:1.7;margin:0 0 10px;max-width:750px}
+.owner-mail-muted{font-size:12px;color:#536b75;line-height:1.65;margin:7px 0}
+.owner-mail-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.owner-mail-kpi{border-radius:10px;background:#f3f8f5;border:1px solid #d7e5db;padding:13px;display:flex;flex-direction:column}
+.owner-mail-kpi strong{font-size:24px;color:#195c46;line-height:1.2;font-variant-numeric:tabular-nums}
+.owner-mail-kpi span{font-size:12px;color:#45616e;margin-top:7px}
+.owner-mail-warning{border-left:3px solid #c9a65f;background:#fff9ee;padding:7px 10px;font-size:13px;color:#704919;line-height:1.6}
+.owner-mail-actions{display:grid;gap:9px}
+.owner-mail-list-item{display:flex;flex-direction:column;gap:3px;text-align:left;background:#fff;border:1px solid #cddfd5;border-radius:9px;padding:12px 14px;cursor:pointer;color:#214c5b;font:inherit}
+.owner-mail-list-item:hover{background:#f3f8f4}
+.owner-mail-list-item strong{font-size:14px}
+.owner-mail-list-item span{font-size:12px;color:#57717b}
+.owner-mail-brief[hidden]{display:none}
+.owner-mail-brief{border-left:5px solid #418962}
+.owner-mail-brief-head{display:flex;gap:15px;align-items:baseline;flex-wrap:wrap}
+.owner-mail-facts{margin:14px 0;display:grid;gap:0}
+.owner-mail-fact{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;border-bottom:1px solid #e5ede9;padding:10px 0}
+.owner-mail-fact dt{font-weight:800;color:#205443}
+.owner-mail-fact dd{margin:0;overflow-wrap:anywhere}
+.owner-mail-steps{padding-left:23px}
+.owner-mail-steps li{padding:5px 0;line-height:1.6}
+.owner-mail-finish{border-radius:10px;background:#eef8f0;padding:14px;margin:18px 0}
+.owner-mail-finish strong{color:#235742}
+.owner-mail-finish p{margin:6px 0 0}
+.owner-mail-buttons{display:flex;flex-wrap:wrap;gap:9px}
+.owner-mail-button{display:inline-block;background:white;border:1px solid #9dc4b0;border-radius:8px;padding:10px 13px;text-decoration:none;color:#185a43;font:700 13px/1.3 Arial,sans-serif;cursor:pointer}
+.owner-mail-button.primary{background:#1b5b43;color:white;border-color:#1b5b43}
+.owner-mail-button:disabled{opacity:.55}
+.owner-mail-button:focus-visible,.owner-mail-list-item:focus-visible{outline:3px solid #ddbb67;outline-offset:2px}
+.owner-mail-advanced{background:#f4f8f5;border:1px solid #d1dfd6;padding:10px 15px;border-radius:12px;margin:18px 0}
+.owner-mail-advanced>summary{padding:10px 7px;cursor:pointer;font-size:18px;font-weight:750;color:#1b5540}
+.owner-mail-advanced[open]>summary{border-bottom:1px solid #d6e1d9;margin-bottom:10px}
+.owner-mail-advanced .crm-card{background:#fff}
+.owner-mail-more{margin:8px 0}
+.owner-mail-more summary{cursor:pointer;color:#165a42;font-weight:700}
+@media(max-width:760px){.owner-mail-card{padding:15px}.owner-mail-summary{grid-template-columns:1fr 1fr}.owner-mail-fact{grid-template-columns:1fr;gap:2px}}
+@media(max-width:450px){.owner-mail-summary{grid-template-columns:1fr}.owner-mail-buttons{flex-direction:column}.owner-mail-button{text-align:center}}
+
+/* Owner-first follow-ups: one action per exact customer, technical explanation optional. */
+.owner-mail-group{background:#f8fbfa;border:1px solid #ceded7;border-radius:12px;padding:18px;display:grid;gap:8px}
+.owner-mail-group>strong{font:750 19px/1.3 system-ui,Arial,sans-serif;color:#16473b}
+.owner-mail-group-text{font:400 15px/1.5 system-ui,Arial,sans-serif;color:#365c61;margin:0}
+.owner-mail-group .owner-mail-buttons{margin-top:4px}
+.owner-mail-group .owner-mail-button,.owner-mail-next-action .owner-mail-button{min-height:50px;font:750 16px/1.3 system-ui,Arial,sans-serif;padding:12px 18px}
+.owner-mail-related{border-top:1px solid #dce8e1;margin-top:10px;padding-top:12px}
+.owner-mail-related>summary{cursor:pointer;font:700 15px/1.5 system-ui,Arial,sans-serif;color:#205844}
+.owner-mail-related .owner-mail-list-item{width:100%;margin-top:8px;font:500 15px/1.5 system-ui,Arial,sans-serif}
+.owner-mail-next-action{padding:19px;border-radius:12px;background:#f1faf5;border-left:5px solid #378363;margin:12px 0 18px}
+.owner-mail-main-action{font:750 clamp(19px,2vw,23px)/1.4 system-ui,Arial,sans-serif;color:#124a38;margin:0 0 10px}
+.owner-mail-main-why,.owner-mail-main-when{font:400 16px/1.55 system-ui,Arial,sans-serif;color:#335968;margin:0 0 8px}
+.owner-mail-detail-steps{border:1px solid #cadfd5;padding:13px 16px;border-radius:11px}
+.owner-mail-detail-steps>summary{cursor:pointer;font:700 16px/1.5 system-ui,Arial,sans-serif;color:#245b43}
+.owner-mail-detail-steps[open]>summary{margin-bottom:12px}
+@media(max-width:550px){.owner-mail-group{padding:14px}.owner-mail-group .owner-mail-buttons{flex-direction:column}.owner-mail-group .owner-mail-button{width:100%;text-align:center}}

@@ -1,0 +1,77 @@
+:root{--navy:#09233d;--ink:#14324a;--muted:#53697b;--line:#d8e4eb;--gold:#efc46a}*{box-sizing:border-box}body{margin:0;background:#f0f4f7;color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}a{color:#17547d}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.6}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b37e27;outline-offset:3px}.top{background:var(--navy);color:white;padding:14px max(18px,calc((100vw - 1080px)/2));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:15px}.top strong{font-size:20px}.top nav{display:flex;flex-wrap:wrap;gap:6px}.top a{color:white;text-decoration:none;border-radius:9px;padding:8px 12px}.top a[aria-current=page]{background:var(--gold);color:#172e45;font-weight:800}main{max-width:1080px;padding:30px 18px 55px;margin:auto}h1{font-size:clamp(30px,4vw,42px);margin:0}h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:0}.lead{color:var(--muted);margin:4px 0 20px}.eyebrow{color:#466982;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}.card{background:white;border:1px solid var(--line);box-shadow:0 3px 15px #0d2b4d0a;border-radius:18px;margin:0 0 18px;padding:22px}.row{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}.btn,button{display:inline-flex;justify-content:center;align-items:center;padding:9px 13px;min-height:42px;border:1px solid #9cb5c5;background:white;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:650}.primary{background:#123951;color:white;border-color:#123951}.task{border-top:1px solid var(--line);padding:15px 0}.task:first-child{border:0}.task strong{display:block;font-size:17px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.muted{color:var(--muted);font-size:14px}.small{font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.stat{padding:16px;background:#edf4f8;border-radius:12px}.stat strong{font-size:30px;display:block}.stat span{font-size:13px;color:var(--muted)}.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.links a{padding:15px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:#fafcfd;font-weight:700}.notice{padding:12px;border-radius:10px;background:#fff3d7;color:#694a12;margin:10px 0}.form{display:grid;gap:10px;background:#eef4f8;padding:14px;border-radius:10px;margin-top:10px}.form label{display:grid;gap:4px;font-weight:650}.form input,.form textarea{width:100%;padding:9px;border:1px solid #9ab3c2;border-radius:7px}.form button{justify-self:start}details summary{cursor:pointer;font-weight:700;color:#205678}#status{margin:10px 0}.skip{position:absolute;left:-10000px}.skip:focus{left:16px;top:16px;background:white;padding:12px;z-index:9}@media(max-width:650px){.card{padding:16px}main{padding:20px 12px 45px}.top{padding:12px}.top nav a{padding:7px 9px}}
+
+/* Simple global owner navigation on Today and My Business */
+.top{max-width:none;align-items:flex-start;gap:14px}
+.top strong{padding-top:6px;white-space:nowrap}
+.main-links{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin-left:auto}
+.main-links>a,.nav-more summary{display:inline-flex;min-height:40px;align-items:center;white-space:nowrap;padding:8px 10px;border-radius:9px;text-decoration:none;color:white;font-weight:550;font-size:14px}
+.main-links>a:hover,.nav-more summary:hover{background:#294765}
+.main-links>a[aria-current=page]{background:var(--gold);color:#163049}
+.main-links>a.guided-next{background:#cdebb5;color:#143d2e;font-weight:800}.main-links>a.guided-next:hover{background:#e3f4d1;color:#0e3024}
+.nav-more{position:relative}
+.nav-more summary{cursor:pointer;list-style:none}
+.nav-more summary::-webkit-details-marker{display:none}
+.nav-more summary::after{content:" ▾";margin-left:5px}
+.nav-more[open]>div{position:absolute;right:0;top:100%;z-index:30;min-width:195px;max-width:min(92vw,360px);max-height:min(70vh,570px);overflow-y:auto;padding:8px;background:#fff;border:1px solid #a9bdca;border-radius:10px;box-shadow:0 8px 16px #132d4450}
+.nav-more[open]>div a{display:block;color:var(--ink);padding:10px;text-decoration:none;border-radius:6px}
+.nav-more[open]>div a:hover{background:#e7f1f6}
+.page-heading{margin-bottom:10px}
+main{max-width:1150px}
+.timeline-item{display:grid;grid-template-columns:minmax(170px,210px) minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line)}
+.timeline-item:first-child{border-top:0}
+.timeline-time{font-weight:800;color:#0a4362;font-variant-numeric:tabular-nums}
+.timeline-content strong{font-size:17px}
+.timeline-content .btn{margin-top:5px}
+.timeline-content p{margin:3px 0}
+.task{overflow-wrap:anywhere}
+.task-compact{padding:10px 0}
+.task-compact strong{font-size:15px}
+.job-update{margin-top:12px}
+.job-update summary{font-weight:700;color:#1e5679}
+.bar-row{display:grid;grid-template-columns:80px minmax(0,1fr) 32px;align-items:center;gap:12px;margin:12px 0}
+.bar-label{font-size:14px;color:var(--muted)}
+.bar-track{height:20px;background:#e3ebf0;border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;background:#397b93;border-radius:8px;min-width:0}
+.bar-count{text-align:right;font-variant-numeric:tabular-nums}
+#alerts .notice{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#counts{font-variant-numeric:tabular-nums}
+.card>details>summary{font-size:19px;font-weight:700}
+#specialist-jobs{padding-top:10px}
+@media(max-width:920px){.top{padding:12px 16px}.main-links{margin-left:0;flex-basis:100%}.main-links>a,.nav-more summary{padding:7px 9px}}
+@media(max-width:600px){.timeline-item{grid-template-columns:1fr;gap:3px}.top strong{font-size:18px}.main-links{gap:2px}.main-links>a,.nav-more summary{font-size:13px;min-height:35px}.bar-row{grid-template-columns:65px minmax(0,1fr) 25px}.page-heading{gap:8px}}
+
+/* Owner's Today: decisions first, appointments visible without duplicate job cards. */
+#owner-decisions{border-top:4px solid #346d73}
+#owner-decisions h2{font-size:clamp(24px,2.5vw,30px);line-height:1.2}
+#owner-decisions .priority-next{border:1px solid #a8c5ce;padding:17px 18px;margin:12px 0;border-radius:12px;background:#f5fafb}
+#owner-decisions .priority-caption{font-size:12px;font-weight:800;color:#245a64;letter-spacing:.07em;text-transform:uppercase;margin:0 0 5px}
+#owner-decisions .task strong{font-size:18px;line-height:1.4}
+#owner-decisions .task .btn,#owner-decisions .task button{min-height:48px;padding:11px 16px;font-size:16px}
+#owner-decisions .decision-count{font-size:14px;color:#1d556b;font-weight:800;padding:9px 12px;border-radius:9px;background:#edf4f7}
+#owner-decisions .more-decisions{margin:12px 0;padding:14px 16px;border:1px solid #d1dfe6;border-radius:11px}
+#owner-decisions .more-decisions>summary{font-size:17px;min-height:26px}
+#owner-decisions .mail-review-details{margin-top:16px;padding:14px 16px;border:1px solid #c9d9e3;background:#f8fafb;border-radius:11px}
+#owner-decisions .mail-review-details>summary{font-size:17px}
+#owner-decisions .mail-review-details[open]>summary{margin-bottom:10px}
+#owner-decisions .mail-review-details .task{background:white;border-radius:8px;padding:10px}
+#calendar-next{margin:0 0 16px;padding:12px 16px;border-left:3px solid #a9c2d0;background:#f8fbfd;border-radius:8px;font-size:16px}
+#day-schedule-details>summary,#coverage>summary{font-size:18px;line-height:1.4}
+#day-schedule-details[open]>summary{margin-bottom:12px}
+#owner-decisions .task .job-update textarea{min-height:84px}
+@media(max-width:650px){#owner-decisions .priority-next{padding:14px}#owner-decisions .task .btn{width:100%}}
+
+/* EWM OWNER EXPERIENCE v1 — shared baseline for Today, My Business, Content, publishing and guided owner work.
+   One purpose per page; never replace verified workflow status with visual-only state. */
+:root{
+ --ewm-brand-navy:#092b3d;--ewm-brand-teal:#176a62;--ewm-brand-lime:#d4eb43;
+ --ewm-surface:#fff;--ewm-canvas:#f1f5f7;--ewm-ink:#14324a;
+ --ewm-secondary:#53697b;--ewm-border:#d8e4eb;
+ --ewm-radius:14px;--ewm-touch:46px;
+}
+body{background:var(--ewm-canvas);color:var(--ewm-ink);font-size:16px;line-height:1.55}
+.top{background:var(--ewm-brand-navy)}
+.card{background:var(--ewm-surface);border-color:var(--ewm-border);border-radius:var(--ewm-radius)}
+h1,h2,h3{letter-spacing:-.012em;overflow-wrap:anywhere}
+.btn,button,.main-links>a,.nav-more summary{min-height:44px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d6a52f;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}

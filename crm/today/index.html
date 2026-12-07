@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#092b3d">
+<title>Today — My daily plan | Energy With Mark</title>
+<link rel="icon" href="/assets/brand/favicon.ico">
+<link rel="stylesheet" href="/crm/owner-simple.css?v=20261109-today1">
+<link rel="stylesheet" href="/crm/today/planner.css?v=20261113-engagement1">
+<script type="module" src="/crm/today/daily-planner.mjs?v=20261116-work-link1"></script>
+<script type="module" src="/crm/today/social-production-status.mjs?v=20261110-verified1"></script>
+<script type="module" src="/crm/today/outreach-engagement.mjs?v=20261113-outreach1"></script>
+<script type="module" src="/crm/today/mail-health.mjs?v=20261116-quota1"></script>
+<link rel="stylesheet" href="/crm/shared/owner-ui.css?v=20261109-unified2">
+<script defer src="/crm/shared/owner-ui.js?v=20261109-unified1"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to my daily plan</a>
+<header class="top">
+ <strong>Energy With Mark</strong>
+ <nav class="main-links" aria-label="Main sections">
+ <a href="/crm/today/" aria-current="page">Today</a>
+ <a href="/crm/customers/">Customers</a>
+ <a href="/crm/content-plan/">Content</a>
+ <a href="/crm/business/">My Business</a>
+ <details class="nav-more"><summary>More</summary><div>
+  <a href="/crm/content-plan/">Posting calendar</a>
+  <a href="/crm/social/">Approvals</a>
+  <a href="/crm/communications/">Business email</a>
+  <a href="/crm/proposals/">Proposals</a>
+  <a href="/crm/acquisition/">Find customers</a>
+  <a href="/crm/agents/">AI team</a>
+  <a href="/crm/calendar-setup/">Calendar connection</a>
+  <a href="/crm/work/?next=1">Guided job</a>
+  <a href="/crm/?view=details">Detailed CRM</a>
+ </div></details>
+ </nav>
+</header>
+<main id="main" class="daily-planner">
+ <div class="planner-heading">
+  <div><p class="eyebrow">Your personal daily planner</p><h1 id="day-title">Today</h1>
+  <p class="lead" id="day-subtitle">Only tasks that need you.</p></div>
+  <button type="button" id="refresh">Refresh my day</button>
+ </div>
+ <p id="status" class="planner-status" role="status" aria-live="polite">Checking your jobs and appointments…</p>
+ <div id="calendar-warning" role="status" aria-live="polite"></div>
+<section id="mail-health-alert" hidden role="alert" aria-live="polite" style="border:1px solid #b05a2a;border-left:5px solid #b05a2a;border-radius:8px;padding:12px 16px;margin:14px 0;background:#fff8f2;color:#663015">
+  <strong id="mail-health-title">Email sending needs attention</strong>
+  <p id="mail-health-message"></p>
+  <a href="/crm/communications/">Check business email</a>
+</section>
+ <section id="next-job" class="card planner-next" aria-labelledby="next-job-heading">
+   <div class="row"><h2 id="next-job-heading">Your next action</h2><span id="next-time" class="planner-time">Checking…</span></div>
+   <div id="next-details"></div>
+ </section>
+ <section id="social-production-pulse" class="card planner-secondary" aria-labelledby="social-production-heading">
+  <div class="row"><h2 id="social-production-heading">Social media — manual scheduling</h2>
+   <a href="/crm/social/">Open Social reports</a></div>
+  <p id="social-production-status" role="status" aria-live="polite">Checking finished posts…</p>
+  <p id="social-production-details" class="muted">Publishing happens in the native platforms; CRM records the results afterward.</p>
+  <p id="social-production-last" class="muted"></p>
+ </section>
+ <details id="outreach-pulse" class="card planner-secondary">
+  <summary>Prospecting results — opens, clicks and enquiries</summary>
+  <p id="outreach-pulse-status" role="status" aria-live="polite">Open to check the latest saved campaign results.</p>
+  <div id="outreach-pulse-results"></div>
+  <p class="muted">Email opens and clicks are estimates. They cannot establish inbox versus spam placement. See <a href="/crm/acquisition/">Find Customers</a> for full campaign details.</p>
+ </details>
+ <section class="card planner-schedule" aria-labelledby="schedule-heading">
+  <div class="row">
+   <div><h2 id="schedule-heading">Your day</h2><p class="muted" id="planner-count">Preparing your timetable…</p></div>
+   <span class="planner-hours">8:30 am–4:30 pm · weekdays</span>
+  </div>
+  <div id="day-plan" class="planner-timeline"></div>
+  <div id="unscheduled-jobs"></div>
+ </section>
+ <section class="card planner-add" aria-labelledby="personal-heading">
+  <details id="add-task"><summary id="personal-heading">Add a personal task</summary>
+   <p class="muted">For calls, filming, visits and other things you need to do yourself. This does not create a Calendar event.</p>
+   <form id="personal-form" class="planner-form">
+    <label>What do you need to do?<input id="personal-title" name="title" maxlength="140" required placeholder="e.g. Film a battery advice video" /></label>
+    <div class="planner-form-grid">
+     <label>Date<input id="personal-day" type="date" name="day" required /></label>
+     <label>Time<input id="personal-time" type="time" name="time" required min="06:00" max="22:59" /></label>
+     <label>Time needed<select id="personal-minutes" name="minutes"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1½ hours</option><option value="120">2 hours</option></select></label>
+    </div>
+    <button type="submit" class="primary">Add to my day</button>
+   </form>
+  </details>
+ </section>
+ <details id="upcoming" class="card planner-secondary"><summary>Upcoming and unfinished jobs <span id="upcoming-count"></span></summary><div id="upcoming-jobs"></div></details>
+ <details id="coverage" class="card planner-secondary"><summary>Connection details and other work</summary>
+  <div id="coverage-notes"></div>
+  <p class="muted">Routine AI production, monthly calendars and system diagnostics stay in their own sections, not in your personal day.</p>
+  <p><a href="/crm/agents/">View AI team</a> · <a href="/crm/content-plan/">View monthly content calendar</a> · <a href="/crm/business/">View business overview</a></p>
+ </details>
+</main>
+</body>
+</html>

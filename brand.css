@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+  --ewm-navy: #0B1F3B;
+  --ewm-navy-deep: #07172B;
+  --ewm-lime: #B6FF3B;
+  --ewm-lime-hover: #9CEB20;
+  --ewm-lime-active: #7BCB14;
+  --ewm-lime-ink: #315E00;
+  --ewm-sky: #00B7FF;
+  --ewm-sky-deep: #006C9B;
+  --ewm-pale-sky: #EAF6FF;
+  --ewm-white: #FFFFFF;
+  --ewm-paper: #F7FAFC;
+  --ewm-line: #C9D7E4;
+  --ewm-muted: #4B5E73;
+  --ewm-danger: #A12D35;
+  --ewm-success: #176448;
+  --ewm-font-ui: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --ewm-radius-card: 14px;
+  --ewm-focus: 3px solid var(--ewm-sky-deep);
+  /* Shared aliases used by the owner CRM and communications workspace. */
+  --ink: var(--ewm-navy);
+  --line: var(--ewm-line);
+  --green: var(--ewm-sky-deep);
+  --muted: var(--ewm-muted);
+  --paper: var(--ewm-paper);
+  --focus: var(--ewm-focus);
+}

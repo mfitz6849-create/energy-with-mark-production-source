@@ -1,0 +1,72 @@
+/* v19: Short home process and optional dedicated How It Works explanation. No CRM styles. */
+.ewm-public .ewm-process-compact{box-sizing:border-box;max-width:1400px;margin:30px auto 34px;padding:clamp(22px,3.2vw,37px);display:grid;grid-template-columns:1fr;gap:18px;border:1px solid #569f98;border-radius:19px;background:linear-gradient(115deg,#103a4e,#123b44)}
+.ewm-public .ewm-process-compact-heading h2{margin:4px 0 9px;font:850 clamp(27px,3vw,40px)/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;letter-spacing:-.035em}
+.ewm-public .ewm-process-compact-heading p:not(.eyebrow){font-size:16px;line-height:1.5;color:#dae9ea;max-width:790px;margin:0}
+.ewm-public .ewm-process-compact .eyebrow,.ewm-public .ewm-process-page .eyebrow{font-size:12px;letter-spacing:.13em;font-weight:850;color:#f2c46b;margin:0 0 10px}
+.ewm-public .ewm-process-compact-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0}
+.ewm-public .ewm-process-compact-steps li{min-width:0;display:flex;gap:13px;align-items:flex-start;background:#edf5f8;border:1px solid #c8dce4;border-radius:12px;padding:18px 15px;color:#16354a}
+.ewm-public .ewm-process-number{display:inline-grid;place-items:center;flex:0 0 37px;width:37px;height:37px;border-radius:10px;background:#e0efdf;color:#176644;font-size:16px;font-weight:900}
+.ewm-public .ewm-process-compact-steps strong{display:block;font-size:16px;line-height:1.35;margin-bottom:5px}
+.ewm-public .ewm-process-compact-steps small{display:block;font-size:13px;line-height:1.5;color:#435f70}
+.ewm-public .ewm-process-compact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ewm-public .ewm-process-compact-actions .button{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:12px 19px;text-decoration:none;border-radius:9px;background:#f3c46f;color:#102a3c;font-weight:850;font-size:15px}
+.ewm-public .ewm-process-compact-actions .button.secondary{background:#12334a;color:#f7faff;border:1px solid #f3c46f}
+.ewm-public .ewm-process-read-more{color:#dff4f3;font-weight:750;font-size:14px;text-underline-offset:5px;margin-left:auto}
+.ewm-public.ewm-process-page main{max-width:1460px;margin:0 auto;padding:0 22px 65px}
+.ewm-public .ewm-process-hero{display:grid;grid-template-columns:1.12fr .88fr;overflow:hidden;min-height:390px;margin:30px auto 45px;border-radius:22px;border:1px solid #5b9d9b;background:linear-gradient(115deg,#12374d,#15554f)}
+.ewm-public .ewm-process-hero-copy{padding:clamp(27px,4.2vw,60px);display:flex;align-items:flex-start;justify-content:center;flex-direction:column}
+.ewm-public .ewm-process-hero-copy h1{font:850 clamp(42px,4.4vw,64px)/1.08 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.052em;margin:8px 0 18px;color:#fff}
+.ewm-public .ewm-process-hero-copy h1 em{font-style:normal;color:#b7eb82}
+.ewm-public .ewm-process-hero-copy>p:not(.eyebrow){font-size:clamp(16px,1.6vw,20px);line-height:1.55;color:#e0eef0;max-width:660px}
+.ewm-public .ewm-process-hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin:19px 0 8px}
+.ewm-public .ewm-process-page .button,.ewm-public.ewm-process-page .button{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:12px 18px;border-radius:10px;background:#f3c46f;color:#152b3e;font-size:15px;font-weight:850;text-decoration:none}
+.ewm-public.ewm-process-page .button.secondary{background:#14374c;color:#fff;border:1px solid #f3c46f}
+.ewm-public .ewm-process-hero-copy .ewm-process-small{font-size:13px!important;color:#cae1e4!important}
+.ewm-public .ewm-process-portrait{display:flex;justify-content:center;align-items:flex-end;position:relative;min-height:390px;margin:0;background:radial-gradient(circle at 55% 32%,#64a5a175,transparent 70%),#0b2d3f}
+.ewm-public .ewm-process-portrait img{object-fit:contain;object-position:bottom;width:100%;height:390px;max-width:460px;filter:drop-shadow(0 10px 25px #00121aaa)}
+.ewm-public .ewm-process-portrait figcaption{position:absolute;left:18px;bottom:16px;right:18px;font-size:13px;font-weight:750;color:#f2f8fc;background:#0c2b3edc;border:1px solid #7eb3ac;border-radius:9px;padding:11px}
+.ewm-public .ewm-process-title{max-width:890px;margin:0 0 23px}
+.ewm-public .ewm-process-title h2{font:850 clamp(29px,3.2vw,43px)/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;letter-spacing:-.035em;margin:5px 0 12px}
+.ewm-public .ewm-process-title>p:not(.eyebrow){color:#d9e7ee;font-size:17px;line-height:1.55;margin:0}
+.ewm-public .ewm-process-three,.ewm-public .ewm-process-review,.ewm-public .ewm-process-properties{margin:37px auto 54px}
+.ewm-public .ewm-process-timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ewm-public .ewm-process-timeline li{display:flex;gap:15px;align-items:flex-start;background:#eff6f9;border:1px solid #cddfe7;color:#153a51;padding:24px 20px;border-radius:14px}
+.ewm-public .ewm-process-marker{display:grid;place-items:center;flex:0 0 41px;height:41px;background:#dcefe0;border-radius:12px;color:#226344;font-weight:900}
+.ewm-public .ewm-process-timeline h3{font-size:19px;margin:0 0 10px;color:#173951;line-height:1.3}
+.ewm-public .ewm-process-timeline p{font-size:15px;line-height:1.57;color:#465f70;margin:0 0 12px}
+.ewm-public .ewm-process-timeline a{font-size:14px;color:#12664d;font-weight:850;text-underline-offset:4px}
+.ewm-public .ewm-process-review-grid,.ewm-public .ewm-process-properties-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.ewm-public .ewm-process-review-card,.ewm-public .ewm-process-properties-grid>div{background:#f2f7f9;border:1px solid #d0dee5;border-radius:13px;padding:20px 18px;color:#153b52}
+.ewm-public .ewm-process-review-icon{display:grid;place-items:center;width:38px;height:38px;background:#d7ecde;border-radius:10px;color:#1f6243;font-weight:900;margin-bottom:12px}
+.ewm-public .ewm-process-review-card h3,.ewm-public .ewm-process-properties-grid h3{font-size:17px;line-height:1.35;margin:0 0 10px;color:#143c50}
+.ewm-public .ewm-process-review-card p,.ewm-public .ewm-process-properties-grid p{color:#456072;font-size:14px;line-height:1.6;margin:0}
+.ewm-public .ewm-process-review-example{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;padding:23px 25px;margin-top:18px;background:linear-gradient(120deg,#0e3851,#174c4b);border:1px solid #4d8e8a;border-radius:15px;align-items:center}
+.ewm-public .ewm-process-review-example h3{margin:5px 0 18px;color:#fff;font-size:24px;line-height:1.3}
+.ewm-public .ewm-process-review-example>p{color:#d8e9ed;line-height:1.65;font-size:15px}
+.ewm-public .ewm-process-progress-bars{display:grid;gap:12px}
+.ewm-public .ewm-process-progress-bars>div{display:grid;grid-template-columns:180px minmax(55px,1fr) 140px;gap:11px;align-items:center}
+.ewm-public .ewm-process-progress-bars span,.ewm-public .ewm-process-progress-bars small{color:#e0eff1;font-size:12px}
+.ewm-public .ewm-process-progress-bars b{height:12px;border-radius:20px;background:#284f61;overflow:hidden}
+.ewm-public .ewm-process-progress-bars i{display:block;height:100%;background:linear-gradient(90deg,#bee68b,#f4c76f);border-radius:20px}
+.ewm-public .ewm-process-note{margin:18px 0 0;color:#d3e7ed;font-size:15px;line-height:1.6}
+.ewm-public .ewm-process-decision{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;background:#143b4f;border:1px solid #528781;border-radius:18px;padding:clamp(24px,3.7vw,45px);margin:45px 0}
+.ewm-public .ewm-process-decision h2,.ewm-public .ewm-process-honest h2,.ewm-public .ewm-process-final h2{font:850 clamp(27px,3vw,39px)/1.18 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;margin:5px 0 14px;letter-spacing:-.03em}
+.ewm-public .ewm-process-decision p,.ewm-public .ewm-process-honest p,.ewm-public .ewm-process-final p{font-size:16px;line-height:1.65;color:#d7e6ed}
+.ewm-public .ewm-process-decision ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.ewm-public .ewm-process-decision li{background:#eef6f8;border:1px solid #cfe1e3;color:#244b5d;border-radius:10px;padding:14px 18px;display:grid;gap:6px}
+.ewm-public .ewm-process-decision li strong{color:#173d51;font-size:16px}
+.ewm-public .ewm-process-decision li span{font-size:14px;line-height:1.5}
+.ewm-public .ewm-process-honest{margin:44px 0;display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.ewm-public .ewm-process-fee,.ewm-public .ewm-process-faq{padding:clamp(23px,3vw,34px);background:#10364b;border:1px solid #4e828a;border-radius:17px}
+.ewm-public .ewm-process-faq h3{color:#fff;font-size:25px;margin:0 0 17px}
+.ewm-public .ewm-process-faq details{border-top:1px solid #64828a;padding:14px 0;color:#d9edf1}
+.ewm-public .ewm-process-faq summary{font-size:16px;font-weight:800;cursor:pointer;line-height:1.5}
+.ewm-public .ewm-process-faq details p{font-size:14px;line-height:1.65;margin:10px 0;color:#d8e7eb}
+.ewm-public .ewm-process-final{display:flex;align-items:center;justify-content:space-between;gap:30px;background:linear-gradient(110deg,#175752,#12405a);border:1px solid #6fa49c;border-radius:18px;padding:clamp(25px,3.6vw,45px);margin:46px 0 10px}
+.ewm-public .ewm-process-final>div:first-child{max-width:600px}
+.ewm-public .ewm-process-final-actions{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:260px}
+.ewm-public .ewm-process-final-actions>a:last-child{font-size:14px;text-align:center;font-weight:750;color:#e6f4f1;text-underline-offset:5px}
+.ewm-public .ewm-process-page a:focus-visible,.ewm-public .ewm-process-page summary:focus-visible,.ewm-public .ewm-process-compact a:focus-visible{outline:3px solid #e9c36b;outline-offset:4px}
+@media(max-width:1000px){.ewm-public .ewm-process-timeline{grid-template-columns:1fr}.ewm-public .ewm-process-review-grid,.ewm-public .ewm-process-properties-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ewm-public .ewm-process-progress-bars>div{grid-template-columns:150px 1fr}.ewm-public .ewm-process-progress-bars small{grid-column:2}}
+@media(max-width:800px){.ewm-public .ewm-process-compact-steps{grid-template-columns:1fr}.ewm-public .ewm-process-hero,.ewm-public .ewm-process-decision,.ewm-public .ewm-process-honest,.ewm-public .ewm-process-review-example{grid-template-columns:1fr}.ewm-public .ewm-process-portrait{min-height:270px}.ewm-public .ewm-process-portrait img{height:280px}.ewm-public .ewm-process-final{flex-direction:column;align-items:stretch}.ewm-public .ewm-process-read-more{margin-left:0}}
+@media(max-width:600px){.ewm-public .ewm-process-compact{margin:22px 12px 28px;padding:23px 18px}.ewm-public .ewm-process-compact-actions{flex-direction:column;align-items:stretch}.ewm-public .ewm-process-compact-actions .button{width:100%;font-size:14px}.ewm-public.ewm-process-page main{padding:0 12px 40px}.ewm-public .ewm-process-hero-copy{padding:26px 21px}.ewm-public .ewm-process-hero-copy h1{font-size:40px}.ewm-public .ewm-process-hero-actions{flex-direction:column;align-items:stretch;width:100%}.ewm-public .ewm-process-review-grid,.ewm-public .ewm-process-properties-grid{grid-template-columns:1fr}.ewm-public .ewm-process-timeline li{padding:20px 15px}.ewm-public .ewm-process-progress-bars>div{grid-template-columns:1fr}.ewm-public .ewm-process-progress-bars small{grid-column:1}.ewm-public .ewm-process-final-actions{min-width:0}}

@@ -1,0 +1,33 @@
+.proposals-main { max-width: 1040px; }
+.proposals-main > .today-panel { margin: 1.5rem 0; padding: clamp(1rem, 3vw, 1.5rem); }
+.proposals-main h2 { margin-top: 0; }
+.proposal-field, .proposal-form label { display: grid; gap: .4rem; font-weight: 650; }
+.proposal-field { max-width: 46rem; margin: 1rem 0; }
+.proposal-form { display: grid; gap: .9rem; max-width: 52rem; margin-top: 1rem; }
+.proposal-form input, .proposal-form select, .proposal-form textarea, .proposal-field select { width: 100%; min-height: 2.8rem; border: 1px solid #b9c8cc; border-radius: .55rem; padding: .65rem .75rem; font: inherit; background: #fff; color: #172f38; }
+.proposal-form textarea { min-height: 5.5rem; }
+.proposal-form button, #proposal-check { justify-self: start; border: 0; border-radius: .55rem; padding: .75rem 1rem; background: #147d75; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.proposal-form button:disabled, #proposal-check:disabled { opacity: .55; cursor: not-allowed; }
+.proposal-check-field { display: flex !important; align-items: center; gap: .65rem !important; }
+.proposal-check-field input { width: 1.15rem; min-height: auto; }
+.proposal-result { margin-top: 1rem; }
+.proposal-status { font-size: 1.2rem; }
+.proposal-status.ready_for_proposal { color: #17633d; }
+.proposal-status.needs_photos_or_evidence, .proposal-status.needs_installer_technical_review { color: #805200; }
+.proposal-evidence-list { display: grid; gap: .5rem; padding-left: 1.3rem; }
+.proposal-evidence-list li { padding: .35rem 0; }
+.proposal-evidence-list small { display: block; color: #50666c; }
+@media (min-width: 760px) { .proposal-form { grid-template-columns: 1fr 1fr; } .proposal-form label:nth-child(4), .proposal-form label:nth-child(5), .proposal-form label:nth-child(6), .proposal-form label:nth-child(7), .proposal-form label:nth-child(8), .proposal-form label:nth-child(9), .proposal-form button { grid-column: 1 / -1; } }
+
+.proposal-lifecycle-list { display: grid; gap: .8rem; padding-left: 1.3rem; }
+.proposal-lifecycle-list li { display: grid; gap: .3rem; padding: .8rem; border: 1px solid #d6e0df; border-radius: .6rem; background: #fff; overflow-wrap: anywhere; }
+.proposal-lifecycle-list small { color: #50666c; }
+.proposal-lifecycle-list a { justify-self: start; }
+#proposal-version-form button, #proposal-delivery-form button { grid-column: 1 / -1; }
+@media (max-width: 600px) { .proposal-lifecycle-list li { padding: .65rem; } }
+
+.project-milestone-list{display:grid;gap:.55rem;padding-left:1.2rem}
+.project-milestone-list li{padding:.55rem .7rem;border-bottom:1px solid #d6e0df;overflow-wrap:anywhere}
+.project-milestone-panel .proposal-form button{grid-column:1/-1}
+
+.proposal-preview-banner{border:1px solid #d6c48c;border-radius:.7rem;padding:.85rem 1rem;background:#fffae9;color:#665019;font-weight:700}

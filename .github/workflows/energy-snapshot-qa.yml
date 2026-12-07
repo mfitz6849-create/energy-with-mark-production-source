@@ -1,0 +1,38 @@
+name: Energy With Mark document quality checks
+
+on:
+  push:
+    branches: [clean-slate-pages]
+    paths:
+      - "assets/energy-snapshot-pdf.js"
+      - "calculator.js"
+      - "calculator/index.html"
+      - ".github/tests/calculator-energy-snapshot.test.mjs"
+      - ".github/tests/calculator-pdf-layout.test.mjs"
+      - ".github/workflows/energy-snapshot-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  customer-document-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check PDF and calculator browser-script syntax
+        run: |
+          node --check assets/energy-snapshot-pdf.js
+          node --check calculator.js
+      - name: Test three-page snapshot, missing-data advice and technical appendix layout
+        run: |
+          node --test .github/tests/calculator-energy-snapshot.test.mjs .github/tests/calculator-pdf-layout.test.mjs
+      - name: Explain scope
+        if: always()
+        run: |
+          echo "These are source and simulated PDF-layout checks."
+          echo "A live browser PDF download and visual inspection are still required before certifying Production."

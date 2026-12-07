@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#092b3d">
+<title>System health | Energy With Mark</title>
+<link rel="stylesheet" href="/crm/owner-simple.css?v=20261109-today1">
+<script type="module" src="/crm/business/operational-assurance.mjs?v=20261110-signed-in-route-check1"></script>
+<script type="module" src="/crm/shared/internal-transfer-status.mjs?v=20261101-file-register2"></script>
+<script type="module" src="/crm/system-health/email-readback.mjs?v=20261123-headers2"></script><link rel="stylesheet" href="/crm/shared/owner-ui.css?v=20261109-unified2">
+<script defer src="/crm/shared/owner-ui.js?v=20261109-unified1"></script>
+</head>
+<body><a href="#main" class="skip">Skip to system status</a>
+<header class="top"><strong>Energy With Mark</strong><nav class="main-links" aria-label="Main sections">
+<a href="/crm/today/">Today</a><a href="/crm/customers/">Customers</a><a href="/crm/content-plan/">Content</a>
+<a href="/crm/business/">My Business</a><details class="nav-more"><summary>More</summary><div>
+<a href="/crm/system-health/" aria-current="page">System health</a>
+<a href="/crm/agents/">AI team</a><a href="/crm/release/">System management</a>
+<a href="/crm/?view=details">Detailed CRM</a>
+</div></details></nav></header>
+<main id="main" style="max-width:970px">
+<p class="eyebrow">Technical records · only when needed</p>
+<h1>System health</h1>
+<p class="lead">Connection checks, file transfers and production health stay here, away from your daily planner and business performance overview.</p>
+<section class="card" id="ewm-operational-assurance">
+ <h2>Production system checks</h2>
+ <p id="ewm-assurance-status" role="status" class="muted">Checking saved technical results…</p>
+ <button type="button" id="ewm-assurance-refresh">Refresh system checks</button>
+ <button type="button" id="ewm-assurance-check-routes">Check 12 signed-in pages now</button>
+ <p id="ewm-assurance-route-progress" class="muted" role="status" aria-live="polite">Previously saved page checks appear below. Checking pages never submits business forms.</p>
+ <div id="ewm-assurance-advice" class="muted" aria-live="polite"></div>
+ <details><summary>Show detailed source checks</summary><div id="ewm-assurance-details"></div></details>
+ <p class="muted">Connection checks are not proof that customer or publishing tasks were completed.</p>
+</section>
+<section class="card" id="ewm-smtp-imap-readback">
+ <h2>Email system recovery</h2>
+ <p>Read-only Production Inbox and SMTP status, using your existing secure CRM sign-in. No emails are sent or scheduled by these controls.</p>
+ <p id="ewm-mail-readback-status" role="status">Checking Production mail records…</p>
+ <button type="button" id="ewm-mail-readback-refresh">Refresh email status</button>
+ <button type="button" id="ewm-mail-readback-copy" disabled>Copy report for ChatGPT</button>
+ <p class="muted" id="ewm-mail-readback-copy-status" role="status"></p>
+ <textarea id="ewm-mail-readback-copy-fallback" readonly hidden rows="10" aria-label="Select and copy the email system report"></textarea>
+ <details><summary>Show technical results</summary><div id="ewm-mail-readback-details"></div></details>
+ <p class="muted">This checks saved database records, not mailbox delivery. It does not enable prospect sending. The Worker release switches and exact remaining mailbox count cannot be independently verified from this page.</p>
+</section>
+<section class="card">
+ <h2>Private files received</h2>
+ <p data-ewm-private-transfer-status role="status">Checking received files…</p>
+ <p class="muted">Verified files remain private. A received file is not automatically approved, sent or published.</p>
+ <details><summary>Show file transfer records</summary>
+  <div data-ewm-private-transfer-register role="status">Checking verified receipts…</div>
+ </details>
+</section>
+<p><a class="btn" href="/crm/business/">Back to My Business</a></p>
+</main></body></html>

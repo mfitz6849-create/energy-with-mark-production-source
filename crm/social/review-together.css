@@ -1,0 +1,8 @@
+.ewm-review-together{border:1px solid var(--border,#d4dce1);border-radius:12px;padding:16px;margin:12px 0 20px;}
+.ewm-review-together-item{margin:12px 0;padding:14px;border:1px solid var(--border,#d4dce1);border-radius:10px;}
+.ewm-review-together-item h4{margin:0 0 6px;}
+.ewm-review-together-media video{display:block;width:min(100%,280px);max-height:400px;border-radius:8px;}
+.ewm-review-together-media img{display:block;width:min(100%,340px);max-height:380px;object-fit:contain;border-radius:8px;}
+.ewm-review-together-version{padding:12px 0;border-top:1px solid var(--border,#d4dce1);}
+.ewm-review-together button{min-height:48px;margin-right:8px;margin-top:10px;}
+.ewm-review-together details{margin:8px 0;}

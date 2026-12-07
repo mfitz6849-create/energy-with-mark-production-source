@@ -1,0 +1,37 @@
+/* Responsive form sizing for 320px layouts; prevent grid min-content widths from pushing controls off-screen. */
+.ewm-public main,
+.ewm-public .enquiry,
+.ewm-public .enquiry > *,
+.ewm-public .enquiry form,
+.ewm-public .ewm-assessment-enquiry,
+.ewm-public .ewm-assessment-enquiry > *,
+.ewm-public .ewm-assessment-enquiry form,
+.ewm-public #multi-site-fields,
+.ewm-public .detailed-form,
+.ewm-public .detailed-form > *,
+.ewm-public .detailed-form fieldset {
+  min-width: 0;
+  max-width: 100%;
+}
+.ewm-public form input:not([type="checkbox"]):not([type="radio"]),
+.ewm-public form select,
+.ewm-public form textarea,
+.ewm-public form button {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.ewm-public .enquiry form input:not([type="checkbox"]):not([type="radio"]),
+.ewm-public .enquiry form select,
+.ewm-public .enquiry form textarea,
+.ewm-public .ewm-assessment-enquiry form input:not([type="checkbox"]):not([type="radio"]),
+.ewm-public .ewm-assessment-enquiry form select,
+.ewm-public .ewm-assessment-enquiry form textarea,
+.ewm-public .detailed-form input:not([type="checkbox"]):not([type="radio"]),
+.ewm-public .detailed-form select,
+.ewm-public .detailed-form textarea {
+  width: 100%;
+}
+.ewm-public form button {
+  white-space: normal;
+}

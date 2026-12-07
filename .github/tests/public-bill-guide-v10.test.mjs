@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const read=async p=>readFile(new URL("../../"+p,import.meta.url),"utf8");
+test("bill guide gives useful visual information without fabricated savings or data collection",async()=>{
+ const [h,c,k,s,home,check]=await Promise.all(["learn/understand-your-bill/index.html","public-bill-guide-v10.css","learn/index.html","sitemap.xml","index.html","energy-check/index.html"].map(read));
+ assert.ok(h.includes('href="/public-bill-guide-v10.css?v=20261031-1"'));
+ assert.ok(h.includes('rel="canonical" href="https://energywithmark.com.au/learn/understand-your-bill/"'));
+ assert.ok(h.includes('"@type":"Article"'));
+ assert.ok(!/<form[ >]/.test(h));
+ for(const label of ["Daily supply charge","Electricity used","Your pricing plan","Solar export credit","Other items","Billing dates"])assert.ok(h.includes(label),"Missing bill label "+label);
+ for(const ref of ["https://www.energy.gov.au/business/energy-management-business/1-understand-your-energy-use","https://www.energy.gov.au/solar/financial-benefits-solar/electricity-pricing-plans-and-tariffs","https://www.energy.gov.au/solar/financial-benefits-solar/how-solar-pays-itself-and-batteries-reduce-bills"])assert.ok(h.includes('href="'+ref+'"'));
+ assert.ok(h.includes('href="/free-assessment/?request=assessment#enquire"')&&h.includes('href="/energy-check/"'));
+ assert.ok(h.includes("Once you have an enquiry reference"));
+ assert.ok(!h.includes("Residential Customer, Victoria")&&!h.includes("ABN 67 123 456 789"));
+ assert.ok(h.includes('ABN 40 893 359 837'));
+ assert.ok(k.includes('href="/learn/understand-your-bill/"'));
+ assert.ok(s.includes('https://energywithmark.com.au/learn/understand-your-bill/'));
+ assert.ok(c.includes('@media(max-width:600px)'));
+ const hubStyles=await read("public-premium-knowledge-v9.css");
+ assert.ok(hubStyles.includes(".ewm-public .ewm-k9-feature-guide{"),"Knowledge Hub feature must have CSS in the stylesheet loaded by /learn/");
+ assert.ok(hubStyles.includes(".ewm-public .ewm-k9-feature-graphic"));
+ assert.ok(hubStyles.includes("@media(max-width:600px){.ewm-public .ewm-k9-feature-guide{padding:21px}"));
+ assert.ok((await read("free-assessment/index.html")).includes('id="enquiry-form"')&&check.includes('id="quick-calculator"'));
+});

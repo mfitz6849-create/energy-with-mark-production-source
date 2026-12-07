@@ -1,0 +1,26 @@
+/* Public website v5: focused homepage and deeper, standalone About page. */
+.ewm-public .ewm-section-anchor{display:block;height:0;position:relative;top:-25px;visibility:hidden}
+.ewm-public .ewm-about-more{margin:16px 0 6px}.ewm-public .ewm-about-more a{font-weight:800}
+.ewm-public .ewm-about-main{max-width:1250px;margin:auto;padding:40px 26px 80px}
+.ewm-public .ewm-about-hero{display:grid;grid-template-columns:minmax(260px,.86fr) minmax(0,1.14fr);gap:40px;align-items:center;padding:25px 44px 25px 25px;background:linear-gradient(130deg,#0d344c,#123d46);border:1px solid #4b7a89;border-radius:23px}
+.ewm-public .ewm-about-portrait{background:radial-gradient(circle at 50% 26%,#72a497,#215a69 50%,#123347 85%);border-radius:18px;overflow:hidden;display:flex;align-items:end;justify-content:center;min-height:340px}
+.ewm-public .ewm-about-portrait img{width:100%;height:400px;object-fit:contain;object-position:bottom center}
+.ewm-public .ewm-about-lead .eyebrow{color:#f4c667}.ewm-public .ewm-about-lead h1{color:#fff;font-size:clamp(36px,4vw,57px);line-height:1.08;letter-spacing:-.04em;margin:9px 0 17px}
+.ewm-public .ewm-about-lead p:not(.eyebrow){font-size:17px;line-height:1.63;color:#d6e7ed}
+.ewm-public .ewm-about-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.ewm-public .ewm-about-actions .button{background:#f4c667;color:#18334b}
+.ewm-public .ewm-about-actions .button.secondary{color:#fff;border-color:#f4c667;background:#143b50}
+.ewm-public .ewm-about-actions>a:not(.button){font-size:16px;font-weight:800;color:#cef3e4}
+.ewm-public .ewm-about-main .ewm-service-answers{margin:35px 0;padding:55px 0}
+.ewm-public .ewm-about-transparency{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin:22px 0}
+.ewm-public .ewm-about-transparency>div{padding:30px;background:#eff6f9;color:#18334b;border-radius:19px}
+.ewm-public .ewm-about-transparency h2{color:#18334b;font-size:clamp(28px,3vw,40px);line-height:1.15;letter-spacing:-.03em;margin:9px 0 13px}
+.ewm-public .ewm-about-transparency p{color:#435b6e;font-size:16px;line-height:1.65}
+.ewm-public .ewm-about-transparency .eyebrow{color:#13745b}
+.ewm-public .ewm-about-steps{border:1px solid #b9ced9}.ewm-public .ewm-about-steps h3{font-size:23px;color:#18334b;margin:2px 0 14px}
+.ewm-public .ewm-about-steps ol{padding-left:23px;line-height:1.9;font-size:17px}
+.ewm-public .ewm-about-last-step{border:1px solid #4e8482;background:linear-gradient(115deg,#10394e,#174f4e);border-radius:19px;padding:32px;margin-top:28px}
+.ewm-public .ewm-about-last-step h2{color:#fff;font-size:clamp(28px,3vw,40px);margin:0 0 7px}
+.ewm-public .ewm-about-last-step p{color:#d4e7ee;font-size:17px}
+@media(max-width:850px){.ewm-public .ewm-about-hero,.ewm-public .ewm-about-transparency{grid-template-columns:1fr}.ewm-public .ewm-about-hero{padding:20px}.ewm-public .ewm-about-portrait{min-height:250px}.ewm-public .ewm-about-portrait img{height:320px}}
+@media(max-width:680px){.ewm-public .ewm-about-main{padding:18px 14px 60px}.ewm-public .ewm-about-lead h1{font-size:36px}.ewm-public .ewm-about-hero{gap:15px}.ewm-public .ewm-about-transparency>div{padding:24px}.ewm-public .ewm-about-last-step{padding:23px}}

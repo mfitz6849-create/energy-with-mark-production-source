@@ -1,0 +1,28 @@
+:root{--navy:#092b3d;--ink:#14324a;--muted:#53697b;--line:#d8e4eb;--green:#176a62;--sky:#eaf5f9;--paper:#f1f5f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:#155f83}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ca9825;outline-offset:3px}
+[hidden]{display:none!important}.skip{position:absolute;left:-9999px;top:8px;padding:9px;background:#fff;z-index:5}.skip:focus{left:10px}
+.top{background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px clamp(16px,4vw,54px)}
+.brand{font-weight:800;font-size:19px;color:var(--navy)}.back{text-decoration:none;font-weight:700;font-size:15px}.back:hover{text-decoration:underline}
+main{width:min(760px,calc(100% - 32px));margin:36px auto 60px;min-width:0}
+.intro{margin-bottom:18px}.eyebrow{font-size:12px;letter-spacing:.11em;font-weight:800;color:#336b7b;margin:0}.ref{font-weight:650;font-size:14px;color:var(--muted);margin:7px 0}
+.job{min-width:0;background:#fff;border:1px solid #d1e0e4;border-radius:18px;padding:clamp(20px,5vw,36px);box-shadow:0 10px 30px #172b3b0b}
+.stage-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#466377;font-size:13px;font-weight:700}
+h1{font-size:clamp(27px,4.6vw,40px);line-height:1.14;color:var(--navy);margin:17px 0 12px;letter-spacing:-.025em}
+.lead{font-size:18px;line-height:1.6;color:#36566a;margin:0 0 21px;max-width:65ch}
+#job-content{min-width:0}.step{padding:19px;background:#f4f8fa;border:1px solid var(--line);border-radius:12px;margin:18px 0}
+.step p{margin:0 0 11px}.step p:last-child{margin-bottom:0}.step strong{color:var(--navy)}
+.action{display:flex;flex-direction:column;gap:11px;margin-top:18px}.primary,.secondary{appearance:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:54px;border-radius:11px;padding:12px 18px;font:750 17px/1.35 system-ui,Arial,sans-serif;cursor:pointer;text-decoration:none}
+.primary{background:var(--green);color:#fff;border:2px solid var(--green)}.primary:hover{background:#0a553e;color:#fff}
+.primary:disabled{background:#cfddd7;border-color:#cfddd7;color:#4e6860;cursor:default}.secondary{background:#fff;color:#155b78;border:2px solid #a9c3d2}.secondary:hover{background:#f0f7f9}
+.status{padding:13px 15px;border-left:4px solid #6baf9c;background:#edf7f3;border-radius:5px;font-size:14px;margin:22px 0 0;color:#275c4b}
+.status.error{border-color:#b44a45;background:#fff0ef;color:#81302a}
+.status:empty{display:none}.footnote{color:var(--muted);font-size:13px;margin:17px 4px;line-height:1.65}
+.field{display:block;font-weight:750;font-size:15px;color:var(--ink);margin-top:18px}.field input,.field textarea{display:block;width:100%;max-width:100%;font:400 16px/1.5 system-ui,Arial,sans-serif;color:var(--navy);margin:7px 0 0;padding:14px;border:1px solid #9bb4c4;border-radius:10px;background:#fff}.field textarea{min-height:130px;resize:vertical}
+.field input[type=file]{padding:11px;background:#fff;max-width:100%;overflow-wrap:anywhere}
+.summary{border:1px solid var(--line);border-radius:11px;padding:14px;margin:14px 0}.summary>h2{font-size:17px;margin:0 0 9px}.summary dl{display:grid;gap:12px;margin:0}.summary dl>div{min-width:0}.summary dt{font-size:13px;color:var(--muted);font-weight:750}.summary dd{margin:3px 0 0;overflow-wrap:anywhere}
+.warning{background:#fff6e5;border-left:4px solid #c28b2c;padding:12px 15px;border-radius:6px;color:#664c21;font-size:14px;margin:14px 0}
+.proof{font-size:13px;color:#507286;overflow-wrap:anywhere}.help{font-size:14px;color:var(--muted)}.inline-link{font-weight:700;display:inline-block;margin:10px 0}.waiting{padding:15px;border:1px solid #bed7db;border-radius:11px;background:#f5fbfa}
+.revisions{margin:17px 0;border:1px solid var(--line);border-radius:11px;background:#f9fcfd;padding:13px}.revisions>summary{cursor:pointer;font-weight:750;color:#21566e}.revisions>.secondary{margin:14px 0;width:100%}
+@media(max-width:480px){main{width:calc(100% - 24px);margin:18px auto 40px}.top{padding:12px;gap:12px}.brand{font-size:15px}.back{font-size:14px}.job{padding:18px}h1{font-size:29px}.lead{font-size:16px}.primary,.secondary{width:100%;font-size:16px}.stage-line{font-size:12px}}
+\n/* EWM single-job theme is shared with Today; preserve protected completion controls. */\n@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}\n

@@ -1,0 +1,223 @@
+<!doctype html><html lang="en-AU">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#092b3d">
+<title>Customer record | Energy With Mark</title>
+<link rel="stylesheet" href="/crm/owner-simple.css?v=20261109-today1">
+<link rel="stylesheet" href="/crm/customers/simple-customers.css?v=20261109-owner1">
+<script type="module" src="/crm/customer/customer-record.mjs?v=20261110-relationships1"></script>
+<link rel="stylesheet" href="/crm/customer/customer-relationships.css?v=20261110-relationships1">
+<link rel="stylesheet" href="/crm/shared/owner-ui.css?v=20261109-unified2">
+<script defer src="/crm/shared/owner-ui.js?v=20261109-unified1"></script>
+</head><body><a class="skip" href="#main">Skip to customer record</a>
+<header class="top"><strong>Energy With Mark</strong><nav class="main-links" aria-label="Main sections">
+<a href="/crm/today/">Today</a><a href="/crm/customers/" aria-current="page">Customers</a>
+<a href="/crm/content-plan/">Content</a><a href="/crm/business/">My Business</a>
+<details class="nav-more"><summary>More</summary><div><a href="/crm/customers/">Customer connections</a>
+<a href="/crm/communications/">Messages</a><a href="/crm/customers/guide/">Assessment guide</a></div></details>
+</nav></header>
+<main id="main" class="ewm-customers">
+ <a href="/crm/customers/" class="customer-back">← Back to Customers</a>
+ <p class="eyebrow">Your private customer record</p><h1 id="record-title">New customer</h1>
+ <p id="record-status" role="status" aria-live="polite" class="customer-status-text">Enter the details you know. You can add more later.</p>
+ <div id="record-new">
+  <form id="new-customer-form" class="customer-intake">
+   <section class="card"><h2>1. Who are they?</h2>
+    <div class="customer-fields">
+     <label>Customer or business name <span class="required">*</span>
+      <input name="name" autocomplete="organization" maxlength="160" required placeholder="Name or business"></label>
+     <label>Customer type<select name="customer_type">
+      <option value="unknown">Not sure yet</option><option value="individual">Individual</option>
+      <option value="household">Household</option><option value="business">Business</option>
+      <option value="farm">Farm</option><option value="community">Community group</option>
+      <option value="partner">Partner</option></select></label>
+     <label>Contact person's name <input name="contact_name" maxlength="160" autocomplete="name" placeholder="If different from business name"></label>
+     <label>Phone number <input name="phone" maxlength="60" autocomplete="tel" inputmode="tel" placeholder="Optional if you don't know yet"></label>
+     <label>Email address <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="Optional if you don't know yet"></label>
+    </div>
+   </section>
+   <section class="card"><h2>2. Property or address</h2>
+    <div class="customer-fields">
+     <label class="wide">Street address <input name="address" autocomplete="street-address" maxlength="220"></label>
+     <label>Suburb or town <input name="suburb" maxlength="120" autocomplete="address-level2"></label>
+     <label>State or territory<select name="state"><option value="">Not known yet</option>
+      <option value="VIC">VIC</option><option value="NSW">NSW</option><option value="QLD">QLD</option><option value="ACT">ACT</option>
+      <option value="SA">SA</option><option value="WA">WA</option><option value="TAS">TAS</option><option value="NT">NT</option></select></label>
+     <label>Postcode <input name="postcode" inputmode="numeric" maxlength="4" pattern="[0-9]{4}"></label>
+    </div>
+   </section>
+   <section class="card"><h2>3. What are they interested in?</h2>
+    <p class="muted">Choose any that apply. These match the types of requests on your website.</p>
+    <div class="customer-interest-grid">
+     <label><input type="checkbox" name="interests" value="solar"> Solar panels</label>
+     <label><input type="checkbox" name="interests" value="battery"> Home or business battery</label>
+     <label><input type="checkbox" name="interests" value="solar_battery"> Solar and battery</label>
+     <label><input type="checkbox" name="interests" value="energy_assessment"> Free energy assessment</label>
+     <label><input type="checkbox" name="interests" value="bill_review"> Electricity bill review</label>
+     <label><input type="checkbox" name="interests" value="commercial_solar"> Business or farm solar</label>
+     <label><input type="checkbox" name="interests" value="roofreturn"> Landlord / RoofReturn</label>
+     <label><input type="checkbox" name="interests" value="ev_charging"> EV charging</label>
+     <label><input type="checkbox" name="interests" value="hot_water"> Electric hot water</label>
+     <label><input type="checkbox" name="interests" value="other"> Something else</label>
+    </div>
+    <label>Other interest (optional)<input name="other_interest" maxlength="160" placeholder="Describe any other request"></label>
+   </section>
+   <section class="card"><h2>4. How did you meet them?</h2>
+    <label>Where did this contact come from?<select name="source">
+     <option value="in_person">Met in person</option><option value="incoming_call">They called me</option>
+     <option value="sms">They sent me a text</option><option value="unmonitored_email">Email outside the system</option>
+     <option value="referral">Introduced by someone</option><option value="other">Other</option>
+    </select></label>
+    <label>Short description or notes <textarea name="notes" rows="4" maxlength="2000" placeholder="What did they tell you? What matters to them?"></textarea></label>
+    <p class="muted">Saving their details does not automatically give permission to send marketing emails or texts.</p>
+   </section>
+   <section class="card customer-save">
+    <button type="submit" class="primary" id="save-customer">Save customer</button>
+    <a href="/crm/customers/" class="customer-back">Cancel</a>
+    <p id="save-result" role="status" aria-live="polite"></p>
+    <div id="possible-duplicates" hidden></div>
+   </section>
+  </form>
+ </div>
+ <div id="record-existing" hidden>
+  <section class="card customer-lifecycle-panel" aria-labelledby="customer-lifecycle-heading">
+   <h2 id="customer-lifecycle-heading">Customer status</h2>
+   <p id="customer-lifecycle-current" class="customer-lifecycle-status" role="status" aria-live="polite">Checking status…</p>
+   <p id="customer-lifecycle-next" class="muted"></p>
+   <button type="button" class="btn" id="customer-lifecycle-toggle" hidden>Close or pause customer</button>
+   <button type="button" class="btn primary" id="customer-reopen" hidden>Reopen customer</button>
+   <form id="customer-lifecycle-form" hidden>
+    <fieldset class="customer-lifecycle-options">
+     <legend>Why are you closing or pausing this customer?</legend>
+     <label><input type="radio" name="reason" value="follow_up_later" checked> Interested — contact again later</label>
+     <label><input type="radio" name="reason" value="not_ready_no_date"> Not ready — no date agreed</label>
+     <label><input type="radio" name="reason" value="not_interested"> Not interested</label>
+     <label><input type="radio" name="reason" value="other_provider"> Chose another provider</label>
+     <label><input type="radio" name="reason" value="completed"> Work completed</label>
+     <label><input type="radio" name="reason" value="unsuitable"> Not suitable</label>
+     <label><input type="radio" name="reason" value="do_not_contact"> Asked not to be contacted again</label>
+     <label><input type="radio" name="reason" value="other"> Other reason</label>
+    </fieldset>
+    <div id="customer-followup-date-row">
+     <label>Agreed follow-up date <input type="date" id="customer-followup-date" name="followup_day" required></label>
+     <p class="muted">Choose the date agreed with the customer. If it falls on a weekend, the job appears on the next workday. No message will be sent automatically.</p>
+    </div>
+    <label>Short explanation or conversation note
+     <textarea id="customer-lifecycle-note" name="note" maxlength="1000" rows="3" placeholder="Example: Asked me to call in three months about solar."></textarea>
+    </label>
+    <div class="customer-lifecycle-actions">
+     <button type="submit" class="primary" id="customer-lifecycle-save">Save decision</button>
+     <button type="button" id="customer-lifecycle-cancel">Cancel</button>
+    </div>
+    <p id="customer-lifecycle-result" role="status" aria-live="polite"></p>
+   </form>
+   <p class="muted customer-lifecycle-disclaimer">Closing never deletes their records. Reopening does not override a contact restriction.</p>
+  </section>
+  <section class="card"><h2>Contact and property details</h2><div id="customer-profile"></div></section>
+  <section class="card customer-relationships-panel" id="customer-relationships" aria-labelledby="customer-relationships-heading">
+    <p class="eyebrow">CONNECTED CUSTOMER INFORMATION</p>
+    <h2 id="customer-relationships-heading">People, properties and projects</h2>
+    <p class="muted">Verified links are shown below. New details are checked for an existing match, and uncertain information is saved without creating duplicate customers or granting contact permission.</p>
+    <div id="customer-relationship-overview">
+      <div id="customer-relationship-contacts"></div>
+      <div id="customer-relationship-properties"></div>
+      <div id="customer-relationship-opportunities"></div>
+      <div id="customer-relationship-pending"></div>
+      <div class="customer-rel-actions" id="customer-rel-actions">
+        <button type="button" data-customer-relation="contact">Add contact</button>
+        <button type="button" data-customer-relation="property">Add property</button>
+        <button type="button" data-customer-relation="project">New project</button>
+        <button type="button" data-customer-relation="edit">Edit customer details</button>
+        <details class="customer-rel-specialist"><summary>Correct an existing relationship</summary>
+          <button type="button" data-customer-relation="link-contact">Link existing contact</button>
+          <button type="button" data-customer-relation="link-property">Link existing property</button>
+          <button type="button" data-customer-relation="unlink-contact">Correct contact link</button>
+          <button type="button" data-customer-relation="unlink-property">Correct property link</button>
+          <button type="button" id="customer-rel-history">View relationship history</button>
+        </details>
+      </div>
+    </div>
+    <div id="customer-rel-job" class="customer-rel-job" hidden>
+      <button type="button" id="customer-rel-back" class="customer-rel-back">Back to customer</button>
+      <h3 id="customer-rel-job-title">Update customer relationship</h3>
+      <p id="customer-rel-job-description" class="muted"></p>
+      <form id="customer-rel-contact-form" data-customer-rel-form="contact" hidden>
+        <label>Contact's name <input name="name" required maxlength="160" placeholder="Person's actual name"></label>
+        <label>Email (if known) <input name="email" type="email" maxlength="254" placeholder="No invented addresses"></label>
+        <label>Phone (optional) <input name="phone" type="tel" maxlength="60"></label>
+        <label>Role <select name="role"><option value="other">Other contact</option><option value="primary_contact">Primary contact</option><option value="decision_maker">Decision-maker</option><option value="site_contact">Site contact</option><option value="billing_contact">Accounts / billing</option></select></label>
+        <button class="primary" type="submit">Save contact details</button>
+      </form>
+      <form id="customer-rel-property-form" data-customer-rel-form="property" hidden>
+        <label>Property or site name (optional) <input name="property_name" maxlength="160"></label>
+        <label>Street address <input name="address_line" required maxlength="220"></label>
+        <label>Suburb or town <input name="suburb" required maxlength="120"></label>
+        <label>State <select name="state" required><option value="">Choose state</option><option>VIC</option><option>NSW</option><option>QLD</option><option>ACT</option><option>SA</option><option>WA</option><option>TAS</option><option>NT</option></select></label>
+        <label>Postcode <input name="postcode" required pattern="[0-9]{4}" inputmode="numeric" maxlength="4"></label>
+        <label>Relationship <select name="relationship"><option value="service_location">Service location</option><option value="owner">Owned</option><option value="tenant">Tenant</option><option value="managed_site">Managed property</option><option value="other">Other</option></select></label>
+        <button class="primary" type="submit">Save property details</button>
+      </form>
+      <form id="customer-rel-project-form" data-customer-rel-form="project" hidden>
+        <label>What has this customer asked for? <input name="interest" required maxlength="160" placeholder="For example: solar for the second property"></label>
+        <label>Property (optional) <select id="customer-rel-project-property" name="property_id"><option value="">Not selected</option></select></label>
+        <label>Your next action <input name="next_action" required maxlength="200" placeholder="For example: check the new electricity bill"></label>
+        <button class="primary" type="submit">Save new project for review</button>
+      </form>
+      <form id="customer-rel-edit-form" data-customer-rel-form="edit" hidden>
+        <label>Customer or business name <input name="display_name" required maxlength="160"></label>
+        <label>Customer type <select name="customer_type"><option value="unknown">Not yet known</option><option value="individual">Individual</option><option value="household">Household</option><option value="business">Business</option><option value="farm">Farm</option><option value="community">Community group</option><option value="partner">Partner</option></select></label>
+        <button class="primary" type="submit">Save customer details</button>
+      </form>
+      <form id="customer-rel-link-contact-form" data-customer-rel-form="link-contact" hidden>
+        <label>Search existing contacts <input type="search" id="customer-rel-search-contact" placeholder="Enter name or email" maxlength="120"></label>
+        <button type="button" id="customer-rel-find-contact">Find contact</button>
+        <label>Verified existing contact <select id="customer-rel-existing-contact" name="person_id" required><option value="">Choose existing person</option></select></label>
+        <label>Relationship role <select name="role"><option value="other">Other contact</option><option value="primary_contact">Primary contact</option><option value="decision_maker">Decision-maker</option><option value="site_contact">Site contact</option><option value="billing_contact">Accounts / billing</option></select></label>
+        <label><input type="checkbox" name="is_primary"> Make primary contact (only if confirmed)</label>
+        <button class="primary" type="submit">Link this existing person</button>
+      </form>
+      <form id="customer-rel-link-property-form" data-customer-rel-form="link-property" hidden>
+        <label>Search existing properties <input type="search" id="customer-rel-search-property" placeholder="Street, town or property" maxlength="120"></label>
+        <button type="button" id="customer-rel-find-property">Find property</button>
+        <label>Existing property <select id="customer-rel-existing-property" name="property_id" required><option value="">Choose existing property</option></select></label>
+        <label>Property relationship <select name="relationship"><option value="service_location">Service location</option><option value="owner">Owner</option><option value="tenant">Tenant</option><option value="managed_site">Managed site</option><option value="other">Other</option></select></label>
+        <label><input type="checkbox" name="is_primary"> Set primary service location (only if confirmed)</label>
+        <button class="primary" type="submit">Link this existing property</button>
+      </form>
+      <form id="customer-rel-unlink-contact-form" data-customer-rel-form="unlink-contact" hidden>
+        <label>Contact incorrectly linked to this customer <select id="customer-rel-unlink-contact" name="person_id" required><option value="">Choose existing linked contact</option></select></label>
+        <label><input type="checkbox" name="confirmed" required> I have checked this is the wrong relationship and understand that linked projects cannot be disconnected here.</label>
+        <button type="submit" class="primary">Remove incorrect contact link</button>
+      </form>
+      <form id="customer-rel-unlink-property-form" data-customer-rel-form="unlink-property" hidden>
+        <label>Property incorrectly linked to this customer <select id="customer-rel-unlink-property" name="property_id" required><option value="">Choose linked property</option></select></label>
+        <label><input type="checkbox" name="confirmed" required> I have checked this is the wrong relationship and understand that the property record and project history will not be deleted.</label>
+        <button type="submit" class="primary">Remove incorrect property link</button>
+      </form>
+      <p id="customer-rel-result" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <section class="card"><h2>Record what happened</h2>
+   <form id="contact-form" class="customer-intake">
+    <label>What happened?<select name="kind">
+     <option value="incoming_call">They called me</option><option value="outgoing_call">I called them</option>
+     <option value="incoming_sms">I received a text message</option><option value="outgoing_sms">I sent a text myself</option>
+     <option value="incoming_email">Email received outside the system</option>
+     <option value="meeting">Meeting or visit</option><option value="bill_received_elsewhere">Bill received outside the system</option>
+     <option value="note">General note</option><option value="other">Other</option>
+    </select></label>
+    <label>Short note <textarea name="note" rows="3" maxlength="2000" required placeholder="What was discussed or received?"></textarea></label>
+    <button type="submit" class="primary" id="save-contact">Save to customer history</button>
+    <p id="contact-result" role="status" aria-live="polite"></p>
+   </form>
+  </section>
+  <section class="card" id="customer-history-card"><h2>Customer history and relationship changes</h2><div id="customer-history"></div></section>
+  <section class="card"><h2>Saved OpenSolar proposals</h2><p class="muted">Each completed proposal PDF and its private customer-linked record is available here.</p><div id="customer-proposals"></div></section>
+  <section class="card"><h2>Additional customer work</h2>
+   <p class="muted">Your original assessment, proposals and consent-aware bill tools remain available where this customer has a linked enquiry.</p>
+   <div class="customer-additional">
+    <a href="/crm/customers/guide/" id="assessment-link">Assessment history</a>
+    <a href="/crm/communications/" id="messages-link">Business messages</a>
+   </div>
+  </section>
+ </div>
+</main></body></html>

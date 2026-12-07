@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="robots" content="noindex,nofollow">
+ <meta name="referrer" content="same-origin">
+ <title>Business Performance | Energy With Mark</title>
+ <link rel="icon" href="/assets/brand/favicon.ico">
+ <link rel="stylesheet" href="/brand.css">
+ <link rel="stylesheet" href="/site.css">
+ <link rel="stylesheet" href="/crm.css">
+ <link rel="stylesheet" href="/crm/performance/performance.css?v=20261030-perf1">
+ <script type="module" src="/crm/performance/performance.mjs?v=20261030-perf1"></script>
+<link rel="stylesheet" href="/crm/owner-simple.css?v=20261109-today1">
+<link rel="stylesheet" href="/crm/shared/owner-ui.css?v=20261109-unified2">
+<script defer src="/crm/shared/owner-ui.js?v=20261109-unified1"></script>
+</head>
+<body>
+ <a class="skip-link" href="#main">Skip to business performance</a>
+ <header class="topbar">
+  <a class="brand" href="/crm/" aria-label="Energy With Mark My Business Today"><img src="/assets/brand/ewm-lockup-horizontal.svg" alt="Energy With Mark" width="288" height="59"></a>
+  <nav aria-label="Business navigation">
+   <a href="/crm/">My Business Today</a>
+   <a href="/crm/customers/">Customers</a>
+   <a href="/crm/acquisition/">Find Customers</a>
+   <a href="/crm/social/">Marketing</a>
+   <a href="/crm/performance/" aria-current="page">Business Performance</a>
+  </nav>
+ </header>
+ <main id="main" class="crm-main perf-main">
+  <p class="eyebrow">ENERGY WITH MARK · OWNER ONLY</p>
+  <div class="perf-top">
+   <div>
+    <h1>Business Performance</h1>
+    <p class="perf-intro">See progress, customer needs, and results across Australia, including regional and remote locations. Review recorded commissions and the next improvement priorities.</p>
+   </div>
+   <button id="perf-refresh" type="button" class="perf-button">Refresh my business results</button>
+  </div>
+  <p id="perf-status" class="perf-hint" role="status" aria-live="polite">Checking your saved business records…</p>
+  <div id="perf-warnings" class="perf-warnings" role="status" aria-live="polite"></div>
+  <section class="perf-card" aria-labelledby="perf-snapshot-title">
+   <h2 id="perf-snapshot-title">Your business at a glance</h2>
+   <div id="perf-metrics" class="perf-metrics" aria-live="polite"><p class="perf-hint">Loading recorded activity…</p></div>
+   <p class="perf-hint">Counts represent saved CRM records. If a source is unavailable, its value is shown as Not verified—not zero.</p>
+  </section>
+  <section class="perf-card" aria-labelledby="perf-action-title">
+   <h2 id="perf-action-title">What I recommend you do</h2>
+   <p class="perf-intro">The Business Manager prioritises urgent customer matters and real sales opportunities. Choose an action for complete instructions.</p>
+   <div id="perf-actions" aria-live="polite"></div>
+  </section>
+  <section id="perf-brief" class="perf-card perf-brief" hidden aria-label="Exact instructions for selected business improvement"></section>
+  <div class="perf-grid">
+   <section class="perf-card" aria-labelledby="perf-enquiry-title">
+    <h2 id="perf-enquiry-title">Are we attracting more enquiries?</h2>
+    <p class="perf-hint">New customer enquiries recorded over four consecutive 7-day Melbourne periods.</p>
+    <div id="perf-enquiry-chart" class="perf-bars" role="group" aria-label="Weekly new enquiries"></div>
+    <p id="perf-trend" class="perf-trend"></p>
+   </section>
+   <section class="perf-card" aria-labelledby="perf-project-title">
+    <h2 id="perf-project-title">How are projects progressing?</h2>
+    <p class="perf-hint">Exact recorded OpenSolar versions, across all dates. These are separate activity counts, not a true conversion funnel.</p>
+    <div id="perf-project-chart" class="perf-bars" role="group" aria-label="Recorded proposal and installation milestones"></div>
+    <p class="perf-hint">A customer can have more than one proposal version. Acceptance and completion figures depend on the real source milestones.</p>
+   </section>
+  </div>
+  <section class="perf-card" aria-labelledby="perf-income-title">
+   <h2 id="perf-income-title">What commission have we recorded?</h2>
+   <p id="perf-income-status" class="perf-hint">Checking owner-recorded commission information…</p>
+   <div id="perf-income-cards" class="perf-finance" aria-live="polite"></div>
+   <p class="perf-hint">Important: A CRM record marked Received does not independently verify a bank deposit. Class A payment evidence, invoices and actual receipts must be reconciled separately. No amount here is a bank-certified total.</p>
+  </section>
+  <details class="perf-details">
+   <summary>Where the figures come from and how to read them</summary>
+   <p id="perf-sources">The dashboard uses only owner-authorised CRM readbacks. It cannot change customer records, send emails or record payments.</p>
+   <p>Recorded proposal sends, accepted versions and completed installations may belong to different groups or dates. Comparing these totals does not establish a conversion percentage. A recorded customer or source action is not independent proof that a provider completed it.</p>
+   <p>Commission figures use the latest status for each exact proposal version, avoiding duplicate status updates. Missing source records or amounts remain unverified. If too many records are returned, income totals are withheld rather than shown incompletely.</p>
+  </details>
+  <p class="perf-footer-note">All actions are recommendations only. Use the original guided customer and project forms to record genuine decisions or actual completed work.</p>
+ </main>
+ <footer class="footer"><a href="/privacy">Privacy</a><span>Private owner-only business performance records.</span></footer>
+</body>
+</html>

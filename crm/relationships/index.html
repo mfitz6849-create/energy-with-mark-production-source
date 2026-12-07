@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Customer records | Energy With Mark</title>
+<noscript><meta http-equiv="refresh" content="0;url=/crm/customers/"></noscript>
+<script>
+(function(){
+ const u=new URL(location.href),id=u.searchParams.get("customer_id")||u.searchParams.get("id");
+ const safe=typeof id==="string"&&/^(?:customer:)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+ location.replace(safe?"/crm/customer/?id="+encodeURIComponent(id)+"#customer-relationships":"/crm/customers/");
+})();
+</script></head>
+<body><main><h1>Customer relationships are now part of Customers</h1>
+<p>All existing relationship records and functions are preserved inside the selected customer record.</p>
+<p><a href="/crm/customers/">Open Customers</a></p></main></body></html>

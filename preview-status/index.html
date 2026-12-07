@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Preview Readiness | Energy With Mark</title>
+  <link rel="stylesheet" href="/preview-status/style.css">
+  <script type="module" src="/preview-status/ui.mjs"></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Energy With Mark · Development Preview</p>
+    <h1>Is this test system ready?</h1>
+    <p>This page checks whether the consolidated application's <strong>Preview database</strong> has been verified and its migrations are complete. It cannot access or display customer records.</p>
+    <section aria-label="Current readiness">
+      <h2>Database readiness</h2>
+      <p id="readiness-status" role="status" aria-live="polite">Checking this environment…</p>
+      <p id="readiness-explanation">No result recorded yet.</p>
+      <p id="readiness-next">No action is being taken.</p>
+      <dl>
+        <div><dt>Source migrations expected</dt><dd id="expected">Not checked</dd></div>
+        <div><dt>Preview migrations recorded</dt><dd id="applied">Not checked</dd></div>
+        <div><dt>API response</dt><dd id="http-status">Not checked</dd></div>
+      </dl>
+      <button id="recheck" type="button">Check again</button>
+      <p class="small"><a href="/api/preview-readiness">Read-only diagnostic response</a></p>
+    </section>
+    <p class="footnote">A successful Cloudflare build is not proof that customer workflows operate. Even a ready database must undergo separate owner login, enquiry, assessment, proposal and follow-up testing. No production services, customer emails or calendar events are touched by this check.</p>
+  </main>
+</body>
+</html>

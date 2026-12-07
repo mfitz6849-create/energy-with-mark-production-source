@@ -1,0 +1,13 @@
+# Customers v16 — verified bill facts and explicit annual figure transfer
+
+31 October 2026 — Expert-led continuation of the owner's request to reduce manual assessment preparation while preventing unsupported calculator estimates from becoming checked facts.
+
+The owner-only Customers view now displays exact owner-reviewed bill fields already linked to the current stored original bill by SHA-256 source hash (the existing /api/crm/assessment-brief GET). It groups source fields by matching document fingerprint, uses a fixed allowlist of retailer, billing period, billed days, bill amount, billed kWh, applicable tariffs/demand and exports, and renders as textContent. It labels this as an individual owner source review, not an independently audited complete annual model.
+
+For EXACTLY one stored source document and one matching owner-reviewed source, if and only if billed_days is 365 or 366 and total_amount_due is in the normalized recorded $/AUD format, the panel offers a user-initiated Copy checked annual figures action. It does not execute until the owner personally confirms on-screen that the reviewed period belongs to this property, represents a complete year, and excludes unrelated old balances/credits. Only annual_bill_aud and, if available, billed kWh are copied to the browser form; the owner must still supply assumptions, solar/battery options, savings/cost bands, evidence and qualified recommendation, and tick final owner confirmation. No automatic annualisation of 90/91-day or multiple source bills, no calculated savings or rebates, no client account identifiers.
+
+New source guard: on customer selection, page refresh or any new evidence fetch, stale candidate and checked report state are cleared. At transfer, the exact enquiry ID, read-only evidence eligibility, source SHA-256 and bill amount are rechecked before modifying the local browser form. No customer record change, new endpoint/database, report approval, email, external AI or scheduled Worker Production code.
+
+Source regression test protects unmerged multi-bill cases, short billing periods, absent dates/amounts, bad source hashes, suspicious fields, explicit owner action and conservation of original permissions. Source-level synthetic runtime smoke is not a real customer flow. Future enhancement can use a full 12-month series ONLY with verified meter/site mapping, contiguous billing dates and an owner-approved calculation policy—not currently implemented.
+
+After source commit, check Cloudflare Pages release and the owner-only real customer UI. A successful build does not establish the annual transfer was actually used for a real authorised customer, nor that the internal draft passed human review.

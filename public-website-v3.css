@@ -1,0 +1,70 @@
+/* Public website v3: scopes to public pages; preserves CRM and enquiry logic. */
+.ewm-public .topbar{min-height:84px;padding:17px clamp(19px,4vw,64px)}
+.ewm-public .topbar .brand img{width:clamp(175px,18vw,244px)}
+.ewm-public .topbar nav{flex-wrap:wrap;gap:clamp(11px,1.7vw,25px)}
+.ewm-public .topbar nav a{font-size:clamp(13px,1.05vw,15px)}
+.ewm-public .hero.hero-premium{max-width:1250px;min-height:490px;margin:36px auto 46px}
+.ewm-public .hero.hero-premium .hero-copy{padding:clamp(25px,4vw,60px)}
+.ewm-public .hero.hero-premium h1{font-size:clamp(38px,4.55vw,64px);line-height:1.08}
+.ewm-public .hero.hero-premium .intro{font-size:clamp(17px,1.55vw,21px);line-height:1.6}
+.ewm-public .visual-audiences,.ewm-public .calculator,.ewm-public .visual-process{max-width:1250px}
+.ewm-public .visual-audience-copy p{font-size:15px;line-height:1.55}
+.ewm-public .ewm-value-section,.ewm-public .ewm-service-answers,.ewm-public .ewm-faq-section{max-width:1250px;padding:62px 26px;margin:32px auto}
+.ewm-public .ewm-v3-intro{max-width:870px;margin:0 0 28px}
+.ewm-public .ewm-v3-intro .eyebrow{color:#f5c76b}
+.ewm-public .ewm-v3-intro h2{font-size:clamp(30px,3.6vw,48px);color:#fff;line-height:1.12;letter-spacing:-.04em;margin:8px 0 14px}
+.ewm-public .ewm-v3-intro>p:not(.eyebrow){color:#cfdfeb;font-size:18px;line-height:1.65}
+.ewm-public .ewm-v3-value-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px}
+.ewm-public .ewm-report-preview,.ewm-public .ewm-v3-value-copy{padding:clamp(25px,3vw,39px);border-radius:22px}
+.ewm-public .ewm-report-preview{color:#173249;background:#f2f7fa;border:1px solid #b9cfdc}
+.ewm-public .ewm-report-heading{display:grid;border-bottom:2px solid #c6d9e2;padding-bottom:17px}
+.ewm-public .ewm-report-heading span{font-size:12px;color:#0c765d;font-weight:800;letter-spacing:.12em}
+.ewm-public .ewm-report-heading strong{font-size:28px}
+.ewm-public .ewm-report-factors{display:grid;gap:12px;margin-top:19px}
+.ewm-public .ewm-report-factors>div{display:grid;grid-template-columns:43px 1fr;gap:3px 13px;border:1px solid #dae5eb;border-radius:12px;background:#fff;padding:15px}
+.ewm-public .ewm-report-factors span{grid-row:span 2;align-self:center;font-weight:800;font-size:22px;color:#15795f}
+.ewm-public .ewm-report-factors strong{font-size:17px;line-height:1.3}
+.ewm-public .ewm-report-factors small{color:#4b6274;font-size:14px}
+.ewm-public .ewm-preview-note{font-size:12px;color:#526a78;line-height:1.5}
+.ewm-public .ewm-v3-value-copy{background:linear-gradient(135deg,#0e334b,#174c50);border:1px solid #4b8583;display:flex;flex-direction:column;align-items:start;justify-content:center}
+.ewm-public .ewm-v3-value-copy h3{font-size:clamp(27px,2.7vw,37px);color:#fff;line-height:1.2;margin:0 0 15px}
+.ewm-public .ewm-v3-value-copy p{font-size:17px;color:#d8e9ed;line-height:1.65}
+.ewm-public .ewm-options-chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 24px}
+.ewm-public .ewm-options-chips span{background:#17475a;color:#e5f7eb;border:1px solid #91b8a8;border-radius:20px;padding:7px 11px;font-size:13px;font-weight:750}
+.ewm-public .ewm-v3-value-copy .button{background:#f5c76b;color:#102a40}
+.ewm-public .ewm-six-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ewm-public .ewm-six-grid article{background:#f1f7fa;border:1px solid #c1d3dd;padding:26px;border-radius:19px;color:#173249}
+.ewm-public .ewm-six-grid article>span{font-size:12px;font-weight:850;color:#0b7b5b;letter-spacing:.1em}
+.ewm-public .ewm-six-grid h3{font-size:21px;line-height:1.3;margin:12px 0}
+.ewm-public .ewm-six-grid p{color:#485f72;font-size:16px;line-height:1.65;margin:0}
+.ewm-public .ewm-faq-section{padding-top:8px}
+.ewm-public .ewm-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ewm-public .ewm-faq-grid details{background:#f1f7fa;color:#173249;border:1px solid #c1d3dd;border-radius:13px;padding:0 20px}
+.ewm-public .ewm-faq-grid summary{font-size:17px;font-weight:800;cursor:pointer;line-height:1.45;padding:19px 4px}
+.ewm-public .ewm-faq-grid details[open] summary{color:#116954;border-bottom:1px solid #dce6eb}
+.ewm-public .ewm-faq-grid p{color:#405b70;font-size:16px;line-height:1.65;margin:15px 0}
+.ewm-public .ewm-faq-more{margin-top:26px}
+.ewm-public .ewm-faq-more .button.secondary{background:#143b4e;color:#fff;border-color:#f5c76b}
+.ewm-public .knowledge-main{max-width:1220px;margin:auto;padding:65px 26px 80px;color:#eaf4fb}
+.ewm-public .knowledge-main h1{color:#fff;font-size:clamp(38px,5vw,62px);line-height:1.1;letter-spacing:-.045em;margin:14px 0}
+.ewm-public .knowledge-main>.eyebrow{color:#f5c76b}
+.ewm-public .knowledge-lead{font-size:19px;color:#d0e3eb;max-width:820px}
+.ewm-public .knowledge-card{background:#f1f7fa;border:1px solid #b9cfdc;border-radius:18px;color:#173249;padding:24px}
+.ewm-public .knowledge-card h2{color:#19334b;font-size:22px;margin:0 0 13px}
+.ewm-public .knowledge-card p{color:#445c70;font-size:16px;line-height:1.6}
+.ewm-public .knowledge-card a{color:#096b60}
+.ewm-public .knowledge-actions .button.secondary{background:#173d53;color:#fff;border-color:#f5c76b}
+.ewm-public .ewm-knowledge-question-section{margin:58px 0;padding:28px 0}
+.ewm-public .ewm-knowledge-question-section>.eyebrow{color:#f5c76b}
+.ewm-public .ewm-knowledge-question-section h2{color:#fff;font-size:clamp(30px,3.5vw,45px);margin:5px 0}
+.ewm-public .ewm-knowledge-question-section>p{color:#d3e4ed;font-size:17px}
+.ewm-public .ewm-knowledge-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:27px}
+.ewm-public .ewm-knowledge-group{background:#f1f7fa;color:#173249;border:1px solid #b9cfdc;border-radius:19px;padding:24px}
+.ewm-public .ewm-knowledge-group h3{color:#19384b;font-size:22px;margin:0 0 13px}
+.ewm-public .ewm-knowledge-group details{border-top:1px solid #ccdae3;padding:7px 0}
+.ewm-public .ewm-knowledge-group summary{font-weight:800;cursor:pointer;color:#19384b;padding:12px 4px}
+.ewm-public .ewm-knowledge-group details p{color:#496175;line-height:1.65;margin:8px 4px 14px}
+.ewm-public .ewm-knowledge-sources a{color:#b9f4dc}
+.ewm-public .knowledge-note{background:#173e49;color:#e5f4ec;border-left:4px solid #76c5a2}
+@media(max-width:1000px){.ewm-public .ewm-six-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ewm-public .topbar{padding:14px 18px}.ewm-public .hero.hero-premium{margin:12px 10px 30px;border-radius:18px}.ewm-public .hero.hero-premium h1{font-size:clamp(36px,8.2vw,50px)}.ewm-public .ewm-v3-value-grid,.ewm-public .ewm-faq-grid,.ewm-public .ewm-knowledge-group-grid,.ewm-public .ewm-six-grid{grid-template-columns:1fr}.ewm-public .ewm-value-section,.ewm-public .ewm-service-answers,.ewm-public .ewm-faq-section{padding:35px 18px;margin:25px auto}.ewm-public .ewm-report-preview,.ewm-public .ewm-v3-value-copy{padding:24px}.ewm-public .knowledge-main{padding:38px 18px 58px}.ewm-public .knowledge-card{padding:20px}.ewm-public .knowledge-grid{grid-template-columns:1fr}}

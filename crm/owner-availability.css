@@ -1,0 +1,29 @@
+.owner-availability-panel,.today-summary-verified{margin-top:1.1rem;padding:1rem;border:1px solid #bcc4cd;border-radius:10px}
+.owner-availability-form{display:flex;gap:.75rem;flex-wrap:wrap;align-items:end;margin:1rem 0}
+.owner-availability-form label{display:grid;gap:.25rem;flex:1 1 165px}
+.owner-availability-form input,.owner-availability-form select{padding:.55rem;max-width:100%;border:1px solid #8995a3;border-radius:6px}
+.owner-availability-form button,.owner-availability-list button{padding:.6rem .9rem;border-radius:7px}
+.owner-availability-list{padding-left:1.2rem}
+.owner-availability-list li{display:flex;gap:.8rem;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:.7rem 0}
+.today-verified-metrics{display:flex;flex-wrap:wrap;gap:.7rem}
+.today-verified-metrics>div{display:grid;gap:.2rem;min-width:115px;padding:.7rem;background:rgba(128,128,128,.08);border-radius:8px}
+.today-verified-metrics strong{font-size:1.4rem;font-variant-numeric:tabular-nums}
+.today-verified-actions{padding-left:1.5rem}
+.today-verified-actions li{margin:.5rem 0}
+.today-verified-actions small{display:block;opacity:.8}
+
+.today-owner-actions{margin:.4rem 0 .9rem}
+.today-owner-actions>summary{cursor:pointer;font-weight:600}
+.today-owner-actions form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.65rem;padding:.7rem 0}
+.today-owner-actions label{display:grid;gap:.3rem;font-size:.9rem}
+.today-owner-actions input,.today-owner-actions textarea{box-sizing:border-box;width:100%;padding:.55rem;border:1px solid #8d99a6;border-radius:6px}
+.today-owner-actions button{align-self:end;padding:.6rem .8rem;border-radius:6px}
+.today-owner-actions form p{grid-column:1/-1;margin:.15rem 0}
+.today-owner-completion{border-top:1px solid #b6c0cb;margin-top:.7rem}
+
+.owner-workday-panel{border:1px solid #bcc4cd;border-radius:10px;padding:1rem;margin:1rem 0}
+.owner-workday-panel h3{margin:.1rem 0 .7rem}
+.owner-workday-panel button{padding:.6rem .95rem;border-radius:7px;margin:.45rem 0}
+.owner-workday-schedule{padding-left:1.3rem}
+.owner-workday-schedule li{padding:.35rem 0}
+.owner-workday-commitment,.owner-workday-lunch{opacity:.8}

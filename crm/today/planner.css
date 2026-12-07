@@ -1,0 +1,54 @@
+/* EWM Today — owner-first visual language: calm, readable, no operational dashboard clutter. */
+.daily-planner{max-width:970px;margin:0 auto;padding-top:28px}
+.planner-heading{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:16px}
+.daily-planner h1{font-size:clamp(30px,3.3vw,42px);font-weight:750;line-height:1.18}
+.daily-planner h2{font-size:clamp(21px,2.1vw,25px);line-height:1.3;margin:0 0 12px}
+.planner-heading .lead{margin:6px 0 0}
+.planner-heading #refresh{align-self:center}
+.planner-status{font-size:14px;color:#53697b;margin:0 0 14px}
+.planner-next{border:1px solid #a7c9c6;border-left:5px solid #257266;background:#f8fcfa;padding:22px 25px}
+.planner-next h2{margin:0}
+.planner-next #next-details>strong{font-size:clamp(18px,2.2vw,24px);display:block;line-height:1.25;margin:9px 0}
+.planner-time{font-weight:700;font-size:15px;color:#0d5760;white-space:nowrap}
+.planner-next #next-details>a{margin-top:12px}
+.planner-hours{font-size:13px;color:#53697b;white-space:nowrap}
+.planner-timeline{margin-top:20px}
+.planner-block{display:grid;grid-template-columns:minmax(148px,180px) minmax(0,1fr);gap:17px;padding:15px 0;border-top:1px solid #d8e4eb}
+.planner-block:first-of-type{border-top:0}
+.planner-slot{font-size:15px;color:#19485e;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.5}
+.planner-block-content strong,.planner-overflow strong,.planner-upcoming-job strong{font-size:17px;line-height:1.36;display:block;overflow-wrap:anywhere}
+.planner-block-content p,.planner-overflow p{margin:4px 0 9px}
+.planner-block-content>.btn{margin-top:9px}
+.planner-block-job{border-left:3px solid transparent;padding-left:11px}
+.planner-rest{border-radius:9px;background:#f1f5f7;padding:13px;margin:8px 0}
+.planner-commitment{border-radius:9px;background:#eaf3f4;padding:13px;margin:8px 0}
+.planner-hint{font-size:12px;color:#59707c;margin:2px 0}
+.planner-caution{background:#fdf4e2;color:#674b19;border-left:3px solid #d0a348;padding:12px 14px;border-radius:8px;margin:10px 0;font-size:14px}
+.planner-caution .btn{margin:5px 0}
+.planner-overflow,.planner-upcoming-job{padding:14px 0;border-top:1px solid #d8e4eb}
+#unscheduled-jobs h3{font-size:19px;margin:16px 0 6px}
+.planner-action-row{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:10px 0}
+.planner-move>summary{padding:10px;color:#205678;font-size:14px}
+.planner-inline-form{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.planner-inline-form input{min-height:42px;padding:8px;border:1px solid #91acbb;border-radius:8px}
+.planner-add details>summary{font-size:19px;cursor:pointer;font-weight:700;min-height:30px}
+.planner-add details[open]>summary{margin-bottom:14px}
+.planner-form{display:grid;gap:14px;max-width:680px}
+.planner-form label{display:grid;gap:7px;font-weight:650}
+.planner-form input,.planner-form select{padding:10px 12px;min-height:48px;border:1px solid #91acbb;border-radius:9px;background:#fff;color:#14324a;font:inherit;max-width:100%}
+.planner-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.planner-form button{justify-self:start}
+.planner-secondary>summary{font-size:17px;font-weight:650;min-height:36px}
+.planner-secondary[open]>summary{margin-bottom:15px}
+.planner-secondary>div{padding-top:4px}
+.daily-planner .btn,.daily-planner button{min-height:46px;padding:10px 16px}
+.daily-planner .btn.primary,.daily-planner button.primary{background:#123951;color:white;border-color:#123951;font-weight:750}
+.daily-planner .btn:focus-visible,.daily-planner input:focus-visible,.daily-planner select:focus-visible{outline:3px solid #e9ae3d;outline-offset:2px}
+@media(max-width:700px){.daily-planner{padding:18px 12px 40px}.planner-block{grid-template-columns:1fr;gap:4px}.planner-heading #refresh{width:100%}.planner-form-grid{grid-template-columns:1fr}.planner-next{padding:17px}.planner-next .row{align-items:flex-start}.planner-action-row>.btn{flex:1}.planner-time{white-space:normal}.planner-inline-form{display:grid;grid-template-columns:1fr}.planner-inline-form input{width:100%}}
+@media(max-width:390px){.daily-planner h1{font-size:29px}.planner-next #next-details>strong{font-size:19px}.top{padding:11px 12px}.main-links{width:100%}.main-links>a,.main-links summary{font-size:13px}}
+
+#outreach-pulse-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:10px 0}
+.planner-outreach-campaign{border-top:1px solid #d8e4eb;padding:12px 0}
+.planner-outreach-campaign h3{font-size:17px;margin:0 0 9px;color:#123951}
+.planner-outreach-campaign p{margin:5px 0;font-size:14px}
+.planner-outreach-campaign a{display:inline-block;margin-top:8px}

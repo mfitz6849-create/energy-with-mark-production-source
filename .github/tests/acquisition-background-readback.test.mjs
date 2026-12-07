@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
+test("owner import readback counts only exact saved Run108 identities from scheduled Worker",()=>{
+ const src=read("../../functions/api/crm/national-research-sync.ts");
+ assert.match(src,/new Set\(originalIds\)\.size!==staged\.rows\.length/);
+ assert.match(src,/idempotency_key IN \(/);
+ assert.match(src,/item\.created_by==="ewm-scheduled-research-only"/);
+ assert.match(src,/scheduled_research_intake:/);
+ assert.match(src,/observed_saved_records:scheduled_created/);
+ assert.match(src,/scheduled_last_record_at/);
+ assert.match(src,/actual_worker_runs_verified:scheduled_created>0/);
+ assert.match(src,/These exact Run108 organisations were stored by the scheduled Worker/);
+ assert.match(src,/It may not yet have run or the records may already have been saved/);
+ assert.doesNotMatch(src,/INSERT INTO acquisition_prospects|UPDATE acquisition_campaigns/);
+});
+test("same existing CRM screen reports actual scheduled source records, not inferred deployment counts",()=>{
+ const html=read("../../crm/acquisition/advanced/index.html");
+ const owner=read("../../crm/acquisition/production-audit.mjs");
+ const importer=read("../../crm/acquisition/national-staged-import.mjs");
+ assert.match(html,/production Worker now checks and saves research-only records/);
+ assert.match(html,/Worker deployment alone is not proof that records have been imported/);
+ assert.match(html,/production-audit\.mjs\?v=20261030-background1/);
+ assert.match(owner,/Saved by scheduled research job:/);
+ assert.match(owner,/Latest recorded background save:/);
+ assert.match(importer,/scheduled_research_intake\.observed_saved_records/);
+ assert.match(importer,/last_saved_record_at/);
+ assert.match(html,/id="national-staged-start"/);
+});

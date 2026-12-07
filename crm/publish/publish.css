@@ -1,0 +1,19 @@
+/* Only the active approved item is shown; forms are deliberately compact. */
+#publish-status{margin:15px 0 20px}
+#publish-job{max-width:850px}
+#publish-job h2{font-size:18px;margin:20px 0 8px}
+.publish-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.publish-heading strong{font-size:22px}
+.publish-platform{font-size:12px;font-weight:800;letter-spacing:.04em;background:#edf4f8;border-radius:8px;padding:6px 10px}
+.publish-preview{display:block;max-width:100%;width:auto;max-height:360px;border:1px solid #d8e4eb;border-radius:12px;margin:12px auto;object-fit:contain}
+.publish-copy{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #9cb5c5;background:#f7fafb;padding:12px;border-radius:7px}
+.publish-label,.publish-action label{display:grid;gap:6px;margin:12px 0;font-weight:650}
+.publish-label select,.publish-action select,.publish-action input{min-height:44px;width:100%;max-width:550px;border:1px solid #9cb5c5;border-radius:9px;padding:9px;background:white;color:#14324a}
+.publish-action{padding:16px;border:1px solid #d8e4eb;background:#f5f9fa;border-radius:12px;margin-top:12px;display:grid;gap:8px}
+.publish-action p{margin:4px 0}
+.publish-check{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;font-weight:500!important}
+.publish-check input{width:20px!important;min-height:20px!important;flex:none}
+.publish-action button{justify-self:start}
+#publish-return{max-width:850px}
+#publish-return input{display:block;margin:10px 0}
+@media(max-width:650px){.publish-action{padding:12px}.publish-preview{max-height:260px}}

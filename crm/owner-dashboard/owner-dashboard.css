@@ -1,0 +1,89 @@
+/* Simple owner dashboard: all existing customer forms are preserved below disclosure. */
+#owner-dashboard{display:grid;gap:20px;margin:18px 0 28px;font:15px/1.6 Arial,sans-serif;color:#183b4c}
+#owner-dashboard *{box-sizing:border-box}
+.owner-topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.owner-eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#577566;font-weight:750}
+.owner-heading{font:clamp(32px,4vw,48px)/1.12 Georgia,serif;margin:7px 0;color:#12384c}
+.owner-lede{max-width:760px;margin:7px 0 4px;color:#345161;font-size:16px}
+.owner-dashboard-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.owner-dashboard-nav a{border:1px solid #c9dadc;border-radius:99px;padding:9px 14px;background:white;text-decoration:none;color:#13435b;font-size:13px;font-weight:700}
+.owner-dashboard-nav a:hover,.owner-dashboard-nav a:focus{background:#eaf3ee}
+.owner-section{background:#fff;border:1px solid #d5e1df;border-radius:14px;padding:21px;box-shadow:0 5px 17px #172c3109;min-width:0}
+.owner-section h2{font:25px/1.2 Georgia,serif;color:#153b4e;margin:0 0 12px}
+.owner-section h3{font:21px/1.3 Georgia,serif;margin:0 0 9px;color:#153b4e}
+.owner-section h4{font-size:15px;color:#153b4e;margin:18px 0 8px}
+.owner-section-head{display:flex;gap:12px;justify-content:space-between;align-items:start;flex-wrap:wrap}
+.owner-note{font-size:12px;color:#56717c;line-height:1.55;margin:9px 0}
+.owner-alert{background:#fff7eb;padding:9px 14px;border:1px solid #e7cda5;border-radius:8px}
+.owner-warning-text{color:#754a1c;font-size:13px;line-height:1.6}
+.owner-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.owner-kpi{padding:15px;background:#f3f8f6;border:1px solid #d8e5df;border-radius:12px;display:flex;flex-direction:column;gap:5px}
+.owner-kpi strong{font-size:25px;color:#164f43;line-height:1.2;font-variant-numeric:tabular-nums}
+.owner-kpi span{font-size:13px;color:#375663}
+.owner-two-col{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px}
+.owner-priority{border-left:5px solid #3c8569;background:#f4faf7;padding:16px;border-radius:9px;display:grid;gap:8px}
+.owner-priority-label{color:#3a6c57;font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:800}
+.owner-priority h3{margin:0}
+.owner-priority p{margin:0;color:#2c4c59}
+.owner-priority-who{font-weight:700;font-size:13px}
+.owner-button{display:inline-block;border:1px solid #abc8bd;border-radius:8px;padding:10px 14px;background:white;color:#174c41;text-decoration:none;font:700 13px/1.35 Arial,sans-serif;cursor:pointer;text-align:center}
+.owner-button-primary{color:white;background:#195946;border-color:#195946}
+.owner-button:hover{filter:brightness(.96)}
+.owner-button:focus-visible,.owner-action-row:focus-visible{outline:3px solid #ccae56;outline-offset:2px}
+.owner-action-row{display:flex;flex-direction:column;gap:2px;width:100%;margin:7px 0;padding:11px 12px;text-align:left;border:1px solid #d4e0e4;border-radius:8px;background:#fff;color:#153b4e;cursor:pointer;font:inherit}
+.owner-action-row:hover{background:#f2f7f5}
+.owner-action-row strong{font-size:13px}
+.owner-action-row span{font-size:12px;color:#546c78}
+.owner-more-actions{margin:12px 0}
+.owner-more-actions summary{cursor:pointer;color:#155b4a;font-weight:700}
+.owner-instructions{border:2px solid #91b7a4}
+.owner-instructions[hidden]{display:none}
+.owner-brief-head{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.owner-brief-definitions{margin:14px 0;display:grid;gap:0}
+.owner-definition{display:grid;grid-template-columns:90px minmax(0,1fr);gap:13px;padding:10px 0;border-bottom:1px solid #e4eceb}
+.owner-definition dt{font-weight:800;color:#17493d}
+.owner-definition dd{margin:0;overflow-wrap:anywhere}
+.owner-steps{margin:8px 0;padding-left:22px}
+.owner-steps li{padding:5px 0 5px 4px}
+.owner-brief-evidence{background:#f4f7f6;border-radius:10px;padding:14px;margin:16px 0;overflow-wrap:anywhere}
+.owner-brief-evidence p{margin:4px 0 12px}
+.owner-brief-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.owner-daily-list{padding-left:20px;margin:12px 0}
+.owner-daily-list li{padding:7px 0}
+.owner-daily-list span{display:block;font-size:12px;color:#57707e}
+.owner-bars{display:grid;gap:12px;margin:17px 0}
+.owner-bar-head{display:flex;justify-content:space-between;gap:15px;font-size:13px}
+.owner-bar-head strong{font-variant-numeric:tabular-nums}
+.owner-bar-track{height:13px;border-radius:8px;background:#eaf0ed;overflow:hidden;margin-top:5px}
+.owner-bar-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#2a7356,#96b740)}
+.owner-advanced{border:1px solid #c6d7dd;border-radius:12px;background:#f4f7f7;margin:22px 0;padding:12px 17px;scroll-margin-top:25px}
+.owner-advanced>summary{font-weight:800;font-size:18px;cursor:pointer;color:#1b475c;padding:10px}
+.owner-advanced[open]>summary{border-bottom:1px solid #d6e2e5;margin-bottom:16px}
+.owner-advanced .today-panel{background:#fff}
+.owner-shortcut{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}
+.owner-shortcut a{font-size:13px;color:#17543e}
+.owner-commission-note{border-top:1px solid #e1e9e6;padding-top:12px}
+@media(max-width:790px){.owner-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-two-col{grid-template-columns:1fr}}
+@media(max-width:490px){.owner-section{padding:15px}.owner-kpis{gap:8px}.owner-kpi{padding:11px}.owner-kpi strong{font-size:20px}.owner-definition{grid-template-columns:1fr;gap:0}.owner-topline{align-items:start}.owner-heading{font-size:34px}}
+@media(prefers-reduced-motion:reduce){#owner-dashboard *{scroll-behavior:auto!important}}
+
+/* Owner decisions vs specialist responsibilities */
+.owner-decision{margin:14px 0 18px;padding:15px;background:#f3f8f6;border:1px solid #c7dcd1;border-radius:10px}
+.owner-decision h4{margin:0 0 6px}
+.owner-decision p{margin:7px 0}
+.owner-decision-choices{margin:9px 0;padding-left:23px}
+.owner-decision-choices li{padding:3px 0}
+.owner-specialist-item{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid #e1e8e6}
+.owner-specialist-item strong{font-size:14px;color:#153b4e}
+.owner-specialist-item p{margin:3px 0}
+.owner-specialist-item .owner-button{flex-shrink:0}
+@media(max-width:600px){.owner-specialist-item{align-items:stretch;flex-direction:column}.owner-specialist-item .owner-button{align-self:start}}
+
+/* Prepared discussion questions and evidence-based completion standard */
+.owner-brief-questions{margin:15px 0;padding:14px;border:1px solid #d7e4e8;background:#f9fbfb;border-radius:10px}
+.owner-brief-questions h4{margin:0 0 8px}
+.owner-brief-questions ul{margin:0;padding-left:22px}
+.owner-brief-questions li{padding:4px 0}
+.owner-brief-finish{margin:13px 0;padding:14px;border-left:4px solid #398467;background:#f2f8f5;border-radius:8px}
+.owner-brief-finish strong{color:#1b5845}
+.owner-brief-finish p{margin:6px 0 0}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Check the progress of your Energy With Mark enquiry.">
+  <meta name="theme-color" content="#0B1F3B">
+  <title>Check enquiry progress | Energy With Mark</title>
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/site.css?v=20261029-social-footer1">
+  <style>
+    .progress-main { width:min(680px, calc(100% - 2rem)); margin:clamp(3rem,8vw,6rem) auto; }
+    .progress-card { margin-top:2rem; padding:clamp(1.25rem,4vw,2rem); border:1px solid #d8e0e8; border-radius:1rem; background:#fff; box-shadow:0 16px 50px #0b1f3b12; }
+    .progress-card label { display:block; margin:1rem 0; font-weight:650; }
+    .progress-card input { display:block; width:100%; margin-top:.45rem; padding:.8rem; border:1px solid #9aaaba; border-radius:.45rem; font:inherit; }
+    .progress-result { min-height:1.5rem; margin-top:1rem; padding:1rem; border-radius:.5rem; background:#f1f5f8; }
+    .progress-result[hidden] { display:none; }
+    .progress-result.error { color:#8d1c17; background:#fff1ef; }
+    .progress-result strong { display:block; color:#0b1f3b; margin-bottom:.4rem; }
+    .progress-help { color:#4e5f70; }
+    .progress-upload { display:block; margin-top:.8rem; }
+    .discussion-choice { margin-top:1.25rem; padding-top:1rem; border-top:1px solid #d8e0e8; }
+    .discussion-choice h2 { font-size:1.2rem; margin:0 0 .5rem; }
+    .discussion-choice p { margin:.5rem 0; }
+    .discussion-options { display:flex; flex-wrap:wrap; gap:.65rem; margin:.8rem 0; }
+    .discussion-options button[aria-pressed="true"] { outline:3px solid #f0a000; outline-offset:2px; }
+    .discussion-choice label { font-weight:600; }
+    .discussion-choice input[type="tel"] { display:block; width:100%; margin-top:.35rem; padding:.8rem; border:1px solid #9aaaba; border-radius:.45rem; font:inherit; }
+    .discussion-save { margin-top:.75rem; }
+    .discussion-message { min-height:1.5rem; margin-top:.75rem; }
+    .consultation-slots { display:grid; gap:.65rem; margin-top:.75rem; }
+    .consultation-book { width:100%; text-align:left; }
+    .discussion-confirmation { padding:1rem; border-left:4px solid #16834a; background:#eef8f1; }
+  </style>
+<link rel="stylesheet" href="/public-visual-v2.css?v=20261029-v8"><link rel="stylesheet" href="/public-website-v6.css?v=20261031-1"></head>
+<body class="ewm-public">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="/" aria-label="Energy With Mark home"><img src="/assets/brand/ewm-lockup-horizontal-inverse.svg" alt="Energy With Mark" width="288" height="59"></a><nav aria-label="Main navigation"><a href="/">Public website</a><a href="mailto:mark@energywithmark.com.au">Email Mark</a></nav></header>
+  <main id="main" class="progress-main">
+    <p class="eyebrow">YOUR ENQUIRY</p>
+    <h1>See how your enquiry is going.</h1>
+    <p>Enter the reference and email from your enquiry. You’ll see the latest step saved in our system. This does not mean Mark has reviewed your bill unless the status says so.</p>
+    <div class="visual-page-trail visual-progress-trail" aria-label="General customer process, not live enquiry statuses"><div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16h40v34H12ZM20 28h25M20 38h17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Enquiry received</strong><p>Your request is recorded when submission succeeds.</p></div><div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 9h31v46H16ZM24 28h16M24 38h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Review when ready</strong><p>Bill pages and further details may be requested.</p></div><div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 13h36v29H29L18 52V42h-4Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Discuss next steps</strong><p>Mark can help explain the available options.</p></div></div><p class="visual-trail-caption">These are the usual steps. Check below to see the latest step saved for your enquiry.</p>
+    <form id="progress-form" class="progress-card">
+      <label>Enquiry reference<input name="reference" required maxlength="14" autocomplete="off" placeholder="EWM-0123456789" pattern="EWM-[0-9A-Fa-f]{10}"></label>
+      <label>Email address<input name="email" required type="email" maxlength="254" autocomplete="email"></label>
+      <button class="button" type="submit">Check progress</button>
+      <div id="progress-result" class="progress-result" aria-live="polite" hidden></div>
+    </form>
+    <p class="progress-help">Need to send more bill pages or ask a question? <a href="mailto:mark@energywithmark.com.au">Email Mark</a> and include your enquiry reference. You can also use the secure upload link when it is available.</p>
+  <script defer src="/progress.js?v=20261103-private-handoff1"></script>
+  </main>
+  <footer class="ewm-premium-footer" aria-label="Energy With Mark contact and social links">
+  <a class="brand ewm-footer-brand" href="/" aria-label="Energy With Mark home"><img src="/assets/brand/ewm-lockup-horizontal-inverse.svg" alt="Energy With Mark" width="240" height="49" loading="lazy"></a>
+  <address class="ewm-footer-contact"><a href="tel:+61434151237">0434 151 237</a><a href="mailto:mark@energywithmark.com.au">mark@energywithmark.com.au</a><span>ABN 40 893 359 837</span></address>
+  <nav class="footer-social" aria-label="Follow Energy With Mark on social media">
+  <a href="https://www.facebook.com/1205946702606091" target="_blank" rel="noopener noreferrer" aria-label="Energy With Mark on Facebook (opens in a new tab)">Facebook</a>
+  <a href="https://www.instagram.com/mark.fitzpatrick2026/" target="_blank" rel="noopener noreferrer" aria-label="Energy With Mark on Instagram (opens in a new tab)">Instagram</a>
+  <a href="https://www.tiktok.com/@markfitzpatrickenergy" target="_blank" rel="noopener noreferrer" aria-label="Energy With Mark on TikTok (opens in a new tab)">TikTok</a>
+  <a href="https://www.youtube.com/channel/UCEhh2kBVexuoOyZ6FM7cJgQ" target="_blank" rel="noopener noreferrer" aria-label="Energy With Mark on YouTube (opens in a new tab)">YouTube</a>
+  <a href="https://www.linkedin.com/in/mark-fitzpatrick-b9378017b/" target="_blank" rel="noopener noreferrer" aria-label="Mark Fitzpatrick on LinkedIn (opens in a new tab)">LinkedIn</a>
+</nav>
+  <div class="ewm-footer-legal"><a href="/privacy/">Privacy</a><small>© 2026 Energy With Mark</small></div>
+</footer>
+</body>
+</html>
+

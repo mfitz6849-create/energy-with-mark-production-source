@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const read=async p=>readFile(new URL("../../"+p,import.meta.url),"utf8");
+test("Knowledge Hub v9 keeps 22 unique useful answers and trustworthy customer routes",async()=>{
+ const [h,c,js,home,check]=await Promise.all(["learn/index.html","public-premium-knowledge-v9.css","knowledge-hub.js","index.html","energy-check/index.html"].map(read));
+ assert.ok(h.includes('href="/public-premium-knowledge-v9.css?v=20261031-1"'));
+ assert.ok(h.includes('src="/knowledge-hub.js?v=20261031-1"'));
+ const questions=[...h.matchAll(/<details><summary>([^<]+)<\/summary>/g)].map(x=>x[1]);
+ assert.equal(questions.length,22);
+ assert.equal(new Set(questions.map(x=>x.toLowerCase())).size,22);
+ for(const id of ["solar","batteries","bills","business","trust"])assert.ok(h.includes('id="'+id+'"'));
+ for(const id of ["popular-energy-questions","faq-title","knowledge-search-input","knowledge-search-status","knowledge-no-results"])assert.ok(h.includes('id="'+id+'"'));
+ for(const phrase of ["When do you use","Can solar remove my power bill?","Does solar make sense for a sporting club?","How does Energy With Mark get paid?"])assert.ok(h.includes(phrase));
+ assert.ok(h.includes('href="/learn/business-energy/"')&&h.includes('href="/energy-check/"')&&h.includes('href="/free-assessment/?request=assessment#enquire"'));
+ assert.ok(h.includes('ABN 40 893 359 837')&&h.includes('class="ewm-premium-footer"'));
+ assert.ok(!h.includes("Residential Customer, Victoria"));
+ assert.ok(h.includes("Knowledge source review: 31 October 2026."));
+ for(const source of ["https://www.energy.gov.au/","https://www.accc.gov.au/consumers/specific-products-and-activities/solar-panel-systems-and-home-batteries"])assert.ok(h.includes(source));
+ assert.ok(c.includes(".ewm-k9-topic-grid")&&c.includes("@media(max-width:650px)"));
+ assert.ok(js.includes('input.addEventListener("input",update)')&&!js.includes("fetch(")&&!js.includes("localStorage"));
+ assert.ok((await read("free-assessment/index.html")).includes('id="enquiry-form"')&&check.includes('id="quick-calculator"'));
+});

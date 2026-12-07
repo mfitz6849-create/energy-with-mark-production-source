@@ -1,0 +1,51 @@
+.perf-main{max-width:1240px}
+.perf-top{display:flex;justify-content:space-between;align-items:start;gap:14px;flex-wrap:wrap}
+.perf-top h1{font:clamp(30px,4vw,44px)/1.12 Georgia,serif;color:#174253;margin:6px 0}
+.perf-intro{font-size:15px;line-height:1.7;color:#435e6a;max-width:780px;margin:7px 0}
+.perf-card{padding:22px;background:#fff;border:1px solid #d1e2dc;border-radius:14px;margin:18px 0;box-shadow:0 6px 18px #17382e0a}
+.perf-card h2{font:26px/1.2 Georgia,serif;color:#164353;margin:0 0 12px}
+.perf-card h3{font:22px/1.3 Georgia,serif;color:#174355;margin:5px 0 8px}
+.perf-card h4{font-size:16px;color:#205941;margin:20px 0 7px}
+.perf-hint{font-size:12px;color:#57717b;line-height:1.6;margin:8px 0}
+.perf-button{display:inline-block;border-radius:8px;background:#fff;border:1px solid #a0c0af;padding:11px 14px;color:#215d44;text-decoration:none;cursor:pointer;font:700 13px/1.3 Arial,sans-serif}
+.perf-button.primary{background:#205c44;color:white;border-color:#205c44}
+.perf-button:focus-visible,.perf-action:focus-visible{outline:3px solid #dbb962;outline-offset:2px}
+.perf-warnings:not(:empty){border:1px solid #e3cfab;background:#fffaf0;border-radius:9px;padding:10px 15px;margin:12px 0}
+.perf-warnings p{margin:5px 0;color:#704d20;font-size:13px}
+.perf-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.perf-metric{padding:15px;background:#f2f8f4;border:1px solid #d7e5dc;border-radius:10px;display:grid;gap:4px}
+.perf-metric strong{font-size:25px;line-height:1.25;color:#165a45;font-variant-numeric:tabular-nums}
+.perf-metric span{font-size:12px;color:#385869}
+.perf-actions{display:grid;gap:9px}
+.perf-action{border:1px solid #ccded5;border-radius:9px;background:#fff;cursor:pointer;padding:13px 15px;text-align:left;color:#234d5b;font:inherit;display:flex;flex-direction:column;gap:6px}
+.perf-action:hover{background:#f1f7f3}
+.perf-action strong{font-size:15px}
+.perf-action span{font-size:12px;color:#4d6973;line-height:1.5}
+.perf-brief{border-left:5px solid #3d8b60}
+.perf-brief[hidden]{display:none}
+.perf-brief dl{margin:10px 0;display:grid}
+.perf-brief dl div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;border-bottom:1px solid #e1eae6;padding:9px 0}
+.perf-brief dt{font-weight:800;color:#235742}
+.perf-brief dd{margin:0;overflow-wrap:anywhere}
+.perf-brief ol{padding-left:24px}
+.perf-brief li{margin:8px 0;line-height:1.5}
+.perf-finish{background:#eef8f1;border-radius:8px;border-left:4px solid #488b65;padding:14px;margin:18px 0}
+.perf-finish p{margin:6px 0 0}
+.perf-brief-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+.perf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.perf-bars{display:grid;gap:15px;margin:18px 0}
+.perf-bar-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#284d5a}
+.perf-bar-head strong{font-variant-numeric:tabular-nums}
+.perf-bar-track{height:14px;background:#e9f0eb;border-radius:9px;overflow:hidden;margin-top:5px}
+.perf-bar-fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#276d50,#91b94e)}
+.perf-trend{font-size:13px;color:#345867;line-height:1.65}
+.perf-finance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.perf-finance-box{padding:16px;background:#f3f8f5;border:1px solid #d9e6df;border-radius:10px;display:grid;gap:6px}
+.perf-finance-box strong{font-size:24px;color:#1b5a43}
+.perf-finance-box span{font-size:13px;color:#3c5c68}
+.perf-details{background:#f5f8f6;border:1px solid #d5e1da;border-radius:11px;padding:15px;margin:18px 0}
+.perf-details summary{font-size:16px;font-weight:800;color:#255941;cursor:pointer}
+.perf-details p{font-size:13px;line-height:1.7;color:#425f69}
+.perf-footer-note{font-size:12px;color:#56707b;line-height:1.6}
+@media(max-width:860px){.perf-grid{grid-template-columns:1fr}.perf-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.perf-finance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){.perf-card{padding:15px}.perf-metrics,.perf-finance{grid-template-columns:1fr}.perf-brief dl div{grid-template-columns:1fr;gap:2px}}
