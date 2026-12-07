@@ -44,7 +44,11 @@ test("One read-only owner API provides period figures and never invents positive
  assert.match(api,/isOwnerApplicationHost/);
  assert.match(api,/requireOwner\(request,env\)/);
  assert.match(api,/business-overview-period\.mjs/);
- assert.match(api,/evidence_class='provider_readback_verified'/);
+ assert.match(api,/loadSocialReceiptReconciliation\(env\.DB,env\.EWM_MEDIA/);
+ assert.match(api,/known=s\?\.verified===true/);
+ assert.match(api,/known\?safeCount\(s\[key\]\):null/);
+ const receipts=read("functions/social-receipt-reconciliation.mjs");
+ assert.match(receipts,/verifiedDatabaseRow=row=>row\?\.evidence_class==="provider_readback_verified"/);
  assert.match(api,/acquisition_outreach_deliveries/);
  assert.match(api,/status='sent'/);
  assert.match(api,/positive_replies:metric\(null,null/);

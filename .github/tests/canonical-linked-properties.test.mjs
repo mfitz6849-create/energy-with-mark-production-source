@@ -22,7 +22,10 @@ test("owner-only CRM separates verified links from submitted sites while retaini
   assert.match(api, /JOIN properties p ON p.id = x.property_id AND p.person_id = x.person_id/);
   assert.match(api, /linked_properties: linkedPropertiesByOpportunity.get\(item.opportunity_id\)/);
   assert.match(api, /calculator_snapshot: calculatorSnapshot/);
-  assert.match(api, /hasAssessmentAiHandoffConsent/);
+  assert.match(api, /assessmentAiSharingDecision\(item\.assessment_ai_handoff_permission_details_json\)/);
+  const policy=await import("../../functions/assessment-ai-handoff.js");
+  assert.equal(policy.assessmentAiSharingDecision(JSON.stringify({allowed:false,evidence_source:"customer_withdrew"})).allowed,false);
+  assert.equal(policy.assessmentAiSharingDecision("{}").mode,"deidentified_assessment_only");
   assert.match(api, /validateOwnerTaskCompletion/);
   assert.match(ui, /CRM-linked properties/);
   assert.match(ui, /Sites supplied/);

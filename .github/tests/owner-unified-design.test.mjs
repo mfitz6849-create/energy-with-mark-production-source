@@ -16,7 +16,8 @@ function visit(dir){
 }
 visit(join(rootDir,"crm"));
 test("Every live CRM page loads the same Today owner layout and navigation last",()=>{
- assert.equal(pages.length,26);
+ assert.equal(pages.length,27);
+ assert.ok(pages.includes("crm/social/messenger-pilot/index.html"));
  for(const p of pages){
   const h=read(p);
   // The former Relationships workspace is intentionally a direct redirect to
