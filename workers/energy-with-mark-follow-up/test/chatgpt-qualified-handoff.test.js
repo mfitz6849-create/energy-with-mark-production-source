@@ -69,3 +69,14 @@ test("actual scheduled Lark sender retains unsubscribe, duplicate, send cap and 
  assert.match(src,/lark_mail_messages/);
  assert.match(src,/acquisition_outreach_deliveries/);
 });
+
+test("Unknown, negative or ambiguous contact labels never confer marketing permission",()=>{
+ const now=new Date("2026-11-06T09:00:00Z");
+ for(const contact_basis of ["unknown","not permitted","no solicitation","hold for review","permission not recorded","published address only"]){
+  assert.equal(validateCompletedOutreach({...entry(),contact_basis},now).ok,false,contact_basis);
+ }
+ for(const public_evidence_type of ["unverified public directory","not official","third-party club listing"]){
+  assert.equal(validateCompletedOutreach({...entry(),public_evidence_type},now).ok,false,public_evidence_type);
+ }
+ assert.equal(validateCompletedOutreach(entry(),now).ok,true);
+});

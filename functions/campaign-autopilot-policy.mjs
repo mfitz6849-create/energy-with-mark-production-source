@@ -1,7 +1,5 @@
-// Sector-specific authority. Sample emails remain owner approved.
-// The legacy max_new_drafts field is retained for Production D1 compatibility,
-// but it is NOT a cumulative draft-creation limit. Daily automatic preparation,
-// expiration, suppression and actual sending safeguards remain active.
+// Bounded, sector-specific authorisation. Exact sample emails are approved by owner;
+// subsequent messages must use the same frozen copy standard and campaign offer.
 export const EWM_CAMPAIGN_AUTO_LIMITS=Object.freeze({
  min_samples:1,max_samples:10,max_new_drafts:120,max_daily_drafts:20,duration_days:30,
  template_version:"ewm-five-questions-v1",source_type:"public_business_source"

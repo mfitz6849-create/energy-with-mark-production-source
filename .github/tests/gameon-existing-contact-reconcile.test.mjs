@@ -143,6 +143,8 @@ test("Promotes exactly reviewed unassigned club using current policy and origina
  assert.equal(r.external_emails_sent,0);
  assert.equal(updates.length,1);
  assert.match(updates[0].sql,/SET campaign_id=\?,status='qualified'/);
+ assert.doesNotMatch(updates[0].sql,/SET contact_name|contact_evidence=\?/);
+ assert.match(updates[0].sql,/AND EXISTS\(SELECT 1 FROM acquisition_events ev/);
  assert.equal(updates[0].args[1],original.id);
  assert.equal(updates[0].args[2],"president@exampleclub.org.au");
  const draft=written.find(x=>x.sql.includes("INTO acquisition_outreach_drafts"));
@@ -193,4 +195,15 @@ test("Source URL with or without root trailing slash preserves exact existing cl
  assert.equal(r.auto_qualified,1);
  assert.equal(updates.length,1);
  assert.ok(written.some(w=>w.sql.includes("INTO acquisition_outreach_drafts")));
+});
+
+test("A refreshed packet cannot replace a case-specific owner review with conflicting role or source",async()=>{
+ for(const change of [{role:"Secretary"},{source_url:"https://exampleclub.org.au/other"},{email_source_url:"https://exampleclub.org.au/other"}]){
+  const existing={...established("president@exampleclub.org.au"),campaign_id:null,contact_role:"President",contact_evidence:"Owner case-specific conspicuous-publication review",contact_address_source_url:"https://exampleclub.org.au/contact"};
+  const packet=sample();packet.instruction_revision=14;
+  Object.assign(packet.contacts[0],{email:"president@exampleclub.org.au",role:"President"},change);
+  const {env,updates,written}=setup({existing});
+  const r=await importOwnerDirectGameOnPreview(env,packet,NOW);
+  assert.equal(r.auto_qualified,0);assert.equal(r.held,1);assert.equal(updates.length,0);assert.equal(written.length,0);
+ }
 });

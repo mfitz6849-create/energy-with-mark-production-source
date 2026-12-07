@@ -41,50 +41,21 @@ export function classifyChatGptHandoff(message,rawBody){
  return {ok:true,batch_id:subject[1].toLowerCase(),contacts:batch.contacts};
 }
 
-function canonicalizeCheckedGameOnEvidence(item){
- const normalized={...item};
- const publicLabel=String(item.public_evidence_type||"").toLowerCase();
- const evidenceText=String(item.contact_evidence||"").trim();
- const contactLabel=String(item.contact_basis||"").toLowerCase();
- const hasChatGptChecks=item.source_verified_by_chatgpt===true&&
-  item.no_solicitation_statement_checked===true&&
-  item.recipient_role_relevance_confirmed===true;
- const validPublishedUrl=value=>{
-  try{const url=new URL(String(value||"").trim());return url.protocol==="https:"&&!!url.hostname&&!url.username&&!url.password;}catch{return false;}
- };
- const bothSourcesPublished=validPublishedUrl(item.source_url)&&validPublishedUrl(item.email_source_url);
- const sourceLabelLooksPublic=/official|directory|public|first.party|association|council|contact|governing|provider|sport|club|government/i.test(publicLabel);
- // ChatGPT has already checked the cited source, published address, no-solicitation
- // notice and role relevance. Keep the original evidence and URLs; only map its
- // descriptive labels to CRM enums when those checks and both HTTPS sources exist.
- if(!approvedSources.has(normalized.public_evidence_type)&&hasChatGptChecks&&bothSourcesPublished&&
-    sourceLabelLooksPublic&&evidenceText.length>=4)
-  normalized.public_evidence_type="official_website";
- if(!["none","explicit_opt_in","requested_follow_up","partner_invitation","verified_business_relevance"].includes(normalized.contact_basis)&&
-    hasChatGptChecks&&bothSourcesPublished&&
-    evidenceText.length>=4&&contactLabel.length>=4)
-  normalized.contact_basis="verified_business_relevance";
- if(/club|sport|association/i.test(String(normalized.sector||"")))normalized.sector="club";
- return normalized;
-}
 export function validateCompletedOutreach(item,now=new Date()){
  if(!item||typeof item!=="object"||Array.isArray(item)||item.source_verified_by_chatgpt!==true||
    item.no_solicitation_statement_checked!==true||
-   item.recipient_role_relevance_confirmed!==true)
-  return {ok:false,reason:"upstream_source_evidence_missing"};
- const normalized=canonicalizeCheckedGameOnEvidence(item);
- if(!approvedSources.has(normalized.public_evidence_type))
+   item.recipient_role_relevance_confirmed!==true||!approvedSources.has(item.public_evidence_type))
   return {ok:false,reason:"upstream_source_evidence_missing"};
  const checked=validateProspect({
-  organization_name:normalized.business,contact_name:normalized.contact_name||"",
-  contact_email:normalized.email,contact_role:normalized.role,website_url:normalized.website||"",
-  sector:normalized.sector||"business",state:normalized.state||null,
-  source_type:"public_business_source",source_url:normalized.source_url,
-  source_checked_at:normalized.checked_at,verified_facts:normalized.why,
-  hypotheses:"",contact_basis:normalized.contact_basis,
-  contact_evidence:normalized.contact_evidence,
-  contact_address_source_url:normalized.email_source_url,
-  contact_expectation_evidence:normalized.role_relevance
+  organization_name:item.business,contact_name:item.contact_name||"",
+  contact_email:item.email,contact_role:item.role,website_url:item.website||"",
+  sector:item.sector||"business",state:item.state||null,
+  source_type:"public_business_source",source_url:item.source_url,
+  source_checked_at:item.checked_at,verified_facts:item.why,
+  hypotheses:"",contact_basis:item.contact_basis,
+  contact_evidence:item.contact_evidence,
+  contact_address_source_url:item.email_source_url,
+  contact_expectation_evidence:item.role_relevance
  },now);
  if(!checked.ok||checked.value.contact_basis==="none"||!checked.value.contact_email)
   return {ok:false,reason:"contact_basis_not_supported"};

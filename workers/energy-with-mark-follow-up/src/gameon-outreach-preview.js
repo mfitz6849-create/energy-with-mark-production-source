@@ -142,12 +142,13 @@ async function reconcileExistingGameOn(env,existing,p,item,batchId,messageId,now
  const directBlankRefresh=ownerDirect&&sameOrg&&existing.campaign_id==null&&!priorEmail&&
   ["business","club"].includes(String(existing.sector||""))&&existing.contact_basis==="none"&&
   existing.status==="needs_permission"&&Number(existing.contact_suppressed)===0;
- const reviewedUnassigned=existing.campaign_id==null&&
+ const caseSpecificUnassigned=existing.campaign_id==null&&
+  String(existing.contact_evidence||"").startsWith("Owner case-specific conspicuous-publication review");
+ const reviewedUnassigned=caseSpecificUnassigned&&
   existing.contact_basis==="verified_business_relevance"&&
   priorEmail===String(p.contact_email||"").trim().toLowerCase()&&existing.contact_role===p.contact_role&&
   existing.source_type==="public_business_source"&&sameCanonicalSourceUrl(existing.source_url,p.source_url)&&
-  sameCanonicalSourceUrl(existing.contact_address_source_url,p.contact_address_source_url)&&
-  String(existing.contact_evidence||"").startsWith("Owner case-specific conspicuous-publication review");
+  sameCanonicalSourceUrl(existing.contact_address_source_url,p.contact_address_source_url);
  if(!sameOrg||(!assignedToGameOn&&!reviewedUnassigned&&!directRefresh&&!directBlankRefresh)||
   (existing.sector!=="club"&&!directBlankRefresh)||
   (!directRefresh&&!directBlankRefresh&&existing.status!=="researched")||Number(existing.contact_suppressed)!==0){
@@ -166,6 +167,9 @@ async function reconcileExistingGameOn(env,existing,p,item,batchId,messageId,now
    "not_eligible_for_existing_reconciliation";
   return {status:"duplicate_or_suppressed",reason:why};
  }
+ // A new packet cannot overwrite a saved case-specific permission review.
+ if(caseSpecificUnassigned&&(!reviewedUnassigned||existing.status!=="researched"))
+  return {status:"existing_held_case_specific_permission"};
  if(reviewedUnassigned){
   const permission=await db.prepare(
    "SELECT 1 FROM acquisition_events WHERE prospect_id=? AND event_type='permission_reviewed' "+
@@ -205,7 +209,7 @@ async function reconcileExistingGameOn(env,existing,p,item,batchId,messageId,now
  if(!body||body.length>8000||!body.includes(unsubscribe))return {status:"existing_held_current_template"};
  const hash=await sha(body),draftId=crypto.randomUUID();
  let updated;
- if(directRefresh){
+ if(directRefresh&&!reviewedUnassigned){
   updated=await db.prepare("UPDATE acquisition_prospects SET contact_name=?,contact_role=?,website_url=?,state=?,source_type=?,source_url=?,source_checked_at=?,verified_facts=?,contact_basis=?,contact_evidence=?,contact_basis_checked_at=?,contact_address_source_url=?,contact_expectation_evidence=?,campaign_id=?,status='qualified',updated_at=CURRENT_TIMESTAMP WHERE id=? AND (campaign_id=? OR campaign_id IS NULL) AND status=? AND contact_suppressed=0 AND lower(contact_email)=? AND NOT EXISTS(SELECT 1 FROM acquisition_outreach_drafts d WHERE d.prospect_id=acquisition_prospects.id)")
    .bind(p.contact_name,p.contact_role,p.website_url,p.state,p.source_type,p.source_url,p.source_checked_at,p.verified_facts,
     p.contact_basis,p.contact_evidence,p.contact_basis_checked_at,p.contact_address_source_url,p.contact_expectation_evidence,
