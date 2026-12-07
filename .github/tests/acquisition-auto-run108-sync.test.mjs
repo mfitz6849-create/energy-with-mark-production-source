@@ -37,7 +37,9 @@ test("Run108 readback scales beyond 5000 total national research records",()=>{
 test("automatic import uses only approved offset batch path and retains all safeguards",()=>{
  assert.match(client,/AUTOKEY="ewm-run108-research-only-sync-attempt-v1"/);
  assert.match(client,/void begin\(\{automatic:true,baseline\}\)/);
- assert.match(client,/if\(automatic\)remember\("running"\)/);
+ assert.match(client,/inProgress=true;stopRequested=false;start\.disabled=true;stop\.disabled=false;\s+remember\("running"\)/);
+ assert.ok(client.indexOf('remember("running")')<client.indexOf("baseline=baseline||await refresh()"));
+ assert.match(client,/\["running","attempted","paused","failed"\]\.includes\(sessionStorage\.getItem\(AUTOKEY\)\)/);
  assert.match(client,/remember\("paused"\)/);
  assert.match(client,/remember\("failed"\)/);
  assert.match(client,/if\(!stopRequested&&completed\)remember\("attempted"\)/);
