@@ -67,7 +67,7 @@ export const onRequestGet:PagesFunction<E>=async({request,env})=>{
     JOIN acquisition_outreach_drafts draft ON draft.id=d.draft_id
     JOIN acquisition_prospects prospect ON prospect.id=d.prospect_id
     LEFT JOIN lark_mail_messages m ON m.message_id=d.provider_message_id AND m.folder_id='SENT'
-    CROSS JOIN p WHERE d.status='sent' AND ${range("d.sent_at")}`).bind(...params).all<any>();
+    CROSS JOIN p WHERE d.status='sent' AND (${inside("d.sent_at","current")} OR ${inside("d.sent_at","previous")})`).bind(...params).all<any>();
   }catch{/* Keep accepted counts; Sent-folder verification is unavailable. */}
   const acceptedCurrent=safeCount(deliveries.sent_current),acceptedPrevious=safeCount(deliveries.sent_previous);
   const sentFolderCounts=summarizeSentFolderEvidence(sentRowsResult,period,{current:acceptedCurrent,previous:acceptedPrevious});

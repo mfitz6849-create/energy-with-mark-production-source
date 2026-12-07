@@ -25,6 +25,7 @@ test("Business overview exposes acceptance separately from the synced Sent folde
  assert.match(api,/provider_accepted:\{\.\.\.asPair\(deliveries/);
  assert.match(api,/sent_folder_confirmed:metric\(sentFolderCounts/);
  assert.match(api,/m\.message_id=d\.provider_message_id AND m\.folder_id='SENT'/);
+ assert.ok(api.includes('AND (${inside("d.sent_at","current")} OR ${inside("d.sent_at","previous")})'));
  assert.match(ui,/Messages accepted by Lark/);
  assert.match(ui,/Messages matched in Lark Sent/);
  assert.doesNotMatch(ui,/Prospecting emails recorded sent/);
