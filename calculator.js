@@ -117,12 +117,18 @@ function parseIntervalCsv(file) {
   });
 }
 
+// Optional reporting must not change the result of a business operation.
+const reportSafely = (operation) => {
+  try { Promise.resolve(operation()).catch(() => {}); } catch {}
+};
 const track = (name) => {
   if (!eventNames.has(name)) return;
-  if (name === "detailed_calculator_complete") window.EWMAnalytics?.trackAction?.("calculator_result");
-  if (name === "calculator_pdf_download") window.EWMAnalytics?.trackAction?.("pdf_generated");
-  const eventId = globalThis.crypto?.randomUUID?.();
-  fetch("/api/analytics", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ event_name: name, event_id: eventId }), keepalive: true }).catch(() => {});
+  if (name === "detailed_calculator_complete") reportSafely(() => window.EWMAnalytics?.trackAction?.("calculator_result"));
+  if (name === "calculator_pdf_download") reportSafely(() => window.EWMAnalytics?.trackAction?.("pdf_generated"));
+  reportSafely(() => {
+    const eventId = globalThis.crypto?.randomUUID?.();
+    return fetch("/api/analytics", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ event_name: name, event_id: eventId }), keepalive: true });
+  });
 };
 const money = (n) => Number(n).toLocaleString("en-AU", { style: "currency", currency: "AUD", maximumFractionDigits: 0 });
 const number = (n) => Number(n).toLocaleString("en-AU", { maximumFractionDigits: 0 });
@@ -1241,7 +1247,7 @@ assessmentForm?.addEventListener("submit", async (event) => {
     clearPendingAssessment();
     // A reporting integration must never undo a confirmed customer receipt.
     try {
-      if (response.status === 202 && !body.duplicate) window.EWMAnalytics?.trackEnquiryCreated?.("assessment", body.reference);
+      if (response.status === 202 && !body.duplicate) reportSafely(() => window.EWMAnalytics?.trackEnquiryCreated?.("assessment", body.reference));
       track("assessment_selected");
     } catch {}
     if (billFiles.length) {
@@ -1257,7 +1263,7 @@ assessmentForm?.addEventListener("submit", async (event) => {
         if (!uploadResponse.ok) throw new Error(uploadBody.error || "Bill upload could not be saved.");
         result.className = "form-result success";
         const received = Number(uploadBody.received) || 0;
-        if (received > 0 && uploadBody.ok === true) window.EWMAnalytics?.trackAction?.("bill_upload_complete");
+        if (received > 0 && uploadBody.ok === true) reportSafely(() => window.EWMAnalytics?.trackAction?.("bill_upload_complete"));
         const uploadSummary = received > 0
           ? `${received} new bill file${received === 1 ? "" : "s"} saved`
           : "the selected bill files were already saved";
