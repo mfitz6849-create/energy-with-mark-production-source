@@ -7,6 +7,7 @@ const c={id:"11111111-1111-4111-8111-111111111111",status:"active",channel:"emai
 const unsub="https://energywithmark.com.au/api/acquisition-unsubscribe?token=abcdefghijklmnopqrstuvwxyz1234567890_-";
 const base={organization_name:"Riverside Sports Club",contact_name:"Alex Taylor",sector:"club",source_type:"public_business_source",verified_facts:"The club has a sports hall and meeting rooms."};
 const make=p=>createPersonalizedDraft(p,c,unsub);
+import {withApprovedEmailSignature} from "../../functions/owner-signature.mjs";
 const plain=d=>d.body.split("\nCheers,")[0].replace(/https:\/\/\S+/g,"").replace(/\s+/g," ").trim();
 test("approved five-question standard creates a short personal recipient-specific email",()=>{
  const d=make(base);
@@ -18,13 +19,16 @@ test("approved five-question standard creates a short personal recipient-specifi
  assert.equal(d.quality.source_facts_independently_reverified_by_generator,false);
  assert.match(d.body,/Hi Alex,/);
  assert.match(d.body,/I'm Mark from Energy With Mark/);
- assert.match(d.body,/free, practical advice on power bills, solar and batteries/);
+ assert.match(d.body,/free, no-obligation look at one recent electricity bill, with plain-English advice/);
+ assert.match(d.body,/If nothing needs changing, I'll say so/);
  assert.match(d.body,/club has a sports hall and meeting rooms/);
- assert.match(d.body,/checking your options now/);
- assert.match(d.body,/Would you like a free check\?/);
- assert.match(d.body,/energywithmark\.com\.au\/calculator/);
- assert.match(d.body,/0434 151 237/);
- assert.match(d.body,/mark@energywithmark\.com\.au/);
+ assert.match(d.body,/Facility operating hours and who holds the electricity account are worth checking/);
+ assert.match(d.body,/Would a free bill review be useful\?/);
+ assert.match(d.body,/energywithmark\.com\.au\/free-assessment\/\?request=assessment&ewm_campaign=/);
+ const signed=withApprovedEmailSignature(d.body);
+ assert.match(signed,/0434 151 237/);
+ assert.match(signed,/mark@energywithmark\.com\.au/);
+ assert.equal(withApprovedEmailSignature(signed),signed);
  assert.match(d.body,/unsubscribe/i);
  assert.doesNotMatch(d.body,/Research ID|NAT-\d|VIC-MFG-|ABN|rising energy prices/i);
  assert.ok(plain(d).length<720);
@@ -33,7 +37,8 @@ test("existing consenting household enquiry uses actual prior enquiry rather tha
  const p={...base,source_type:"customer_reengagement",sector:"home",organization_name:"Alex Taylor",verified_facts:"Existing CRM relationship: solar and battery options."};
  const d=make(p);
  assert.match(d.body,/You got in touch before about solar and battery options/);
- assert.match(d.body,/may suit your home/);
+ assert.match(d.body,/whether solar or a battery is worth considering for your home/);
+ assert.match(d.body,/energywithmark\.com\.au\/calculator\/\?ewm_campaign=/);
  assert.doesNotMatch(d.body,/sports hall|roof size|electricity costs have risen/i);
 });
 test("works for genuine business production facts without creating cost or savings claims",()=>{
@@ -41,7 +46,8 @@ test("works for genuine business production facts without creating cost or savin
  const d=make(p);
  assert.match(d.body,/Hi there,/);
  assert.match(d.body,/bakery makes bread and pastries on site/);
- assert.match(d.body,/free look at power costs could be useful/);
+ assert.match(d.body,/equipment and refrigeration can affect when electricity is used/);
+ assert.match(d.body,/free, no-obligation look at one recent electricity bill/);
  assert.doesNotMatch(d.body,/\$\d|save \d|rebate entitlement|your bill is/i);
 });
 test("research dossier IDs, internal warnings and contact pages never become customer emails",()=>{
@@ -69,12 +75,15 @@ test("no verified customer-facing fact means no draft, not a generic filler emai
 test("server treats weak personalization as a business hold, preserving owner approval gate and unchanged sender safeguards",()=>{
  const api=read("../../functions/api/crm/acquisition-workspace.ts");
  const first=api.slice(api.indexOf('if(action==="prepare_draft")'),api.indexOf('if(action==="schedule_reengagement_followup")'));
- assert.match(first,/try\{copy=createPersonalizedDraft\(p,c,unsub\);\}/);
+ assert.match(first,/try\{copy=createPersonalizedDraft\(\{\.\.\.p,\.\.\.\(sourceReason\?\{outreach_why_fact:sourceReason\.fact\}:\{\}\)\},c,unsub\);\}/);
+ assert.match(first,/withApprovedEmailSignature\(copy\.body\)/);
  assert.match(first,/return fail\(error instanceof Error\?error.message:/);
  assert.match(first,/personalisation_quality:copy\.quality/);
  assert.match(first,/owner_approval_pending:true/);
  assert.match(first,/prepared_not_authorised_to_send:true/);
  assert.match(first,/,'held',/);
  const worker=read("../../workers/energy-with-mark-follow-up/src/acquisition-outreach.js");
- assert.match(worker,/WHERE d\.status='review_ready' AND c\.status='active'/);
+ assert.match(worker,/WHERE c\.status='active' AND c\.channel='email'\s+AND \(\(d\.status='review_ready' AND sent\.id IS NULL\) OR/);
+ assert.match(worker,/acquisitionDraftEligible\(row,now\)/);
+ assert.match(worker,/crmContactStillEligible\(env,row,now\)/);
 });

@@ -1,6 +1,8 @@
 // Section 3 owner activation evidence. All results are grounded in saved CRM rows.
 // Never count Preview/fictional reports as genuine customer progress.
 const activeStatuses=new Set(["queued","sending","accepted_by_lark","sent_confirmed","held","uncertain","cancelled"]);
+const closedStatuses=new Set(["closed","closed_not_proceeding","declined","complete"]);
+const unresolvedDeliveryStatuses=new Set(["queued","sending","accepted_by_lark","held","uncertain"]);
 export function assessmentActivationStage(row){
   const q=String(row?.delivery_status||"");
   const report=String(row?.report_status||"");
@@ -11,10 +13,19 @@ export function assessmentActivationStage(row){
   const bills=Number(row?.bill_count)>0;
   const sent=q==="sent_confirmed"&&report==="sent"&&Number(row?.receipt_confirmed)>0&&realReport;
   const planning=Number(row?.follow_up_planned)>0&&sent;
+  if(closedStatuses.has(String(row?.enquiry_status||"").trim().toLowerCase())){
+    // Keep historic delivery evidence, not a new customer action. Never conceal
+    // an unresolved or inconsistent delivery just because the enquiry is closed.
+    if(!sent&&realReport&&(unresolvedDeliveryStatuses.has(q)||q==="sent_confirmed"||report==="sent"))
+      return {key:"closed_delivery_review",label:"Closed enquiry - delivery evidence requires review",
+        next:"Reconcile the existing delivery and receipt only. Do not initiate new customer contact.",rank:6,verifiedSend:false,closed:true};
+    return {key:"closed",label:"Closed enquiry - historical record",
+      next:"No routine assessment or follow-up is required.",rank:0,verifiedSend:sent,closed:true};
+  }
   if(sent){
     return {key:planning?"follow_up_planned":"sent_confirmed",label:planning?
-      "Sent confirmed — follow-up planning recorded":"Sent confirmed — follow-up needs attention",
-      next:planning?"Review the scheduled follow-up and any customer reply.":"Arrange the customer's next discussion; check for replies before contact.",
+      "Sent confirmed — follow-up review flagged":"Sent confirmed — follow-up needs attention",
+      next:planning?"Review whether follow-up is needed and check any customer reply. No appointment is confirmed by this flag.":"Arrange the customer's next discussion; check for replies before contact.",
       rank:planning?8:7,verifiedSend:true};
   }
   if(q==="sent_confirmed"&&realReport)
@@ -60,14 +71,19 @@ export function summarizeAssessmentActivation(rows, {deliveryAvailable=true}={})
       report_id:row.report_id||null};
   });
   const counts={
-    enquiries:cases.length,with_bills:cases.filter(x=>x.bill_count>0).length,
+    enquiries:cases.length,active_enquiries:cases.filter(x=>!x.closed).length,
+    closed_enquiries:cases.filter(x=>x.closed).length,
+    closed_delivery_reviews:cases.filter(x=>x.key==="closed_delivery_review").length,
+    with_bills:cases.filter(x=>x.bill_count>0).length,
     checked:safeRows.filter(x=>Number(x.owner_checked_facts)>0).length,
     handoffs:safeRows.filter(x=>Number(x.handoff_prepared)>0).length,
     returned:safeRows.filter(x=>x.report_id&&Number(x.synthetic_report)!==1).length,
     approved_or_queued:safeRows.filter(x=>x.report_id&&Number(x.synthetic_report)!==1&&
       ["approved","sent"].includes(x.report_status)).length,
     sent_confirmed:cases.filter(x=>x.verifiedSend).length,
-    follow_up_planned:cases.filter(x=>x.key==="follow_up_planned").length
+    // Legacy alias: counts review flags, not appointments or completed follow-up.
+    follow_up_planned:cases.filter(x=>x.key==="follow_up_planned").length,
+    follow_up_review_flags:cases.filter(x=>x.key==="follow_up_planned").length
   };
   return {counts,cases,delivery_available:deliveryAvailable,
     warnings:deliveryAvailable?[]:["Assessment delivery tables are unavailable; no delivery can be verified."]};

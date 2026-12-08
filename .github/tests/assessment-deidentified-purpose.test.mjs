@@ -56,7 +56,9 @@ test("CRM, PDF return and owner approval enforce explicit refusal but not extra 
  assert.match(brief,/assessmentAiSharingDecision\(permission\?\.details_json\)/);
  assert.match(returnCode,/assessmentAiSharingDecision\(permission\?\.details_json\)/);
  assert.match(approve,/assessmentAiSharingDecision\(consent\?\.details_json\)/);
- assert.match(crm,/Prepare de-identified ChatGPT assessment brief/);
+ assert.match(crm,/Preparing the de-identified assessment brief/);
+ assert.match(crm,/Prepare a minimised energy-data brief\. Check it contains no identifying information/);
+ assert.match(crm,/customer has expressly objected or a case safeguard prevents it/);
  assert.doesNotMatch(form,/name="assessment_ai_handoff_consent" type="checkbox"/);
  assert.doesNotMatch(calculator,/assessment_ai_handoff_consent: fields\.assessment_ai_handoff_consent/);
  assert.match(privacy,/You do not need to tick an extra AI checkbox/);

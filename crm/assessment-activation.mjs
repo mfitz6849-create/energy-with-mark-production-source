@@ -9,14 +9,14 @@ const make=(tag,value,style="")=>{
   if(style)el.className=style;return el;
 };
 const priorities={
-  delivery_held:0,delivery_uncertain:0,approval_unconfirmed:1,sent_without_receipt:1,
+  delivery_held:0,delivery_uncertain:0,closed_delivery_review:0,approval_unconfirmed:1,sent_without_receipt:1,
   owner_review:2,revision:2,handoff:3,facts_reviewed:4,bill_received:5,
   delivery_queued:6,delivery_sending:6,delivery_accepted_by_lark:6,
   sent_confirmed:7,follow_up_planned:8,intake:9
 };
 export function selectAssessmentAttention(items){
   return (Array.isArray(items)?items:[])
-    .filter(x=>/^[0-9a-f-]{36}$/i.test(String(x?.enquiry_id||"")))
+    .filter(x=>x?.key!=="closed"&&/^[0-9a-f-]{36}$/i.test(String(x?.enquiry_id||"")))
     .slice().sort((a,b)=>(priorities[a.key]??8)-(priorities[b.key]??8)).slice(0,12);
 }
 export function displayAssessmentActivation(data){
@@ -24,10 +24,10 @@ export function displayAssessmentActivation(data){
   metrics.replaceChildren();cases.replaceChildren();
   const m=data.counts||{};
   for(const [label,value] of [
-    ["Enquiries checked",m.enquiries],["Bills received",m.with_bills],
+    ["Enquiries checked",m.enquiries],["Active enquiries",m.active_enquiries],["Closed enquiries",m.closed_enquiries],["Bills received",m.with_bills],
     ["Bill figures reviewed",m.checked],["ChatGPT briefs prepared",m.handoffs],
     ["Real PDFs returned",m.returned],["Reports approved",m.approved_or_queued],
-    ["Sent confirmed",m.sent_confirmed],["Follow-up planned",m.follow_up_planned]
+    ["Sent confirmed",m.sent_confirmed],["Follow-up reviews flagged",m.follow_up_review_flags??m.follow_up_planned]
   ]){
     const tile=make("div","","today-metric");
     tile.append(make("strong",Number.isFinite(Number(value))?String(value):"—"),
@@ -35,7 +35,7 @@ export function displayAssessmentActivation(data){
     metrics.append(tile);
   }
   const items=selectAssessmentAttention(data.cases);
-  if(!items.length)cases.append(make("p","No saved enquiry assessment journey is available in this view.","crm-meta"));
+  if(!items.length)cases.append(make("p",Number(m.closed_enquiries)>0?"No active assessment or delivery-review action in these saved records.":"No saved enquiry assessment journey is available in this view.","crm-meta"));
   else{
     const list=make("ol","","assessment-activation-list");
     for(const item of items){

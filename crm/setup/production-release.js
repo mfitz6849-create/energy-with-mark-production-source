@@ -96,7 +96,12 @@ function renderReleaseResult(payload){
   reportTables.hidden=true;reportPending.hidden=true;reportRisk.hidden=true;
   safetyPanel.hidden=true;
   renderMigrationSafety(payload?.migration_safety);
-  if (payload?.observation?.history?.applied_count === expectedMigrationCount) safetyPanel.hidden=true;
+  const observation=payload?.observation;
+  const completeHistory=observation?.state==="history_observed_not_certified" &&
+    observation.history?.status==="expected_names_present" &&
+    observation.history?.applied_count === expectedMigrationCount &&
+    Array.isArray(observation.history?.pending_names) && observation.history.pending_names.length===0;
+  if (completeHistory) safetyPanel.hidden=true;
   const post=payload?.post_migration_integrity;
   clear(postProblems);
   postPanel.hidden=false;
@@ -139,6 +144,7 @@ function renderReleaseResult(payload){
   const pending=Array.isArray(history.pending_names)?history.pending_names:null;
   reportDetail.textContent=applied===null
     ?"Migration count is unknown. Do not guess or apply updates. The database needs review."
+    :data.state==="history_diverged" ? String(applied)+" ledger entries were observed; the approved ordered names do not match. Do not run migrations."
     :String(applied)+" of "+expectedMigrationCount+" approved migration names were recorded. "+
      (pending===null?"Remaining work could not be confirmed.":String(pending.length)+" may still need applying.");
   const tables=data.tables;
@@ -176,6 +182,7 @@ async function readReleasePreflight(){
   reportTables.hidden=true;reportPending.hidden=true;reportRisk.hidden=true;
   recoveryPanel.hidden=true;
   postPanel.hidden=true;
+  safetyPanel.hidden=true;
   recoveryStatus.textContent="";
   recoveryCode.textContent="";
   try{
@@ -186,6 +193,7 @@ async function readReleasePreflight(){
       "Please sign in to the owner CRM first.":"The database check is unavailable. No changes were made.");
     renderReleaseResult(await response.json());
   }catch(error){
+    for(const panel of [reportTables,reportPending,reportRisk,recoveryPanel,postPanel,safetyPanel])panel.hidden=true;
     reportState.textContent="Production release check unavailable.";
     reportDetail.textContent=error instanceof Error?error.message:"Please try again after signing in.";
   }finally{refresh.disabled=false;}

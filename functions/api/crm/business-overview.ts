@@ -2,7 +2,7 @@
 // No email, social posting, approvals, CRM changes or external-provider claims.
 import {isOwnerApplicationHost,requireOwner,type Env} from "../../_auth";
 import {overviewPeriods,safeCount,pair} from "../../business-overview-period.mjs";
-import {exactSentFolderMatch} from "../../business-overview-email-evidence.mjs";
+import {summarizeSentFolderEvidence} from "../../business-overview-email-evidence.mjs";
 import {loadSocialReceiptReconciliation} from "../../social-receipt-reconciliation.mjs";
 type Metrics={current:number|null;previous:number|null;note?:string};
 type MetricResult=Record<string,Metrics>&{__source?:"verified"|"partial"};
@@ -59,24 +59,18 @@ export const onRequestGet:PagesFunction<E>=async({request,env})=>{
     ${count("d.sent_at","current","d.status='sent'")} AS sent_current,
     ${count("d.sent_at","previous","d.status='sent'")} AS sent_previous
     FROM acquisition_outreach_deliveries d CROSS JOIN p WHERE d.status='sent' AND ${range("d.sent_at")}`);
-  const sentRowsResult=await env.DB.prepare(`WITH p AS ${band} SELECT d.id,d.sent_at,d.provider_message_id,
+  let sentRowsResult:any=null;
+  try{sentRowsResult=await env.DB.prepare(`WITH p AS ${band} SELECT d.id,d.sent_at,d.provider_message_id,
     draft.subject AS expected_subject,prospect.contact_email,
     m.message_id,m.folder_id,m.subject AS sent_subject,m.to_json
     FROM acquisition_outreach_deliveries d
     JOIN acquisition_outreach_drafts draft ON draft.id=d.draft_id
     JOIN acquisition_prospects prospect ON prospect.id=d.prospect_id
     LEFT JOIN lark_mail_messages m ON m.message_id=d.provider_message_id AND m.folder_id='SENT'
-    CROSS JOIN p WHERE d.status='sent' AND ${range("d.sent_at")}`).bind(...params).all<any>();
-  const acceptedRows=sentRowsResult.results||[];
-  const sentFolderCounts={current:0,previous:0};
-  for(const row of acceptedRows){
-   if(!exactSentFolderMatch(row))continue;
-   const at=Date.parse(row.sent_at);
-   if(!Number.isFinite(at))continue;
-   if(at>=Date.parse(period.current.start)&&at<Date.parse(period.current.end))sentFolderCounts.current++;
-   else if(at>=Date.parse(period.previous.start)&&at<Date.parse(period.previous.end))sentFolderCounts.previous++;
-  }
+    CROSS JOIN p WHERE d.status='sent' AND (${inside("d.sent_at","current")} OR ${inside("d.sent_at","previous")})`).bind(...params).all<any>();
+  }catch{/* Keep accepted counts; Sent-folder verification is unavailable. */}
   const acceptedCurrent=safeCount(deliveries.sent_current),acceptedPrevious=safeCount(deliveries.sent_previous);
+  const sentFolderCounts=summarizeSentFolderEvidence(sentRowsResult,period,{current:acceptedCurrent,previous:acceptedPrevious});
   const events=await query(`WITH p AS ${band} SELECT
     ${distinct("e.prospect_id","e.occurred_at","current","e.event_type='reply_received'")} AS replies_current,
     ${distinct("e.prospect_id","e.occurred_at","previous","e.event_type='reply_received'")} AS replies_previous,
@@ -87,7 +81,7 @@ export const onRequestGet:PagesFunction<E>=async({request,env})=>{
     ${distinct("e.prospect_id","e.occurred_at","current","e.event_type IN ('consultation_booked','assessment_requested','customer_won')")} AS positive_current,
     ${distinct("e.prospect_id","e.occurred_at","previous","e.event_type IN ('consultation_booked','assessment_requested','customer_won')")} AS positive_previous
     FROM acquisition_events e CROSS JOIN p WHERE ${range("e.occurred_at")}`);
-  return {found:asPair(prospects,"found_current","found_previous"),
+  return {__source:sentFolderCounts.verified?"verified":"partial",found:asPair(prospects,"found_current","found_previous"),
    contact_basis_now:metric(safeCount(prospects.basis_now),null,"Current snapshot: public email and recorded contact basis; not independently send-ready."),
    // Keep the legacy key for existing internal readers. It means the Lark send
    // endpoint accepted the message, not that the recipient received or read it.
@@ -98,8 +92,8 @@ export const onRequestGet:PagesFunction<E>=async({request,env})=>{
    sent_folder_confirmed:metric(sentFolderCounts.current,sentFolderCounts.previous,
     "Exact provider message ID, recipient and subject match in the synced Lark Sent folder; this is not a delivery or read receipt."),
    accepted_not_in_sent_folder:metric(
-    acceptedCurrent===null?null:Math.max(0,acceptedCurrent-sentFolderCounts.current),
-    acceptedPrevious===null?null:Math.max(0,acceptedPrevious-sentFolderCounts.previous),
+    acceptedCurrent===null||sentFolderCounts.current===null?null:acceptedCurrent-sentFolderCounts.current,
+    acceptedPrevious===null||sentFolderCounts.previous===null?null:acceptedPrevious-sentFolderCounts.previous,
     "Lark accepted the send request, but the exact message is not yet matched in the synced Sent folder; sync may be pending."),
    replies_unclassified:asPair(events,"replies_current","replies_previous"),
    positive_replies:metric(null,null,"Reply sentiment is not reliably classified; booking and assessment outcomes are reported separately."),
@@ -145,7 +139,7 @@ export const onRequestGet:PagesFunction<E>=async({request,env})=>{
   const row=await query(`WITH p AS ${band} SELECT
    ${count("e.created_at","current")} AS enquiries_current,
    ${count("e.created_at","previous")} AS enquiries_previous
-   FROM enquiries e CROSS JOIN p WHERE ${range("e.created_at")} AND e.reference NOT LIKE 'EWM-AUDIT-TEST-%'`);
+   FROM enquiries e CROSS JOIN p WHERE ${range("e.created_at")} AND e.reference NOT LIKE 'EWM-AUDIT-TEST-%' AND COALESCE(e.name,'') NOT LIKE 'EWM-AUDIT-TEST-%'`);
   let lifecycle:any=null,reopened:any=null;
   try{
    lifecycle=await query(`WITH p AS ${band}

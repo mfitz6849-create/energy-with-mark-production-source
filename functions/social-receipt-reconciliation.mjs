@@ -21,7 +21,7 @@ const safeJson=async object=>{
 };
 const sameItem=(row,batchId,item)=>row&&row.batch_id===batchId&&row.item_id===item.item_id&&
  row.action_key===item.action_key&&row.item_sha256===item.item_sha256&&row.platform===item.platform;
-const verifiedDatabaseRow=row=>row?.evidence_class==="provider_readback_verified"&&
+export const verifiedDatabaseRow=row=>row?.evidence_class==="provider_readback_verified"&&
  typeof row.verified_at==="string"&&row.verified_at.length>5&&
  Number.isFinite(Date.parse(row.verified_at))&&
  typeof row.provider_post_id==="string"&&row.provider_post_id.length>0&&

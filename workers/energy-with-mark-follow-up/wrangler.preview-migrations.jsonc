@@ -5,7 +5,7 @@
       "binding": "DB",
       "database_name": "ewm-business-crm-preview",
       "database_id": "8ba3fbec-45bf-4944-be51-ad9df301dd1d",
-      "migrations_dir": "../../migrations"
+      "migrations_dir": ".preview-reviewed-migrations"
     }
   ]
 }

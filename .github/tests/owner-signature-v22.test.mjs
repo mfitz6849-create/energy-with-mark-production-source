@@ -6,9 +6,7 @@ const read=p=>readFile(new URL("../../"+p,import.meta.url),"utf8");
 test("approved company email signature adds required sender details once",()=>{
  for(const x of ["Mark Fitzpatrick","Renewable Energy Specialist","Energy With Mark","Solar • Batteries • Energy Advice","0434 151 237","mark@energywithmark.com.au","energywithmark.com.au"])
   assert.ok(APPROVED_EMAIL_SIGNATURE.includes(x),x);
- const email=withApprovedEmailSignature("Hello,
-
-I checked your bill.");
+ const email=withApprovedEmailSignature("Hello,\n\nI checked your bill.");
  assert.match(email,/Kind regards,[\s\S]*Mark Fitzpatrick[\s\S]*energywithmark\.com\.au/);
  assert.equal(withApprovedEmailSignature(email),email);
  assert.equal(withApprovedEmailSignature(""),"");

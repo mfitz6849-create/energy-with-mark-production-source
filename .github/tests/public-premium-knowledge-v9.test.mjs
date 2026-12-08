@@ -11,7 +11,7 @@ test("Knowledge Hub v9 keeps 22 unique useful answers and trustworthy customer r
  assert.equal(new Set(questions.map(x=>x.toLowerCase())).size,22);
  for(const id of ["solar","batteries","bills","business","trust"])assert.ok(h.includes('id="'+id+'"'));
  for(const id of ["popular-energy-questions","faq-title","knowledge-search-input","knowledge-search-status","knowledge-no-results"])assert.ok(h.includes('id="'+id+'"'));
- for(const phrase of ["When do you use","Can solar remove my power bill?","Does solar make sense for a sporting club?","How does Energy With Mark get paid?"])assert.ok(h.includes(phrase));
+ for(const phrase of ["when you use power while panels produce it","Can solar remove my power bill?","Does solar make sense for a sporting club?","How does Energy With Mark get paid?"])assert.ok(h.includes(phrase));
  assert.ok(h.includes('href="/learn/business-energy/"')&&h.includes('href="/energy-check/"')&&h.includes('href="/free-assessment/?request=assessment#enquire"'));
  assert.ok(h.includes('ABN 40 893 359 837')&&h.includes('class="ewm-premium-footer"'));
  assert.ok(!h.includes("Residential Customer, Victoria"));

@@ -10,7 +10,7 @@ const base="https://evidence-test.energy-with-mark-business.pages.dev";
 const url=path=>new Request(base+path);
 const noRows=()=>Promise.resolve({results:[]});
 
-function fixture({identity=PREVIEW_DB_UUID,flag=PREVIEW_DB_UUID,migrations=EXPECTED_PREVIEW_MIGRATIONS}={}){
+function fixture({identity=PREVIEW_DB_UUID,flag=PREVIEW_DB_UUID,migrations=EXPECTED_PREVIEW_MIGRATIONS,indexes=["owner_unavailability_active_window_idx","acquisition_prospects_sector_summary_idx","acquisition_events_prospect_type_idx"]}={}){
   const sql=[];
   const env={EWM_PREVIEW_DATABASE_ID:flag,DB:{
     prepare(statement){
@@ -28,7 +28,7 @@ function fixture({identity=PREVIEW_DB_UUID,flag=PREVIEW_DB_UUID,migrations=EXPEC
         ].map(name=>({name}))})};}};
       }
       if(statement.includes("type='index'")){
-        return {bind(){return {first:async()=>({name:"owner_unavailability_active_window_idx"})};}};
+        return {bind(...names){return {all:async()=>({results:indexes.filter(name=>names.includes(name)).map(name=>({name}))})};}};
       }
       throw Error("Unexpected Preview query");
     }
@@ -74,7 +74,8 @@ test("Preview denies parameters, writes and alternate release endpoints even wit
 
 test("wrong or incomplete Preview D1 never reaches release evidence API, even for owner GET",async()=>{
   for(const config of [{flag:""},{identity:"different-database"},
-    {migrations:EXPECTED_PREVIEW_MIGRATIONS.slice(0,-1)}]){
+    {migrations:EXPECTED_PREVIEW_MIGRATIONS.slice(0,-1)},
+    {indexes:["owner_unavailability_active_window_idx","acquisition_prospects_sector_summary_idx"]}]){
     const x=fixture(config);let invoked=false;
     const response=await onRequest({request:url("/api/crm/release-evidence"),
       env:x.env,next:async()=>{invoked=true;return new Response("bad");}});

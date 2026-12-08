@@ -5,12 +5,13 @@ This guide targets only the empty Cloudflare D1 database `ewm-business-crm-previ
 Run from the repository root in an authenticated Wrangler environment:
 
 ```powershell
+node .github/scripts/validate-preview-d1.mjs --prepare
 npx wrangler d1 migrations list ewm-business-crm-preview --remote --config workers/energy-with-mark-follow-up/wrangler.preview-migrations.jsonc
 npx wrangler d1 migrations apply ewm-business-crm-preview --remote --config workers/energy-with-mark-follow-up/wrangler.preview-migrations.jsonc
 npx wrangler d1 migrations list ewm-business-crm-preview --remote --config workers/energy-with-mark-follow-up/wrangler.preview-migrations.jsonc
 npx wrangler d1 execute ewm-business-crm-preview --remote --config workers/energy-with-mark-follow-up/wrangler.preview-migrations.jsonc --command "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
 ```
 
-The apply step runs the checked-in migration files in order against Preview only. Confirm the final list shows every migration in `/migrations` as applied and the read-only query lists the resulting tables. Do not use the Worker’s ordinary `wrangler.jsonc` for migrations: its top-level D1 binding points at Production.
+The local preparation verifies all 37 original SQL file hashes and creates a separate directory of exactly the 26 reviewed Preview migrations. Altered or extra files are refused. No SQL runs during preparation. Any separately authorised Preview apply must use only that directory, never the shared production migration directory. Confirm exactly 26 recorded migration names.
 
 These schema migrations contain no customer import. The commands do not query or change Production.

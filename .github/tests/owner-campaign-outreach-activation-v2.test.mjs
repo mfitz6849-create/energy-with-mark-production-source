@@ -44,17 +44,20 @@ const msg={subject:"EWM CAMPAIGN OUTREACH PREVIEW V2 "+id,head_from:{mail_addres
 test("Shared V2 preview parser accepts owner-selected campaign IDs but never invents contact readiness",()=>{
  const p={schema:"ewm-campaign-qualified-preview-v2",batch_id:id,campaign_id:GAME_ON_CAMPAIGN_ID,
   instruction_revision:2,producer_checks_complete:true,contacts:[contact]};
- assert.equal(parseCampaignOutreachPreview(msg,JSON.stringify(p)).ok,true);
- assert.equal(parseCampaignOutreachPreview(msg,JSON.stringify({...p,producer_checks_complete:false})).ok,false);
- assert.equal(parseCampaignOutreachPreview({...msg,head_from:{mail_address:"unknown@example.org"}},JSON.stringify(p)).ok,false);
- assert.equal(parseCampaignOutreachPreview(msg,JSON.stringify({...p,contacts:Array(9).fill(contact)})).ok,false);
+ assert.equal(parseCampaignOutreachPreview(msg,JSON.stringify(p)).ok,false);
+ assert.equal(parseCampaignOutreachPreview(msg,JSON.stringify(p)).reason,"gameon_requires_dedicated_v2");
+ const generic={...p,campaign_id:"91431e31-1490-482f-948a-a2a600cc18de"};
+ assert.equal(parseCampaignOutreachPreview(msg,JSON.stringify(generic)).ok,true);
+ assert.equal(parseCampaignOutreachPreview(msg,JSON.stringify({...generic,producer_checks_complete:false})).ok,false);
+ assert.equal(parseCampaignOutreachPreview({...msg,head_from:{mail_address:"unknown@example.org"}},JSON.stringify(generic)).ok,false);
+ assert.equal(parseCampaignOutreachPreview(msg,JSON.stringify({...generic,contacts:Array(9).fill(contact)})).ok,false);
 });
 test("Today and the simple campaign page use one exact owner approval and readback",()=>{
  const todayFile=file("crm/today/daily-planner.mjs"),ui=file("crm/acquisition/campaigns.mjs");
  const queue=file("functions/api/crm/campaign-approval-queue.ts");
  assert.match(todayFile,/campaign-approval-queue\?summary=1/);
  assert.match(todayFile,/campaign:outreach-approval:/);
- assert.match(ui,/Approve this campaign outreach/);
+ assert.match(ui,/Approve campaign outreach/);
  assert.match(ui,/\/api\/crm\/campaign-autopilot/);
  assert.match(ui,/action:"approve_campaign"/);
  assert.match(ui,/confirm_autonomous_future_drafts:true/);
@@ -87,13 +90,13 @@ test("Storage schema and migration agree with pre-existing approved daily and cy
  assert.match(migration,/FROM ewm_campaign_autopilot/);}
 });
  
-test("The live migration history accepts reviewed 0030 and 0031 without enabling unreviewed SQL",async()=>{
+test("The live migration history recognises 0030?0037 without enabling unreviewed SQL",async()=>{
  const {ALL_NAMES,LAST_APPROVED,inspectOrderedHistory}=await import("../../functions/production-migration-engine.mjs");
  assert.equal(LAST_APPROVED,29);
- assert.equal(ALL_NAMES.length,31);
+ assert.equal(ALL_NAMES.length,37);
  assert.equal(inspectOrderedHistory(ALL_NAMES.slice()).ready,true);
  assert.equal(inspectOrderedHistory(ALL_NAMES.slice()).completed,true);
- assert.equal(inspectOrderedHistory([...ALL_NAMES,"0032_unapproved.sql"]).ready,false);
+ assert.equal(inspectOrderedHistory([...ALL_NAMES,"0038_unapproved.sql"]).ready,false);
 });
 test("V2 preview format works for a different future campaign ID without borrowing Game On authority",()=>{
  const p={schema:"ewm-campaign-qualified-preview-v2",batch_id:id,

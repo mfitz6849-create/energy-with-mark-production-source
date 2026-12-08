@@ -49,7 +49,7 @@ if(root){
   return data;
  }
  launchButton.addEventListener("click",async()=>{
-  if(busy)return;busy=true;launchButton.disabled=true;refresh.disabled=true;
+  if(busy||loading)return;busy=true;launchButton.disabled=true;refresh.disabled=true;
   launchOutcome.textContent="Preparing up to 10 eligible messages. Nothing is being sent.";
   try{
    const d=await launchRequest("POST",{action:"prepare_first_batch"});
@@ -60,7 +60,7 @@ if(root){
   finally{busy=false;refresh.disabled=false;await load();}
  });
  approveBatch.addEventListener("click",async()=>{
-  if(busy||!latestMatching.length)return;busy=true;approveBatch.disabled=true;refresh.disabled=true;
+  if(busy||loading||approveBatch.disabled||approveBatch.hidden||!latestMatching.length)return;busy=true;approveBatch.disabled=true;refresh.disabled=true;
   let approved=0,failed=0;
   launchOutcome.textContent="Rechecking and saving approval for the exact emails displayed above…";
   for(const d of latestMatching){
@@ -76,7 +76,7 @@ if(root){
  });
 
  pauseCampaign.addEventListener("click",async()=>{
-  if(busy||!activePolicyId)return;
+  if(busy||loading||pauseCampaign.disabled||pauseCampaign.hidden||!activePolicyId)return;
   busy=true;pauseCampaign.disabled=true;refresh.disabled=true;
   try{
    const r=await fetch(campaignAutoEndpoint,{method:"POST",credentials:"same-origin",cache:"no-store",
@@ -89,7 +89,7 @@ if(root){
   finally{busy=false;refresh.disabled=false;await load();}
  });
  approveCampaign.addEventListener("click",async()=>{
-  if(busy||latestMatching.length<1)return;
+  if(busy||loading||approveCampaign.disabled||approveCampaign.hidden||latestMatching.length<1)return;
   const sample=latestMatching.map(d=>({id:d.id,body_sha256:d.body_sha256}));
   busy=true;approveCampaign.disabled=true;refresh.disabled=true;
   launchOutcome.textContent="Rechecking that no campaign approval already exists…";
@@ -112,7 +112,7 @@ if(root){
   }catch(e){launchOutcome.textContent=e instanceof Error?e.message:"Approval failed. Messages remain held.";}
   finally{busy=false;refresh.disabled=false;await load();}
  });
- let busy=false;
+ let busy=false,loading=false;
  async function request(method="GET",payload){
   const r=await fetch(endpoint,{method,credentials:"same-origin",cache:"no-store",
    headers:{"accept":"application/json",...(payload?{"content-type":"application/json"}:{})},
@@ -159,7 +159,7 @@ if(root){
   approve.disabled=!complete();
   if(approve.disabled)outcome.textContent="The saved email is missing exact details. It remains held; do not approve.";
   approve.addEventListener("click",async()=>{
-   if(busy||approve.disabled||!complete())return;
+   if(busy||loading||approve.disabled||!complete())return;
    // The button is the sole explicit owner acknowledgement that this exact
    // version may be sent automatically later. Server authority stays unchanged.
    busy=true;approve.disabled=true;refresh.disabled=true;
@@ -187,7 +187,14 @@ if(root){
   return item;
  };
  async function load(){
-  if(busy)return;
+  if(busy||loading)return;
+  loading=true;
+  latestMatching=[];activePolicyId=null;
+  approveBatch.hidden=true;approveBatch.disabled=true;
+  approveCampaign.hidden=true;approveCampaign.disabled=true;
+  pauseCampaign.hidden=true;pauseCampaign.disabled=true;
+  launchButton.disabled=true;policyNote.hidden=true;approvalReadback.hidden=true;
+  count.textContent="?";
   refresh.disabled=true;
   status.textContent="Checking saved emails awaiting your decision…";
   list.replaceChildren();
@@ -275,7 +282,7 @@ if(root){
    count.textContent="—";
    status.textContent=e instanceof Error?e.message:"The saved email records could not be checked.";
    list.append(make("p","The system cannot confirm whether any emails require approval. Nothing has been approved or sent.","owner-outreach-empty"));
-  }finally{refresh.disabled=false;}
+  }finally{loading=false;refresh.disabled=false;}
  }
  refresh.addEventListener("click",load);
  document.addEventListener("ewm:research-triage-loaded",()=>{if(!busy)void load()});

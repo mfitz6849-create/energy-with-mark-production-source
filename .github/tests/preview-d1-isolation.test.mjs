@@ -21,7 +21,7 @@ test("Worker Preview and Production use distinct D1 databases", () => {
 test("Preview migration command targets only the isolated Preview D1 database", () => {
   assert.equal(migrationDb?.database_name, "ewm-business-crm-preview");
   assert.equal(migrationDb?.database_id, previewDb?.database_id);
-  assert.equal(migrationDb?.migrations_dir, "../../migrations");
+  assert.equal(migrationDb?.migrations_dir, ".preview-reviewed-migrations");
   assert.equal(previewMigration.d1_databases.length, 1);
   assert.doesNotMatch(JSON.stringify(previewMigration), /ea90fda8-560e-470b-bda5-97aabb56af51|ewm-business-crm\"/);
 });

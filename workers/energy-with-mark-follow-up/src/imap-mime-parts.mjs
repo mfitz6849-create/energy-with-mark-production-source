@@ -80,9 +80,10 @@ export function planSelectedMimeParts(line,uid){
   throw Error("imap_structure_response_invalid");
  // Require exactly one UID-bound response, not a loosely matched textual
  // occurrence that could attribute one message's MIME tree to another UID.
- const match=/^\*\s+\d+\s+FETCH\s+\(UID\s+(\d+)\s+BODYSTRUCTURE\s+(.+)\)$/i.exec(line);
- if(!match||Number(match[1])!==uid)throw Error("imap_structure_uid_mismatch");
- const tree=parseList(match[2]),parts=[];let leaves=0;
+ const first=/^\*\s+\d+\s+FETCH\s+\(UID\s+(\d+)\s+BODYSTRUCTURE\s+(.+)\)$/i.exec(line);
+ const last=/^\*\s+\d+\s+FETCH\s+\(BODYSTRUCTURE\s+(.+)\s+UID\s+(\d+)\)$/i.exec(line);
+ if((!first&&!last)||Number(first?first[1]:last[2])!==uid)throw Error("imap_structure_uid_mismatch");
+ const tree=parseList(first?first[2]:last[1]),parts=[];let leaves=0;
  function walk(node,path,parentSubtype=null,depth=0){
   if(depth>5||!Array.isArray(node)||!node.length)throw Error("imap_structure_invalid");
   if(Array.isArray(node[0])){

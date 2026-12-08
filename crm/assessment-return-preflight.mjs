@@ -96,3 +96,15 @@ export function checkAssessmentReturnManifest(manifest, expectedHandoff=null) {
     return {ok:false,message:"The customer note appears to request unsafe roof or electrical work."};
   return {ok:true,message:"Manifest structure looks complete; the CRM will still verify the PDF and handoff before owner review."};
 }
+const exactReceiptId=value=>typeof value==="string"&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
+export function storedAssessmentReceiptConfirmed(status,body,expectedPdfSha){
+ return status===201&&body?.ok===true&&body.customer_contacted===false&&
+  exactReceiptId(body.report?.id)&&body.report.status==="owner_review"&&
+  /^[a-f0-9]{64}$/.test(String(expectedPdfSha||""))&&body.report.sha256===expectedPdfSha;
+}
+export function queuedAssessmentReceiptConfirmed(status,body,reportId){
+ return status===201&&body?.ok===true&&body.status==="queued"&&body.customer_contacted===false&&
+  exactReceiptId(reportId)&&typeof body.request_id==="string"&&
+  body.request_id.startsWith("assessment:"+reportId+":")&&/^[a-f0-9]{32}$/.test(body.request_id.slice(("assessment:"+reportId+":").length))&&
+  typeof body.not_before==="string"&&Number.isFinite(Date.parse(body.not_before));
+}

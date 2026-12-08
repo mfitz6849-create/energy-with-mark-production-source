@@ -36,7 +36,9 @@ test("integration register, status routes and owner communication controls consu
  const calendar=readFileSync(new URL("../../functions/api/crm/calendar/status.ts",import.meta.url),"utf8");
  const ui=readFileSync(new URL("../../communications.js",import.meta.url),"utf8");
  assert.match(integ,/recordedLarkHealth/);assert.match(integ,/recordedCalendarHealth/);
- assert.match(integ,/owner-recorded allowed sharing decision/);
+ assert.match(integ,/privacy-minimised energy figures without a separate public checkbox/);
+ assert.match(integ,/explicitly recorded refusal or withdrawal blocks handoff/);
+ assert.match(integ,/no original bill files or customer identifiers are included/);
  assert.match(lark,/message_send_enabled: health.ready_for_send_attempt/);
  assert.match(calendar,/consultation_booking_enabled: health.ready_for_booking_attempt/);
  assert.match(ui,/sendButton.disabled = !data.message_send_enabled/);

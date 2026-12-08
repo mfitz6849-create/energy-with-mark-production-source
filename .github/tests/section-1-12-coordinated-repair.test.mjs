@@ -25,7 +25,10 @@ test("social publishing accurately reports unverified connections and Melbourne 
   assert.ok(read("crm/social/index.html").includes("Copy approved work order"));
 });
 test("customer privacy and Production schema messaging follow approved boundaries", () => {
-  assert.ok(read("functions/api/crm/integrations.ts").includes("No separate sharing checkbox is required"));
+  const integration=read("functions/api/crm/integrations.ts");
+  assert.match(integration,/privacy-minimised energy figures without a separate public checkbox or invented opt-in/);
+  assert.match(integration,/explicitly recorded refusal or withdrawal blocks handoff/);
+  assert.match(integration,/no original bill files or customer identifiers are included/);
   assert.ok(!read("functions/api/crm/social-workspace.ts").includes("Confirm Preview migration 0021"));
   assert.ok(!read("functions/api/crm/acquisition-workspace.ts").includes("Confirm Preview migrations 0017 and 0018"));
 });

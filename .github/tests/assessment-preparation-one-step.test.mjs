@@ -55,7 +55,7 @@ test("one combined file chooser preflights matching report source before read-on
  assert.doesNotMatch(ui,/const manifestInput=document\.createElement/);
  assert.match(css,/crm-assessment-preparation/);
  assert.match(css,/min-height:50px/);
- assert.match(html,/crm\.js\?v=20261031-assessment-package3/);
+ assert.match(html,/crm\.js\?v=20261207-assessment-receipts1/);
 });
 test("protected server still controls source, permission and exact PDF integrity",()=>{
  assert.match(uploadApi,/requireOwner/);
@@ -67,5 +67,8 @@ test("protected server still controls source, permission and exact PDF integrity
  assert.match(uploadApi,/commitAssessmentReport/);
  assert.match(uploadApi,/file_bytes|byte_size/);
  assert.match(uploadApi,/owner_review/);
- assert.match(ui,/Nothing was sent, approved or saved to the CRM/);
+ assert.match(ui,/The PDF and evidence file are ready for saving\. Nothing has been emailed/);
+ assert.match(ui,/storedAssessmentReceiptConfirmed\(response\.status,result,expectedPdfSha\)/);
+ assert.match(ui,/Storage receipt could not be verified/);
+ assert.match(ui,/Refresh the assessment record before retrying/);
 });

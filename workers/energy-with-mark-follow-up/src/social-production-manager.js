@@ -1,7 +1,7 @@
 import {loadPrivateStudioPolicy} from "../../../functions/private-studio-catalogues.mjs";
 // Scheduled, read-only evidence reconciliation + bounded persistent Production
 // work queue. It never creates public media, owner approvals or provider posts.
-import {planSocialProductionQueue} from "../../../functions/social-production-manager.mjs";
+import {planSocialProductionQueue,collectVerifiedBatchItems} from "../../../functions/social-production-manager.mjs";
 import {verifyPrivateMedia} from "../../../functions/private-media-verification.mjs";
 import {sha256} from "../../../functions/social-content-policy.mjs";
 const HEX=/^[a-f0-9]{64}$/i;
@@ -86,21 +86,31 @@ export async function runSocialProductionManager(env,{now=new Date()}={}){
  // Fail closed on missing evidence: do not turn source-list absence into
  // false 'everything done' or mark earlier tasks inactive.
  const required=await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND "+
-  "name IN ('ewm_internal_transfer_receipts','social_batches')").all();
+  "name IN ('ewm_internal_transfer_receipts','social_batches','social_provider_receipts')").all();
  const tables=new Set((required.results||[]).map(x=>x.name));
- if(!tables.has("ewm_internal_transfer_receipts")||!tables.has("social_batches"))
+ if(!tables.has("ewm_internal_transfer_receipts")||!tables.has("social_batches")||!tables.has("social_provider_receipts"))
   return {status:"source_tables_missing",tracked:0};
  const [incoming,scheduled]=await Promise.all([
   env.DB.prepare("SELECT transfer_id,kind,source_id,filename,sha256,state,reason "+
    "FROM ewm_internal_transfer_receipts WHERE kind IN "+
    "('social_video','social_artwork','social_post_package') "+
    "ORDER BY received_at DESC LIMIT 300").all(),
-  env.DB.prepare("SELECT id,status,manifest_json FROM social_batches WHERE status IN "+
+  env.DB.prepare("SELECT id,status,manifest_json,manifest_sha256 FROM social_batches WHERE status IN "+
    "('pending_owner_approval','approved_pending_handoff','handoff_pending','reported_unverified','held') "+
    "ORDER BY created_at DESC LIMIT 24").all()
  ]);
  if(incoming.success===false||scheduled.success===false)
   return {status:"source_read_failed",tracked:0};
+ // Bounded indexed read: only receipts for the selected batches.
+ const batchIds=(scheduled.results||[]).map(b=>String(b.id||"")).filter(Boolean);
+ const providerResult=batchIds.length?await env.DB.prepare(
+  "SELECT batch_id,item_id,provider,provider_post_id,reported_state,evidence_class,verified_at "+
+  "FROM social_provider_receipts WHERE batch_id IN ("+batchIds.map(()=>"?").join(",")+") "+
+  "AND evidence_class='provider_readback_verified' AND reported_state IN ('scheduled','published') LIMIT 500")
+  .bind(...batchIds).all():{success:true,results:[]};
+ if(providerResult.success===false||!Array.isArray(providerResult.results)||providerResult.results.length>=500)
+  return {status:"provider_receipt_source_unavailable",tracked:0};
+ const providerRows=providerResult.results||[];
  const policy=await loadPrivateStudioPolicy(env.EWM_MEDIA);
  if(!policy)return {status:"protected_catalogue_unavailable",tracked:0};
  const {RECENT_HELD_STUDIO_CANDIDATES,STUDIO_PLATFORM_CAPTION_BUNDLES,VIDEO_RELEASE_EVIDENCE}=policy;
@@ -110,7 +120,17 @@ export async function runSocialProductionManager(env,{now=new Date()}={}){
  const reconciled=[];let r2Heads=0,ownerCorrections=0;
  for(const batch of scheduled.results||[]){
   let manifest=null;try{manifest=JSON.parse(batch.manifest_json);}catch{}
-  const record={id:batch.id,status:batch.status,manifest,reported_count:0,owner_feedback:null};
+  // Invalid evidence must not create replacement scheduling work or retire tasks.
+  if(!HEX.test(String(batch.manifest_sha256||""))||
+   await sha256(String(batch.manifest_json||""))!==batch.manifest_sha256||
+   manifest?.schema!=="ewm-social-batch-v1"||manifest.batch_id!==batch.id||
+   !Array.isArray(manifest.items)||manifest.items.length<1||manifest.items.length>10||
+   new Set(manifest.items.map(x=>x?.item_id)).size!==manifest.items.length||
+   manifest.items.some(x=>!x?.item_id||!HEX.test(String(x.action_key||""))||!HEX.test(String(x.item_sha256||""))))
+   return {status:"batch_manifest_integrity_failed",tracked:0};
+  const approved=["approved_pending_handoff","handoff_pending","reported_unverified"].includes(batch.status);
+  const evidence=collectVerifiedBatchItems(batch.id,manifest.items,approved?providerRows:[]);
+  const record={id:batch.id,status:batch.status,manifest,reported_count:0,verified_published_count:0,owner_feedback:null};
   if(manifest?.schema==="ewm-social-batch-v1"&&Array.isArray(manifest.items)){
    if(batch.status==="held"&&ownerCorrections<8&&env.EWM_MEDIA){
     ownerCorrections++;
@@ -123,8 +143,9 @@ export async function runSocialProductionManager(env,{now=new Date()}={}){
      }
     }catch{/* Preserve held status if feedback storage temporarily unavailable. */}
    }
-   if(["approved_pending_handoff","handoff_pending","reported_unverified"].includes(batch.status)&&env.EWM_MEDIA){
+   if(approved&&env.EWM_MEDIA){
     for(const item of manifest.items.slice(0,10)){
+     if(evidence.reported.has(String(item.item_id)))continue;
      if(r2Heads>=40)break;
      if(!HEX.test(String(item?.action_key||"")))continue;
      r2Heads++;
@@ -132,11 +153,13 @@ export async function runSocialProductionManager(env,{now=new Date()}={}){
       const head=await env.EWM_MEDIA.head("social/work-schedule-receipts/v1/"+item.action_key+".json");
       if(head?.customMetadata?.batch_id===batch.id&&
        head.customMetadata?.item_id===item.item_id&&
-       ["scheduled","published"].includes(head.customMetadata?.outcome))record.reported_count++;
+       ["scheduled","published"].includes(head.customMetadata?.outcome))evidence.reported.add(String(item.item_id));
      }catch{/* A missing receipt is NOT a provider failure or permission to duplicate. */}
     }
    }
   }
+  record.reported_count=evidence.reported.size;
+  record.verified_published_count=evidence.published.size;
   reconciled.push(record);
  }
  const decisions=await videoDecisionProof(env,STUDIO_PLATFORM_CAPTION_BUNDLES);
@@ -145,7 +168,16 @@ export async function runSocialProductionManager(env,{now=new Date()}={}){
   receipts:await reconcilePrivateUploads(env,incoming.results||[],RECENT_HELD_STUDIO_CANDIDATES),videoDecisions:decisions,
   batches:reconciled,releaseEvidence:VIDEO_RELEASE_EVIDENCE
  });
- if(!planned.items.length)return {status:"empty_no_change",tracked:0};
+ if(!planned.items.length){
+  const ids=planned.completed_batch_ids||[];
+  if(!ids.length)return {status:"empty_no_change",tracked:0};
+  // Retire only proven completed rows when no other work is present.
+  await env.DB.prepare(SCHEMA).run();
+  const result=await env.DB.prepare("UPDATE ewm_social_production_queue SET active=0,updated_at=CURRENT_TIMESTAMP "+
+   "WHERE active=1 AND id IN ("+ids.map(()=>"?").join(",")+")").bind(...ids).run();
+  if(result.success===false)return {status:"partial_update",tracked:0};
+  return {status:"verified_completed_batches_retired",tracked:0,...planned.summary};
+ }
  await env.DB.prepare(SCHEMA).run();
  const clock=now.toISOString();
  const statement="INSERT INTO ewm_social_production_queue "+

@@ -707,7 +707,7 @@ test('Unsupported MIME parts do not clear an oversized hold or claim Inbox ready
  assert.equal(out.oversized_unavailable,1);
  assert.equal(out.ready,false);
  assert.equal(sqlite.prepare("SELECT page_token FROM lark_mail_folder_sync_state WHERE folder_id='IMAP:HOLD:123:51'").get().page_token,
-  'oversize:5000000:header_triaged_other:body_unavailable');
+  'oversize:5000000:header_triaged_other:body_unavailable:mime_v2_attempted');
  assert.equal(sqlite.prepare("SELECT backfill_complete FROM lark_mail_folder_sync_state WHERE folder_id='IMAP:HOLD:123:51'").get().backfill_complete,0);
  assert.equal(s.transcript.some(x=>x.includes('BODY.PEEK[1]')),false);
  sqlite.close();
@@ -717,7 +717,7 @@ test('One selective oversized review never displaces the new Inbox UID batch',as
  const {env,sqlite}=fixture();
  sqlite.prepare("INSERT INTO lark_mail_folder_sync_state(folder_id,page_token,backfill_complete,updated_at) VALUES('IMAP:INBOX','123:100',0,'2026-11-20 00:00:00')").run();
  sqlite.prepare("INSERT INTO lark_mail_folder_sync_state(folder_id,page_token,backfill_complete,updated_at) VALUES('IMAP:HOLD:123:51','oversize:5000000:header_triaged_other',0,'2026-11-20 00:00:00')").run();
- const part='("TEXT" "PLAIN" NIL NIL NIL "7BIT" 35 2 NIL NIL NIL)';
+ const part='("TEXT" "PLAIN" NIL NIL NIL "7BIT" 22 2 NIL NIL NIL)';
  const s=server([{uid:51,raw:rawReply,bodyStructure:'('+part+' "MIXED")',parts:{"1":"Please unsubscribe me."}},
   {uid:101,raw:'From: Unknown <unrelated@example.com>\r\nSubject: General enquiry\r\nMessage-ID: <unrelated-101@example.com>\r\nContent-Type: text/plain\r\n\r\nHello.'}]);
  const out=await runImapInboundReconciliation(env,{connect:s.connect,now:instant});
@@ -767,4 +767,92 @@ test('Inbox audit persists a digest and disposition and rejects a conflicting id
  await assert.rejects(runImapInboundReconciliation(another.env,{connect:changed.connect,now:instant}),/imap_audit_identity_conflict/);
  assert.equal(another.sqlite.prepare("SELECT COUNT(*) AS n FROM acquisition_events").get().n,0);
  assert.equal(another.sqlite.prepare("SELECT COUNT(*) AS n FROM lark_mail_folder_sync_state WHERE folder_id='IMAP:INBOX'").get().n,0);
+});
+
+
+test("Selective recovery rejects missing date UID and incomplete MIME part, retaining the hold",async()=>{
+ for(const options of [{metadataUid:"omit"},{parts:{"1":"Short"}}]){
+  const {env,sqlite}=fixture();
+  sqlite.prepare("INSERT INTO lark_mail_folder_sync_state(folder_id,page_token,backfill_complete,updated_at) VALUES('IMAP:INBOX','123:100',0,'2026-11-20 00:00:00')").run();
+  sqlite.prepare("INSERT INTO lark_mail_folder_sync_state(folder_id,page_token,backfill_complete,updated_at) VALUES('IMAP:HOLD:123:51','oversize:5000000:header_triaged_other',0,'2026-11-20 00:00:00')").run();
+  const part='("TEXT" "PLAIN" NIL NIL NIL "7BIT" 22 1 NIL NIL NIL)';
+  const s=server([{uid:51,raw:rawReply,bodyStructure:'('+part+' "MIXED")',parts:{"1":"Please unsubscribe me."},...options}]);
+  const out=await runImapInboundReconciliation(env,{connect:s.connect,now:instant});
+  assert.equal(out.ready,false);
+  assert.equal(out.oversized_recovered,0);
+  assert.equal(sqlite.prepare("SELECT backfill_complete FROM lark_mail_folder_sync_state WHERE folder_id='IMAP:HOLD:123:51'").get().backfill_complete,0);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM acquisition_events WHERE event_type='unsubscribed'").get().n,0);
+ }
+});
+
+test("Historical native Lark notice retry requires an exact legacy delivery and durable receipt",async()=>{
+ const {env,sqlite}=fixture();
+ sqlite.exec("ALTER TABLE acquisition_outreach_drafts ADD COLUMN subject TEXT");
+ sqlite.exec("UPDATE acquisition_outreach_drafts SET subject='Original example' WHERE id='draft'");
+ sqlite.exec("INSERT INTO acquisition_outreach_deliveries VALUES('legacy','draft','p1','gameon','lark_mail','sent','legacy-provider-1','2026-11-21T20:00:00Z')");
+ sqlite.exec("INSERT INTO lark_mail_folder_sync_state VALUES('IMAP:INBOX','123:100',0,'2026-11-20 00:00:00'),('IMAP:HOLD:123:60','review:imap_delivery_notice_requires_review',0,'2026-11-20 00:00:00')");
+ const body='Failed to send "Original example" to the following recipients:\r\nclub@example.com\r\nReason: User unknown\r\nAdministrator diagnostic information\r\n550 5.1.1 User unknown';
+ const raw='From: mailer-daemon@larksuite.com\r\nSubject: Delivery failed\r\nContent-Type: text/plain\r\n\r\n'+body;
+ const s=server([{uid:60,raw}]);
+ const result=await runImapInboundReconciliation(env,{connect:s.connect,now:instant});
+ assert.equal(result.ready,true);assert.equal(result.recovered,1);assert.equal(result.bounces,1);
+ assert.equal(sqlite.prepare("SELECT backfill_complete FROM lark_mail_folder_sync_state WHERE folder_id='IMAP:HOLD:123:60'").get().backfill_complete,1);
+ assert.equal(JSON.parse(sqlite.prepare("SELECT page_token FROM lark_mail_folder_sync_state WHERE folder_id='IMAP:PROCESSED:123:60'").get().page_token).disposition,"delivery_notice_reconciled");
+ assert.equal(sqlite.prepare("SELECT contact_suppressed FROM acquisition_prospects WHERE id='p1'").get().contact_suppressed,1);
+ assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM acquisition_events WHERE event_type='bounce'").get().n,1);
+ assert.equal(sqlite.prepare("SELECT page_token FROM lark_mail_folder_sync_state WHERE folder_id='IMAP:INBOX'").get().page_token,"123:100");
+ sqlite.close();
+});
+test("Historical notice retry fails closed on missing, ambiguous, foreign or changed notice evidence and is not repeated",async()=>{
+ for(const kind of ["unmatched","ambiguous","foreign","changed","rfc"]){
+  const {env,sqlite}=fixture();
+  sqlite.exec("ALTER TABLE acquisition_outreach_drafts ADD COLUMN subject TEXT");
+  sqlite.exec("UPDATE acquisition_outreach_drafts SET subject='Original example' WHERE id='draft'");
+  if(kind!=="unmatched")sqlite.exec("INSERT INTO acquisition_outreach_deliveries VALUES('legacy','draft','p1','gameon','lark_mail','sent','legacy-provider-1','2026-11-21T20:00:00Z')");
+  if(kind==="ambiguous")sqlite.exec("INSERT INTO acquisition_outreach_deliveries VALUES('legacy2','draft','p1','gameon','lark_mail','sent','legacy-provider-2','2026-11-21T21:00:00Z')");
+  sqlite.exec("INSERT INTO lark_mail_folder_sync_state VALUES('IMAP:INBOX','123:100',0,'2026-11-20 00:00:00'),('IMAP:HOLD:123:60','review:imap_delivery_notice_requires_review',0,'2026-11-20 00:00:00')");
+  let body='Failed to send "Original example" to the following recipients:\r\nclub@example.com\r\nReason: User unknown\r\nAdministrator diagnostic information\r\n550 5.1.1 User unknown';
+  if(kind==="rfc")body+='\r\nOriginal-Message-ID: '+rfc;
+  let raw='From: '+(kind==="foreign"?"mailer-daemon@evil.example":"mailer-daemon@larksuite.com")+'\r\nSubject: Delivery failed\r\nContent-Type: text/plain\r\n\r\n'+body;
+  if(kind==="changed")raw=rawReply;
+  const s=server([{uid:60,raw}]);const result=await runImapInboundReconciliation(env,{connect:s.connect,now:instant});
+  assert.equal(result.ready,false,kind);assert.equal(result.recovered,0,kind);
+  const h=sqlite.prepare("SELECT page_token,backfill_complete FROM lark_mail_folder_sync_state WHERE folder_id='IMAP:HOLD:123:60'").get();
+  assert.equal(h.backfill_complete,0,kind);assert.match(h.page_token,/legacy_native_v1_attempted$/,kind);
+  assert.equal(sqlite.prepare("SELECT contact_suppressed FROM acquisition_prospects WHERE id='p1'").get().contact_suppressed,0,kind);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM acquisition_events").get().n,0,kind);
+  sqlite.exec("UPDATE lark_mail_folder_sync_state SET updated_at='2026-11-20 00:00:00' WHERE folder_id='IMAP:HOLD:123:60'");
+  const again=server([{uid:60,raw}]);await runImapInboundReconciliation(env,{connect:again.connect,now:instant});
+  assert.equal(again.transcript.some(x=>x.includes("UID FETCH 60 ")),false,kind);
+  sqlite.close();
+ }
+});
+
+test("Pre-v2 oversized hold is reconsidered once with durable processed evidence and no attachment download",async()=>{
+ const {env,sqlite}=fixture();
+ sqlite.exec("INSERT INTO lark_mail_folder_sync_state VALUES('IMAP:INBOX','123:100',0,'2026-11-20 00:00:00'),('IMAP:HOLD:123:51','oversize:5000000:header_triaged_other:body_unavailable',0,'2026-11-20 00:00:00')");
+ const part='("TEXT" "PLAIN" NIL NIL NIL "7BIT" 22 1 NIL NIL NIL)';
+ const pdf='("APPLICATION" "PDF" ("NAME" "bill.pdf") NIL NIL "BASE64" 5000000 NIL ("ATTACHMENT" ("FILENAME" "bill.pdf")) NIL NIL)';
+ const s=server([{uid:51,raw:rawReply,reportedSize:5000000,bodyStructure:'('+part+pdf+' "MIXED")',parts:{"1":"Please unsubscribe me."}}]);
+ const r=await runImapInboundReconciliation(env,{connect:s.connect,now:instant});
+ assert.equal(r.oversized_recovered,1);assert.equal(r.ready,true);
+ assert.equal(sqlite.prepare("SELECT backfill_complete FROM lark_mail_folder_sync_state WHERE folder_id='IMAP:HOLD:123:51'").get().backfill_complete,1);
+ assert.equal(JSON.parse(sqlite.prepare("SELECT page_token FROM lark_mail_folder_sync_state WHERE folder_id='IMAP:PROCESSED:123:51'").get().page_token).disposition,"crm_inbound_matched");
+ assert.equal(s.transcript.some(x=>x.includes("BODY.PEEK[2]")||x.includes("BODY.PEEK[]")),false);
+ sqlite.close();
+});
+test("Failed pre-v2 hold remains unresolved and is not retried again under the same parser",async()=>{
+ const {env,sqlite}=fixture();
+ sqlite.exec("INSERT INTO lark_mail_folder_sync_state VALUES('IMAP:INBOX','123:100',0,'2026-11-20 00:00:00'),('IMAP:HOLD:123:51','oversize:5000000:header_triaged_other:body_unavailable',0,'2026-11-20 00:00:00')");
+ const part='("TEXT" "CALENDAR" NIL NIL NIL "7BIT" 220 8 NIL NIL NIL)';
+ const packet={uid:51,raw:rawReply,reportedSize:5000000,bodyStructure:'('+part+' "MIXED")',parts:{"1":"Cannot trust partial content."}};
+ const s=server([packet]);const r=await runImapInboundReconciliation(env,{connect:s.connect,now:instant});
+ assert.equal(r.ready,false);assert.equal(r.oversized_unavailable,1);
+ const hold=sqlite.prepare("SELECT * FROM lark_mail_folder_sync_state WHERE folder_id='IMAP:HOLD:123:51'").get();
+ assert.equal(hold.page_token,"oversize:5000000:header_triaged_other:body_unavailable:mime_v2_attempted");
+ assert.equal(hold.backfill_complete,0);
+ sqlite.exec("UPDATE lark_mail_folder_sync_state SET updated_at='2026-11-20 00:00:00' WHERE folder_id='IMAP:HOLD:123:51'");
+ const again=server([packet]);await runImapInboundReconciliation(env,{connect:again.connect,now:instant});
+ assert.equal(again.transcript.some(x=>x.includes("UID FETCH 51 ")),false);
+ sqlite.close();
 });

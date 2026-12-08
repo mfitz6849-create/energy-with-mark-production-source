@@ -65,3 +65,43 @@ test("owner CRM panel is read-only and does not silently inflate status when evi
   assert.match(css,/\.assessment-activation-item/);
   assert.doesNotMatch(ui,/\bPOST\b|\bPATCH\b|innerHTML|sendMail/);
 });
+
+test("A recorded follow-up review flag is not evidence of a booked appointment",()=>{
+ const row={...base,report_id:"r",report_status:"sent",delivery_status:"sent_confirmed",receipt_confirmed:1,follow_up_planned:1};
+ const state=assessmentActivationStage(row);
+ assert.match(state.label,/follow-up review flagged/);
+ assert.match(state.next,/No appointment is confirmed/);
+ const out=summarizeAssessmentActivation([row]);
+ assert.equal(out.counts.follow_up_review_flags,1);
+ assert.equal(out.counts.follow_up_planned,1);
+ assert.equal(summarizeAssessmentActivation([{...row,receipt_confirmed:0}]).counts.follow_up_review_flags,0);
+});
+
+test("Closed cases preserve historical counts and do not become new intake or follow-up actions",()=>{
+ const closed={...base,enquiry_status:"closed_not_proceeding"};
+ const delivered={...closed,report_id:"r",report_status:"sent",delivery_status:"sent_confirmed",receipt_confirmed:1,follow_up_planned:1};
+ assert.equal(assessmentActivationStage(closed).key,"closed");
+ assert.equal(assessmentActivationStage(delivered).key,"closed");
+ assert.equal(assessmentActivationStage(delivered).verifiedSend,true);
+ const result=summarizeAssessmentActivation([closed,delivered,{...base,enquiry_status:"new"}]);
+ assert.equal(result.counts.enquiries,3);assert.equal(result.counts.active_enquiries,1);
+ assert.equal(result.counts.closed_enquiries,2);assert.equal(result.counts.sent_confirmed,1);
+ assert.equal(result.counts.follow_up_review_flags,0);
+ for(const status of ["closed","declined","complete"," CLOSED_NOT_PROCEEDING "])
+  assert.equal(assessmentActivationStage({...base,enquiry_status:status}).key,"closed");
+});
+test("Closed enquiries with outstanding delivery evidence retain an explicit reconciliation action",()=>{
+ for(const q of ["queued","sending","accepted_by_lark","held","uncertain","sent_confirmed"]){
+  const row={...base,enquiry_status:"closed",report_id:"r",report_status:"approved",delivery_status:q};
+  const state=assessmentActivationStage(row);
+  assert.equal(state.key,"closed_delivery_review",q);assert.equal(state.verifiedSend,false);
+  assert.match(state.next,/Do not initiate new customer contact/);
+  assert.equal(summarizeAssessmentActivation([row]).counts.closed_delivery_reviews,1);
+ }
+});
+test("Assessment attention list excludes only closed historical records and retains delivery reconciliation",async()=>{
+ const ui=await readFile(new URL("../../crm/assessment-activation.mjs",import.meta.url),"utf8");
+ assert.match(ui,/x\?\.key!=="closed"/);
+ assert.match(ui,/closed_delivery_review:0/);
+ assert.match(ui,/No active assessment or delivery-review action/);
+});

@@ -4,7 +4,10 @@ import {readFile} from "node:fs/promises";
 const read=async p=>readFile(new URL("../../"+p,import.meta.url),"utf8");
 test("About Mark has a high-resolution, naturally framed real portrait and correct yellow #96 caption",async()=>{
  const [about,css,home]=await Promise.all(["about/index.html","about-portrait-v3.css","index.html"].map(read));
- assert.ok(about.includes('src="/assets/brand/mark-front.webp" alt="Mark Fitzpatrick'));
+ const portrait=about.match(/<img\b[^>]*src="\/assets\/brand\/mark-front\.webp"[^>]*>/)?.[0];
+ assert.ok(portrait);
+ assert.match(portrait,/alt="Mark Fitzpatrick[^"]*"/);
+ assert.match(portrait,/srcset="\/assets\/brand\/mark-front-360\.webp 360w, \/assets\/brand\/mark-front\.webp 750w"/);
  assert.ok(about.includes('width="750" height="938"'));
  assert.ok(about.includes('href="/about-portrait-v3.css?v=20261031-1"'));
  assert.ok(about.includes("The yellow #96 is the car I started my racing career in — and it's still running 25 years later."));

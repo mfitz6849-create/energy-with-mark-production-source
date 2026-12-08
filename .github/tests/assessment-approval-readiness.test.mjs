@@ -52,7 +52,8 @@ test("CRM owner approval stays disabled until read-only readiness passes; approv
     "crm.js","functions/api/crm/assessment-approval-readiness.ts",
     "functions/api/crm/assessment-approve.ts","functions/assessment-report-quality.mjs"
   ].map(p=>readFile(new URL("../../"+p,import.meta.url),"utf8")));
-  assert.match(ui,/assessment-approval-readiness\\?report_id=/);
+  assert.match(ui,/assessment-approval-readiness\?report_id=/);
+  assert.match(ui,/queuedAssessmentReceiptConfirmed\(response\.status,result,report\.id\)/);
   assert.match(ui,/gate\.ready!==true/);
   assert.match(ui,/Needs attention before approval/);
   assert.match(ui,/button\.disabled=true/);

@@ -290,7 +290,7 @@ import {planSelectedMimeParts,composeSelectedMime} from "./imap-mime-parts.mjs";
    const dateLines=dates.filter(line=>/^\*\s+\d+\s+FETCH\s+\(/i.test(line));
    if(dateLines.length!==1)throw Error("imap_selective_date_ambiguous");
    const replyUid=/\bUID\s+(\d+)\b/i.exec(dateLines[0]);
-   if(replyUid&&Number(replyUid[1])!==uid)throw Error("imap_selective_date_wrong_uid");
+   if(!replyUid||Number(replyUid[1])!==uid)throw Error("imap_selective_date_wrong_uid");
    const receivedAt=optionalInternalDate(dateLines[0]);
    if(!receivedAt)throw Error("imap_selective_date_missing");
    const structure=await command("UID FETCH "+uid+" (UID BODYSTRUCTURE)");
@@ -318,6 +318,7 @@ import {planSelectedMimeParts,composeSelectedMime} from "./imap-mime-parts.mjs";
       const bytes=Number(literal[1]);
       if(!Number.isSafeInteger(bytes)||bytes<0||bytes>32768)
        throw Error("imap_selective_part_oversize");
+      if(bytes!==part.size)throw Error("imap_selective_part_size_mismatch");
       content=decoder.decode(await io.bytes(bytes));
       if(content.includes("\uFFFD"))throw Error("imap_selective_part_bad_encoding");
       count++;

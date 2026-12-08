@@ -24,3 +24,7 @@ private-audit/
 # Generated website output; never commit deployment output or temporary build files.
 /dist-ewm-public/
 /.ewm-static-build-*/
+
+# Generated reviewed Preview SQL only.
+/workers/energy-with-mark-follow-up/.preview-reviewed-migrations/
+/workers/energy-with-mark-follow-up/.preview-migration-build-*/

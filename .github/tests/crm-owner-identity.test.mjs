@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { isAuthorizedOwnerEmail } from "../../functions/owner-email.mjs";
 
-const source = readFileSync(new URL("../../crm.js", import.meta.url), "utf8");
+const source = readFileSync(new URL("../../crm.js", import.meta.url), "utf8").replace(/\r\n/g,"\n");
 const start = source.indexOf("function ownerCrmStatus(");
 assert.notEqual(start, -1, "missing owner status formatter");
 const end = source.indexOf("\n}\n", start);

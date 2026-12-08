@@ -6,10 +6,19 @@ import { verifyLocalPreviewBindings, verifyPreviewBindings } from "../../workers
 test("separate build and verification; Preview command never migrates D1", async () => {
   const pkg = JSON.parse(await readFile(
     new URL("../../workers/energy-with-mark-follow-up/package.json", import.meta.url), "utf8"));
-  assert.match(pkg.scripts.build, /^npm run test:release-contracts &&/);
+  // Keep the previously approved lightweight compilation command separate from release verification.
+  assert.equal(pkg.scripts.build,"node --check src/index.js && wrangler deploy --dry-run --outdir /tmp/ewm-worker-build-check");
   assert.match(pkg.scripts.build, /&& wrangler deploy --dry-run --outdir \/tmp\/ewm-worker-build-check$/);
   assert.doesNotMatch(pkg.scripts.build,/d1 migrations apply|wrangler preview|--remote/);
-  assert.match(pkg.scripts.build,/npm run test:release-worker-special/);
+  assert.match(pkg.scripts["test:release-contracts"],/--test.*\.github\/tests/);
+  assert.match(pkg.scripts["test:release-worker-special"],/--experimental-loader.*detailed-estimate-loader\.mjs/);
+  assert.match(pkg.scripts.verify,/wrangler pages functions build/);
+  assert.match(pkg.scripts.verify,/wrangler deploy --dry-run$/);
+  const workflow=await readFile(new URL("../workflows/public-source-verification.yml",import.meta.url),"utf8");
+  assert.match(workflow,/run: node \.github\/scripts\/run-public-source-contracts\.mjs/);
+  assert.match(workflow,/run: node scripts\/run-test-groups\.mjs/);
+  assert.match(workflow,/if: always\(\)/);
+  assert.doesNotMatch(workflow,/continue-on-error:|secrets\.|migrations apply/);
   assert.match(pkg.scripts.verify,/npm test/);
   assert.match(pkg.scripts.preview,/verify-preview-binding\.mjs && wrangler preview/);
   assert.doesNotMatch(pkg.scripts.preview,/d1 migrations apply|--remote/);

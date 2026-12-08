@@ -57,7 +57,7 @@ test("Live Today is a plain time ordered personal planner, not a technical or mo
  const html=read("crm/today/index.html"),script=read("crm/today/daily-planner.mjs");
  assert.match(html,/id="next-job"/);assert.match(html,/id="day-plan"/);
  assert.match(html,/id="personal-form"/);assert.match(html,/id="upcoming"/);
- assert.match(html,/daily-planner\.mjs\?v=20261109-today1/);
+ assert.match(html,/<script type="module" src="\/crm\/today\/daily-planner\.mjs\?v=\d{8}-[a-z0-9-]+"\s*><\/script>/);
  assert.doesNotMatch(html,/id="monthly-calendar"|id="native-agent-brief"|id="owner-decisions"/);
  assert.match(script,/read\("\/api\/crm\/owner-planner"\)/);
  assert.match(script,/read\("\/api\/crm\/native-agents\?view=today"\)/);

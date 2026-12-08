@@ -69,7 +69,8 @@ test("Today reads the saved follow-up, suppresses old closed opportunity jobs, a
  assert.match(today,/hiddenOpportunities/);
  assert.match(today,/customer_followup/);
  assert.match(today,/followupJob\(item/);
- assert.match(today,/j\.source==="customer_followup"\?j\.href/);
+ assert.match(today,/\["customer_followup","campaign_management"\]\.includes\(j\.source\)\?j\.href/);
+ assert.match(today,/href:item\.href,due_at:asIso\(item\.followup_day/);
  assert.match(today,/Review contact restriction before any customer contact/);
  assert.doesNotMatch(today,/\.sendSms\(|\.sendEmail\(|INSERT INTO customer_relationship_events/);
 });

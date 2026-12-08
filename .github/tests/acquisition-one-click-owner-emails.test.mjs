@@ -49,7 +49,7 @@ test("Find Customers prioritises the decision inbox and keeps ordinary research 
  assert.match(html,/data-ewm-open="progress"/);
  assert.match(html,/data-ewm-open="businesses"/);
  assert.match(html,/id="owner-outreach-decisions"/);
- assert.match(html,/owner-outreach-decisions\.mjs\?v=20261031-one-click2/);
+ assert.match(html,/owner-outreach-decisions\.mjs\?v=20261207-refresh-guard1/);
  assert.match(html,/owner-outreach-decisions\.css\?v=20261031-one-click2/);
  assert.match(html,/All tools and records/);
 });
@@ -58,7 +58,62 @@ test("held and uncertain records cannot be represented as approved",()=>{
  assert.match(ui,/d\.delivery_status/);
  assert.match(ui,/d\.campaign_status!=="active"/);
  assert.match(ui,/snapshot\.owner_approval_pending===true/);
- assert.match(ui,/No prepared emails requiring approval/);
+ assert.match(ui,/No emails are currently awaiting approval/);
  assert.match(ui,/The system cannot confirm whether any emails require approval/);
  assert.match(html,/possible automatic sending later/);
+});
+
+test("Refresh immediately invalidates stale approval controls and prevents overlapping actions",()=>{
+ const load=ui.slice(ui.indexOf(" async function load(){"),ui.indexOf('refresh.addEventListener("click",load)'));
+ const before=load.slice(0,load.indexOf("const data=await request()"));
+ assert.match(before,/if\(busy\|\|loading\)return/);
+ assert.match(before,/loading=true/);
+ assert.match(before,/latestMatching=\[\];activePolicyId=null/);
+ for(const name of ["approveBatch","approveCampaign","pauseCampaign"]){
+  assert.ok(before.includes(name+".hidden=true"));
+  assert.ok(before.includes(name+".disabled=true"));
+ }
+ assert.match(before,/launchButton.disabled=true/);
+ assert.match(load,/finally\{loading=false;refresh.disabled=false;\}/);
+ assert.match(ui,/if\(busy\|\|loading\|\|approveBatch.disabled\|\|approveBatch.hidden\|\|!latestMatching.length\)return/);
+ assert.match(ui,/if\(busy\|\|loading\|\|approveCampaign.disabled\|\|approveCampaign.hidden\|\|latestMatching.length<1\)return/);
+ assert.match(ui,/if\(busy\|\|loading\|\|approve.disabled\|\|!complete\(\)\)return/);
+});
+
+
+test("A refresh cannot submit stale batch or campaign approval and rejects concurrent refreshes",async()=>{
+ const {runInNewContext}=await import("node:vm");
+ const nodes=[],ids=new Map(),events=new Map();
+ function element(tag){const el={tag,children:[],listeners:{},hidden:false,disabled:false,textContent:"",parentNode:{insertBefore(){}},
+  append(...x){this.children.push(...x);},after(){},replaceChildren(...x){this.children=x;},setAttribute(){},
+  addEventListener(k,fn){this.listeners[k]=fn;}};nodes.push(el);return el;}
+ const document={getElementById(id){if(!ids.has(id))ids.set(id,element("div"));return ids.get(id);},
+ createElement:element,createTextNode:s=>s,addEventListener(k,fn){events.set(k,fn);}};
+ const draft={id:"11111111-1111-4111-8111-111111111111",body_sha256:"a".repeat(64),body:"Synthetic message",subject:"Synthetic subject",contact_email:"fixture@example.org",campaign_id:"fixture-campaign",sector:"club",status:"held",campaign_status:"active",eligibility_snapshot_json:'{"owner_approval_pending":true}'};
+ let reads=0,posts=0,failNext=null;
+ const reply=data=>({ok:true,redirected:false,headers:{get:()=> "application/json"},json:async()=>data});
+ const fetch=async(url,opts={})=>{
+  if(opts.method==="POST"){posts++;throw Error("Unexpected mutation");}
+  if(url.endsWith("acquisition-workspace")){reads++;if(reads===2)return new Promise((_,reject)=>{failNext=reject;});return reply({drafts:[draft]});}
+  if(url.endsWith("acquisition-launch"))return reply({basis_recorded:1,lark_send_scope_recorded:true,pending_in_active_campaign:1});
+  return reply({policies:[]});
+ };
+ runInNewContext(ui,{document,fetch,Date,console});
+ await new Promise(resolve=>setImmediate(resolve));
+ const approve=nodes.find(x=>x.textContent==="Approve new campaign scope (no immediate send)");
+ const batch=nodes.find(x=>x.textContent==="Approve all displayed emails");
+ const launch=nodes.find(x=>x.textContent==="Prepare the first eligible emails");
+ const refresh=ids.get("owner-outreach-refresh");
+ assert.ok(approve&&!approve.disabled&&!approve.hidden);
+ const pending=refresh.listeners.click();
+ assert.equal(reads,2);
+ assert.equal(approve.disabled,true);assert.equal(approve.hidden,true);
+ assert.equal(batch.disabled,true);assert.equal(launch.disabled,true);
+ await approve.listeners.click();await batch.listeners.click();
+ events.get("ewm:research-triage-loaded")();
+ assert.equal(reads,2);assert.equal(posts,0);
+ failNext(Error("Synthetic network failure"));await pending;
+ assert.equal(approve.disabled,true);assert.equal(approve.hidden,true);
+ assert.equal(refresh.disabled,false);
+ assert.equal(posts,0);
 });
