@@ -1,2 +1,6 @@
 crm/fixtures/stage3c-fictional-report.pdf -text
 crm/fixtures/stage3c-fictional-manifest.json -text
+
+# Keep reviewed CSV template fingerprints identical on Windows and CI.
+calculator/interval-data-template.csv text eol=lf
+crm/acquisition/research-template.csv text eol=lf
