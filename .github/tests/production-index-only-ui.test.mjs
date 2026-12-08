@@ -12,7 +12,7 @@ test("Production setup only submits the guarded, single 0029 inbox index migrati
   assert.match(page, /only pending approved migration is/);
   assert.match(page, /0029_acquisition_inbox_reply_indexes\.sql/);
   assert.match(page, /production-upgrade\.js\?v=0029-20261106-1/);
-  assert.match(page, /production-release\.js\?v=0029-preflight-20261106-1/);
+  assert.match(page, /production-release\.js\?v=20261208-evidence-refresh1/);
   assert.match(page, /Apply 0029 inbox indexes/);
   assert.doesNotMatch(page, /10 reviewed database updates|Apply database updates 0017/);
   assert.match(control, /const EXPECTED_APPLIED=28;/);
