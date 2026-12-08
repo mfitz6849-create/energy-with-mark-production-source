@@ -104,7 +104,10 @@ function renderEvidence(release,preflight,assessment,providers){
  identityNode.replaceChildren();
  const history=preflight?.observation?.history;
  const count=number(history?.applied_count);
- const schemaPassed=count===expectedMigrationCount&&preflight?.post_migration_integrity?.state==="post_migration_checks_clear_release_tests_pending";
+ const schemaPassed=count===expectedMigrationCount&&
+  preflight?.observation?.state==="history_observed_not_certified"&&
+  history?.status==="expected_names_present"&&Array.isArray(history.pending_names)&&history.pending_names.length===0&&
+  preflight?.post_migration_integrity?.state==="post_migration_checks_clear_release_tests_pending";
  const releaseTables=release?.counts?.tables;
  const readyText=schemaPassed
   ?expectedMigrationCount+"/"+expectedMigrationCount+" approved updates recorded; initial Production integrity checks passed. Customer and provider tests are still required."
